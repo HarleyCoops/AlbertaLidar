@@ -1,0 +1,5 @@
+{
+  "name": "Alberta LiDAR Finder",
+  "description": "An academic tool to find and download high-resolution LiDAR files for any location in Alberta by dropping a pin on a map. It uses Google Maps for location selection and Gemini to identify the correct dataset from Natural Resources Canada's public archives.",
+  "requestFramePermissions": []
+}
