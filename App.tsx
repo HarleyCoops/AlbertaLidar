@@ -4,18 +4,13 @@ import ResultsPanel from './components/ResultsPanel';
 import type { LidarData, LatLngLiteral } from './types';
 import { findLidarFile } from './services/geminiService';
 
-// Fix: Replaced `declare const` with `declare namespace` to correctly define the google.maps types for TypeScript.
-declare namespace google.maps {
-  type MapMouseEvent = any;
-}
-
 const App: React.FC = () => {
   const [markerPosition, setMarkerPosition] = useState<LatLngLiteral | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [lidarData, setLidarData] = useState<LidarData | null>(null);
 
-  const handleMapClick = useCallback((e: google.maps.MapMouseEvent) => {
+  const handleMapClick = useCallback((e: any) => {
     if (e.latLng) {
       const newPosition = {
         lat: e.latLng.lat(),
