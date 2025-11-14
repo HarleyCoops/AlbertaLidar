@@ -3,15 +3,8 @@ import { GoogleMap, useJsApiLoader, MarkerF } from '@react-google-maps/api';
 import type { LatLngLiteral } from '../types';
 import { ExclamationIcon } from './icons';
 
-// Fix: Replaced `declare const` with `declare namespace` to correctly define the google.maps types for TypeScript.
-declare namespace google.maps {
-  type MapMouseEvent = any;
-  const Point: any;
-  type Map = any;
-}
-
 interface MapProps {
-  onMapClick: (e: google.maps.MapMouseEvent) => void;
+  onMapClick: (e: any) => void;
   markerPosition: LatLngLiteral | null;
 }
 
@@ -117,9 +110,9 @@ const Map: React.FC<MapProps> = ({ onMapClick, markerPosition }) => {
     googleMapsApiKey: process.env.REACT_APP_GOOGLE_MAPS_API_KEY || '',
   });
 
-  const mapRef = useRef<google.maps.Map | null>(null);
+  const mapRef = useRef<any>(null);
 
-  const onLoad = useCallback((map: google.maps.Map) => {
+  const onLoad = useCallback((map: any) => {
     mapRef.current = map;
   }, []);
 
