@@ -10,7 +10,17 @@
       "WebSearch",
       "Bash(python3:*)",
       "mcp__plugin_playwright_playwright__browser_click",
-      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: Add direct tile download URLs for LiDAR data\n\n- Update lidarService to query tile footprint layers \\(2 & 3\\) for exact file URLs\n- Return direct download links for DTM, DSM, hillshade, slope, and aspect files\n- Update ResultsPanel with tile cards showing download buttons\n- Switch Cesium base layer to OpenStreetMap for roads/towns visibility\n- Each tile covers ~10km × 10km \\(~97 km²\\)\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: Add direct tile download URLs for LiDAR data\n\n- Update lidarService to query tile footprint layers \\(2 & 3\\) for exact file URLs\n- Return direct download links for DTM, DSM, hillshade, slope, and aspect files\n- Update ResultsPanel with tile cards showing download buttons\n- Switch Cesium base layer to OpenStreetMap for roads/towns visibility\n- Each tile covers ~10km × 10km \\(~97 km²\\)\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(\"C:\\\\OSGeo4W\\\\bin\\\\python-qgis.bat\" -c \"\nimport sys\nsys.path.insert\\(0, r''C:\\\\Users\\\\chris\\\\qgis-mcp''\\)\nfrom qgis_mcp.server import get_project_info, download_file, QGIS_AVAILABLE\nprint\\(f''QGIS_AVAILABLE: {QGIS_AVAILABLE}''\\)\nprint\\(''Testing get_project_info...''\\)\nresult = get_project_info\\(\\)\nprint\\(result\\)\n\")",
+      "Bash(\"C:\\\\OSGeo4W\\\\bin\\\\python-qgis.bat\" \"C:\\\\Users\\\\chris\\\\qgis-mcp\\\\test_tools.py\")",
+      "Bash(\"C:\\\\OSGeo4W\\\\bin\\\\python-qgis.bat\" \"C:\\\\Users\\\\chris\\\\qgis-mcp\\\\test_load_tile.py\")",
+      "Bash(python:*)",
+      "Bash(\"C:\\\\OSGeo4W\\\\bin\\\\python-qgis.bat\" \"C:\\\\Users\\\\chris\\\\qgis-mcp\\\\test_real_tile.py\")",
+      "Bash(npm run dev:*)",
+      "Bash(timeout:*)",
+      "Bash(\"C:\\\\OSGeo4W\\\\bin\\\\python-qgis.bat\" -c:*)",
+      "Bash(\"C:\\\\OSGeo4W\\\\bin\\\\python-qgis.bat\" \"C:\\\\Users\\\\chris\\\\qgis-mcp\\\\load_tile_now.py\")",
+      "Bash(dir \"C:\\\\Users\\\\chris\\\\LidarCache\\\\downloads\")"
     ]
   }
 }

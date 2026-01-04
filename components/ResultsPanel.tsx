@@ -120,9 +120,55 @@ const DownloadButton: React.FC<{ label: string; url: string; primary?: boolean }
 
 const TileCard: React.FC<{ tile: LidarTile; isExpanded?: boolean }> = ({ tile, isExpanded = false }) => {
   const [expanded, setExpanded] = useState(isExpanded);
+  const [qgisStatus, setQgisStatus] = useState<string>('');
+  const [blenderStatus, setBlenderStatus] = useState<string>('');
+
   const yearDisplay = tile.yearMax && tile.yearMax !== tile.yearMin
     ? `${tile.yearMin}-${tile.yearMax}`
     : tile.yearMin;
+
+  const handleSendToQGIS = async () => {
+    const mcpCommand = `Load this LiDAR tile into QGIS with hillshade styling:
+
+URL: ${tile.dtmUrl}
+Layer Name: ${tile.tileName}
+Style: hillshade
+
+Use the qgis-mcp server's load_lidar_tile tool.`;
+
+    try {
+      await navigator.clipboard.writeText(mcpCommand);
+      setQgisStatus('Copied! Paste in Claude Code');
+      setTimeout(() => setQgisStatus(''), 3000);
+    } catch (err) {
+      setQgisStatus('Copy failed');
+      setTimeout(() => setQgisStatus(''), 2000);
+    }
+  };
+
+  const handleSendToBlender = async () => {
+    const mcpCommand = `Render this LiDAR tile as a cinematic flyover in Blender:
+
+1. First download the DEM file using qgis-mcp download_file:
+   URL: ${tile.dtmUrl}
+
+2. Then use blender-mcp execute_blender_code to run the terrain renderer:
+   - Import lidar_terrain_renderer from C:/Users/chris/AlbertaLidar/peter-fidler
+   - Call render_terrain with the downloaded DEM path
+   - z_exaggeration: 1.25
+   - render_frames: 120
+   - output_dir: C:/Users/chris/LidarRenders
+   - render_type: animation`;
+
+    try {
+      await navigator.clipboard.writeText(mcpCommand);
+      setBlenderStatus('Copied! Paste in Claude Code');
+      setTimeout(() => setBlenderStatus(''), 3000);
+    } catch (err) {
+      setBlenderStatus('Copy failed');
+      setTimeout(() => setBlenderStatus(''), 2000);
+    }
+  };
 
   const dtmFilename = tile.dtmUrl.split('/').pop() || '';
   const dsmFilename = tile.dsmUrl.split('/').pop() || '';
@@ -168,6 +214,29 @@ const TileCard: React.FC<{ tile: LidarTile; isExpanded?: boolean }> = ({ tile, i
                 {dtmFilename && <p>DTM: {dtmFilename}</p>}
                 {dsmFilename && <p>DSM: {dsmFilename}</p>}
               </div>
+            </div>
+
+            <div className="space-y-2">
+              <h5 className="text-sm font-semibold text-cyan-400 flex items-center gap-2">
+                PeterFidler Tools
+              </h5>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  className="flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-lg text-sm font-medium bg-purple-600/50 hover:bg-purple-600 text-white transition-colors border border-purple-400/30"
+                  onClick={handleSendToQGIS}
+                >
+                  <span className="text-xs">QGIS</span>
+                  {qgisStatus && <span className="text-[10px] text-green-300">{qgisStatus}</span>}
+                </button>
+                <button
+                  className="flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-lg text-sm font-medium bg-orange-600/50 hover:bg-orange-600 text-white transition-colors border border-orange-400/30"
+                  onClick={handleSendToBlender}
+                >
+                  <span className="text-xs">Blender</span>
+                  {blenderStatus && <span className="text-[10px] text-green-300">{blenderStatus}</span>}
+                </button>
+              </div>
+              <p className="text-[10px] text-gray-500">Click to copy MCP command → paste in Claude Code</p>
             </div>
 
             {(tile.hillshadeUrl || tile.slopeUrl || tile.aspectUrl) && (
