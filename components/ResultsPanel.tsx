@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import type { LidarData, LatLngLiteral } from '../types';
-import { InfoIcon, LocationMarkerIcon, ExclamationIcon } from './icons';
+import { InfoIcon, LocationMarkerIcon, ExclamationIcon, DownloadIcon } from './icons';
 
 interface ResultsPanelProps {
   isLoading: boolean;
@@ -11,158 +11,249 @@ interface ResultsPanelProps {
 }
 
 const LoadingSpinner: React.FC = () => (
-    <div className="flex flex-col items-center justify-center text-center space-y-4">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-cyan-400"></div>
-        <p className="text-lg text-gray-300">Contacting Gemini...</p>
-        <p className="text-sm text-gray-500">Analyzing geographic data to find the best LiDAR match.</p>
+    <div className="flex flex-col items-center justify-center text-center space-y-6 p-12">
+        <div className="relative">
+            <div className="animate-spin rounded-full h-24 w-24 border-t-4 border-b-4 border-cyan-500"></div>
+            <div className="absolute inset-0 flex items-center justify-center">
+                <LocationMarkerIcon className="w-10 h-10 text-cyan-400 animate-pulse" />
+            </div>
+        </div>
+        <div className="space-y-3">
+            <p className="text-xl font-bold text-white uppercase tracking-tighter">AI Analysis Active</p>
+            <p className="text-xs text-gray-500 max-w-xs mx-auto leading-relaxed">Gemini is searching Natural Resources Canada archives to locate high-res tiles for this coordinate.</p>
+        </div>
     </div>
 );
 
 const InitialState: React.FC = () => (
-    <div className="text-center p-6 space-y-4">
-        <LocationMarkerIcon className="w-16 h-16 mx-auto text-cyan-400" />
-        <h2 className="text-2xl font-bold text-white">Find Alberta LiDAR Data</h2>
-        <p className="text-gray-400">
-            Click anywhere on the map of Alberta to drop a pin. We'll use AI to find the highest-resolution public LiDAR data available for that exact location.
-        </p>
+    <div className="text-center p-8 space-y-8 h-full flex flex-col justify-center">
+        <div className="w-24 h-24 bg-gray-800/50 rounded-3xl flex items-center justify-center mx-auto shadow-2xl border border-white/5">
+            <LocationMarkerIcon className="w-12 h-12 text-cyan-500" />
+        </div>
+        <div className="space-y-4">
+            <h2 className="text-3xl font-black text-white leading-none tracking-tighter uppercase">LiDAR Discovery</h2>
+            <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">
+                Select any location in Alberta to retrieve 1:1 scale elevation and surface models from public archives.
+            </p>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+            <div className="p-4 bg-gray-800/30 rounded-2xl border border-white/5 group hover:border-cyan-500/30 transition-all">
+                <span className="block text-2xl font-black text-cyan-400 group-hover:scale-110 transition-transform">1m</span>
+                <span className="text-[8px] text-gray-500 uppercase font-bold tracking-[0.2em]">High Res</span>
+            </div>
+            <div className="p-4 bg-gray-800/30 rounded-2xl border border-white/5 group hover:border-cyan-500/30 transition-all">
+                <span className="block text-2xl font-black text-cyan-400 group-hover:scale-110 transition-transform">.TIF</span>
+                <span className="text-[8px] text-gray-500 uppercase font-bold tracking-[0.2em]">GIS Format</span>
+            </div>
+        </div>
     </div>
 );
 
-const ErrorState: React.FC<{ error: string }> = ({ error }) => (
-    <div className="m-4 p-4 border border-red-500/30 bg-red-500/10 rounded-lg text-center space-y-3">
-        <ExclamationIcon className="w-12 h-12 mx-auto text-red-400" />
-        <h3 className="text-xl font-semibold text-red-300">An Error Occurred</h3>
-        <p className="text-red-400">{error}</p>
-        <p className="text-xs text-gray-500">Please try a different location or check your API key configuration.</p>
-    </div>
-);
-
-const CopyableInput: React.FC<{ label: string; value: string }> = ({ label, value }) => {
+const LidarFileCard: React.FC<{ label: string; url: string }> = ({ label, url }) => {
+    const [status, setStatus] = useState<'idle' | 'fetching' | 'error'>('idle');
     const [copied, setCopied] = useState(false);
-    const handleCopy = () => {
-        navigator.clipboard.writeText(value);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+
+    if (!url) return null;
+
+    const handleDownload = async (e: React.MouseEvent) => {
+        e.preventDefault();
+        setStatus('fetching');
+        try {
+            // Attempt a fetch-based download to handle potential browser header issues
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Network response was not ok');
+            const blob = await response.blob();
+            const downloadUrl = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            
+            // Extract filename from URL
+            const fileName = url.split('/').pop() || `${label.replace(/\s+/g, '_')}.tif`;
+            link.setAttribute('download', fileName);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.URL.revokeObjectURL(downloadUrl);
+            setStatus('idle');
+        } catch (err) {
+            console.error("Blob download failed, falling back to direct link", err);
+            // Fallback to direct link in new tab
+            window.open(url, '_blank');
+            setStatus('idle');
+        }
+    };
+
+    const handleCopyPath = (e: React.MouseEvent) => {
+        e.preventDefault();
+        try {
+            const path = new URL(url).pathname;
+            navigator.clipboard.writeText(path);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            navigator.clipboard.writeText(url);
+        }
     };
 
     return (
-        <div>
-            <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{label}</label>
-            <div className="flex items-center bg-gray-800 rounded-md p-2 mt-1">
-                <input
-                    type="text"
-                    value={value}
-                    readOnly
-                    className="flex-grow bg-transparent text-cyan-300 text-sm focus:outline-none font-mono"
-                    aria-label={label}
-                />
-                <button
-                    onClick={handleCopy}
-                    className="ml-2 px-3 py-1 bg-cyan-600 hover:bg-cyan-500 rounded text-white text-sm transition-colors duration-200 w-20 text-center"
-                    aria-live="polite"
+        <div className="p-5 bg-gray-800/50 rounded-2xl border border-white/5 shadow-xl hover:border-cyan-500/30 transition-all group">
+            <div className="flex justify-between items-start mb-4">
+                <div>
+                    <h4 className="text-white font-black text-xs uppercase tracking-widest">{label}</h4>
+                    <span className="text-[9px] text-gray-500 font-mono mt-0.5 block truncate max-w-[200px]">{url.split('/').pop()}</span>
+                </div>
+                <div className="bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20 text-[9px] font-black text-cyan-400 uppercase tracking-widest">
+                    TIFF
+                </div>
+            </div>
+            
+            <div className="flex flex-col gap-2">
+                <button 
+                    onClick={handleDownload}
+                    disabled={status === 'fetching'}
+                    className="flex items-center justify-center gap-2 w-full py-4 bg-cyan-600 hover:bg-cyan-500 disabled:bg-gray-700 text-white font-black uppercase text-xs rounded-xl transition-all shadow-lg shadow-cyan-900/20"
                 >
-                    {copied ? 'Copied!' : 'Copy'}
+                    {status === 'fetching' ? (
+                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                    ) : (
+                        <DownloadIcon className="w-4 h-4" />
+                    )}
+                    {status === 'fetching' ? 'Requesting...' : 'Direct Download'}
                 </button>
+                <div className="flex gap-2">
+                    <button 
+                        onClick={handleCopyPath}
+                        className="flex-1 text-[9px] text-gray-400 hover:text-white flex items-center justify-center gap-1.5 py-2.5 border border-white/5 rounded-lg hover:bg-gray-800 transition-all uppercase font-bold tracking-widest"
+                    >
+                        {copied ? 'Copied' : 'Copy Path'}
+                    </button>
+                    <a 
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 text-[9px] text-gray-400 hover:text-white flex items-center justify-center gap-1.5 py-2.5 border border-white/5 rounded-lg hover:bg-gray-800 transition-all uppercase font-bold tracking-widest"
+                    >
+                        Open Remote
+                    </a>
+                </div>
             </div>
         </div>
     );
 };
-
-const FtpFileDisplay: React.FC<{ label: string; url: string }> = ({ label, url }) => {
-    if (!url) {
-        return (
-            <div className="p-4 bg-gray-900/50 rounded-lg border border-gray-700 flex items-center justify-between">
-                <p className="font-medium text-gray-400">{label}</p>
-                <span className="text-sm text-gray-500 italic">Not available</span>
-            </div>
-        );
-    }
-    
-    let fullPath = '';
-    try {
-        const ftpUrl = url.replace(/^https?:\/\//, 'ftp://');
-        const urlObject = new URL(ftpUrl);
-        fullPath = urlObject.pathname;
-    } catch (e) {
-        fullPath = "Invalid URL format from API";
-    }
-
-
-    return (
-        <div className="p-4 bg-gray-900/50 rounded-lg border border-gray-700">
-             <p className="font-medium text-white mb-2">{label}</p>
-            <CopyableInput label="Full Remote Path" value={fullPath} />
-        </div>
-    );
-};
-
 
 const ResultsDisplay: React.FC<{ data: LidarData, location: LatLngLiteral }> = ({ data, location }) => (
-    <div className="space-y-6 w-full">
-        <div>
-            <h2 className="text-2xl font-bold text-cyan-300 tracking-wide break-words">{data.projectName}</h2>
-            <p className="text-sm text-gray-400">
-                Lat: {location.lat.toFixed(5)}, Lng: {location.lng.toFixed(5)}
-            </p>
-        </div>
+    <div className="space-y-8 w-full p-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <header>
+            <div className="flex items-center gap-2 mb-2">
+                <div className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse"></div>
+                <span className="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em]">Project Record Located</span>
+            </div>
+            <h2 className="text-3xl font-black text-white leading-tight tracking-tighter break-words uppercase">{data.projectName}</h2>
+            <div className="flex items-center gap-3 mt-3">
+                <div className="px-2 py-1 bg-gray-800 rounded text-[10px] font-mono text-cyan-500 border border-white/5">
+                    {location.lat.toFixed(5)}°N
+                </div>
+                <div className="px-2 py-1 bg-gray-800 rounded text-[10px] font-mono text-cyan-500 border border-white/5">
+                    {location.lng.toFixed(5)}°W
+                </div>
+            </div>
+        </header>
         
-        <div className="p-4 bg-gray-900/50 rounded-lg space-y-2 border border-gray-700">
-            <h3 className="flex items-center text-sm font-semibold text-gray-400 uppercase tracking-wider">
-                <InfoIcon className="w-4 h-4 mr-2" />
-                AI Analysis
-            </h3>
-            <p className="text-gray-300 text-sm font-light italic">"{data.reasoning}"</p>
+        <div className="p-5 bg-cyan-500/5 rounded-2xl border border-cyan-500/10 relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:scale-110 transition-transform">
+                <InfoIcon className="w-12 h-12 text-cyan-500" />
+            </div>
+            <p className="text-gray-300 text-xs leading-relaxed font-medium relative z-10">
+                {data.reasoning}
+            </p>
         </div>
 
         <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-white">Download Files</h3>
-            <div className="p-4 bg-blue-900/30 border border-blue-700 rounded-lg text-sm text-blue-200 space-y-3">
-                <div className="flex items-center font-semibold">
-                    <InfoIcon className="w-5 h-5 mr-2 flex-shrink-0" />
-                    <span>How to Download with an FTP Client</span>
-                </div>
-                <ol className="list-decimal list-inside space-y-2 pl-2 text-blue-100 font-light">
-                    <li>
-                        For <strong>Host</strong>, enter: <code className="bg-gray-700 px-1.5 py-0.5 rounded text-cyan-300">ftp.maps.canada.ca</code> and connect.
-                    </li>
-                    <li>
-                        Below, copy the <strong>Full Remote Path</strong> for the desired file (DEM or DSM).
-                    </li>
-                    <li>
-                       In your FTP client, paste the copied path into the server's path input field (it's usually located directly under the Host/Port connection bar).
-                    </li>
-                    <li>
-                        Press Enter. This will take you directly to the file's location.
-                    </li>
-                    <li>
-                        Drag the file from the server file list to your computer's file list to download.
-                    </li>
-                </ol>
+            <h3 className="text-xs font-black text-white flex items-center gap-2 uppercase tracking-[0.2em]">
+                Available Assets
+            </h3>
+            <div className="grid gap-4">
+                <LidarFileCard label="Digital Elevation Model" url={data.demUrl} />
+                <LidarFileCard label="Digital Surface Model" url={data.dsmUrl} />
             </div>
-            
-            <FtpFileDisplay label="Digital Elevation Model (DEM)" url={data.demUrl} />
-            <FtpFileDisplay label="Digital Surface Model (DSM)" url={data.dsmUrl} />
+        </div>
+
+        <div className="pt-8 border-t border-gray-800">
+            <h4 className="text-[10px] font-black text-gray-600 uppercase tracking-[0.3em] mb-4">GIS Integration</h4>
+            <div className="p-4 bg-gray-950 rounded-2xl border border-white/5 space-y-3">
+                <p className="text-[10px] text-gray-500 leading-relaxed italic">
+                    These .tif files are Georeferenced Tagged Image File Format, compatible with ArcGIS, QGIS, and Global Mapper.
+                </p>
+                <div className="flex gap-2">
+                    <div className="flex-1 bg-black/40 p-2 rounded-lg border border-white/5">
+                        <span className="block text-[8px] text-gray-600 uppercase font-bold mb-1">Datum</span>
+                        <code className="text-[9px] text-cyan-700">NAD83 (CSRS)</code>
+                    </div>
+                    <div className="flex-1 bg-black/40 p-2 rounded-lg border border-white/5">
+                        <span className="block text-[8px] text-gray-600 uppercase font-bold mb-1">Projection</span>
+                        <code className="text-[9px] text-cyan-700">UTM Zone 11/12</code>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 );
 
-
 const ResultsPanel: React.FC<ResultsPanelProps> = ({ isLoading, error, data, selectedLocation }) => {
   return (
-    <div className="p-6 h-full flex flex-col">
-        <header className="pb-4 border-b border-gray-700 mb-6">
-            <h1 className="text-3xl font-bold text-white">LiDAR<span className="text-cyan-400">Finder</span></h1>
-            <p className="text-sm text-gray-400">AI-Powered Data Discovery</p>
+    <div className="flex flex-col h-full bg-[#0d0d0d] overflow-hidden">
+        <header className="px-8 py-8 border-b border-gray-800 bg-gray-900/40 backdrop-blur-xl flex items-center justify-between">
+            <div className="flex flex-col">
+                <h1 className="text-2xl font-black text-white tracking-tighter leading-none">
+                    ALBERTA<span className="text-cyan-500">LIDAR</span>
+                </h1>
+                <span className="text-[9px] font-black text-gray-600 uppercase tracking-[0.4em] mt-1">Data Explorer</span>
+            </div>
+            <div className="p-2 bg-cyan-600/10 rounded-xl border border-cyan-500/20">
+                <DownloadIcon className="w-5 h-5 text-cyan-500" />
+            </div>
         </header>
-        <div className="flex-grow flex items-center justify-center">
-            {isLoading && <LoadingSpinner />}
-            {!isLoading && error && <ErrorState error={error} />}
-            {!isLoading && !error && data && selectedLocation && <ResultsDisplay data={data} location={selectedLocation} />}
-            {!isLoading && !error && !data && <InitialState />}
+
+        <div className="flex-grow overflow-y-auto custom-scrollbar">
+            {isLoading ? (
+                <LoadingSpinner />
+            ) : error ? (
+                <div className="p-10 text-center flex flex-col items-center justify-center h-full space-y-6">
+                    <div className="w-20 h-20 bg-red-500/10 rounded-3xl flex items-center justify-center border border-red-500/20 shadow-2xl">
+                        <ExclamationIcon className="w-10 h-10 text-red-500" />
+                    </div>
+                    <div className="space-y-3">
+                        <h3 className="text-xl font-black text-white uppercase tracking-tighter">Scan Interrupted</h3>
+                        <p className="text-xs text-gray-500 leading-relaxed max-w-[240px] mx-auto">{error}</p>
+                    </div>
+                    <button 
+                        onClick={() => window.location.reload()}
+                        className="px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white text-[10px] font-black uppercase tracking-widest rounded-xl transition-all border border-white/5"
+                    >
+                        Reset System
+                    </button>
+                </div>
+            ) : data && selectedLocation ? (
+                <ResultsDisplay data={data} location={selectedLocation} />
+            ) : (
+                <InitialState />
+            )}
         </div>
-        <footer className="pt-4 text-center text-xs text-gray-600 mt-6 border-t border-gray-700">
-            <p>Data sourced from Natural Resources Canada. AI analysis by Google Gemini.</p>
+
+        <footer className="px-8 py-6 bg-black border-t border-gray-900 flex items-center justify-between">
+            <span className="text-[9px] text-gray-600 font-black uppercase tracking-widest">© 2024 AB-LIDAR-FINDER</span>
+            <div className="flex items-center gap-2">
+                <div className="h-1.5 w-1.5 rounded-full bg-cyan-500"></div>
+                <span className="text-[9px] text-gray-400 font-bold uppercase tracking-widest">GEMINI PRO LIVE</span>
+            </div>
         </footer>
+
+        <style>{`
+            .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+            .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+            .custom-scrollbar::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+            .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #333; }
+        `}</style>
     </div>
   );
 };

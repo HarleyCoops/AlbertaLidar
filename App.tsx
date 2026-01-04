@@ -1,10 +1,10 @@
+
 import React, { useState, useCallback, useEffect } from 'react';
 import Map from './components/Map';
 import ResultsPanel from './components/ResultsPanel';
 import type { LidarData, LatLngLiteral } from './types';
 import { findLidarFile } from './services/geminiService';
 
-// Fix: Replaced `declare const` with `declare namespace` to correctly define the google.maps types for TypeScript.
 declare namespace google.maps {
   type MapMouseEvent = any;
 }
@@ -49,21 +49,24 @@ const App: React.FC = () => {
 
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-200 flex flex-col md:flex-row font-sans">
-      <main className="flex-grow h-screen md:w-2/3 flex flex-col">
+    <div className="flex flex-col md:flex-row h-screen w-screen overflow-hidden bg-black text-gray-200 font-sans">
+      {/* Map Container - Top on mobile (60%), Left-Fill on desktop */}
+      <div className="relative w-full h-[60%] md:h-full md:flex-1 z-0">
           <Map
             onMapClick={handleMapClick}
             markerPosition={markerPosition}
           />
-      </main>
-      <aside className="w-full md:w-1/3 bg-gray-800 shadow-2xl overflow-y-auto h-screen">
+      </div>
+      
+      {/* Sidebar - Bottom on mobile (40%), Right on desktop */}
+      <div className="w-full h-[40%] md:h-full md:w-[450px] bg-gray-900 shadow-2xl overflow-y-auto z-10 border-t md:border-t-0 md:border-l border-gray-800">
           <ResultsPanel 
             isLoading={isLoading}
             error={error}
             data={lidarData}
             selectedLocation={markerPosition}
           />
-      </aside>
+      </div>
     </div>
   );
 };

@@ -2,54 +2,50 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import type { LatLngLiteral, LidarData } from '../types';
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY as string });
-
 export async function findLidarFile(coords: LatLngLiteral): Promise<LidarData> {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY as string });
+  
   const prompt = `
-You are an expert assistant for Geographic Information Systems (GIS) and Canadian public data, specializing in LiDAR datasets.
+You are a Senior GIS Architect specializing in Natural Resources Canada (NRCAN) Open Data.
+Locate the specific High Resolution Digital Elevation Model (HRDEM) and Digital Surface Model (DSM) files for these exact coordinates in Alberta.
 
-Your task is to identify the corresponding High Resolution Digital Elevation Model (HRDEM) LiDAR file(s) available from Natural Resources Canada's Open Maps platform for the given geographic coordinates in Alberta, Canada.
+QUERY COORDINATES:
+Latitude: ${coords.lat}
+Longitude: ${coords.lng}
 
-Coordinates:
-- Latitude: ${coords.lat}
-- Longitude: ${coords.lng}
+ARCHIVE SCHEMA:
+1. Root Access: https://ftp.maps.canada.ca/pub/nrcan_rncan/elevation/hrdem_mnhrs/
+2. Pattern: Search within project folders (e.g., /hrdem-ab-fort-mcmurray-2018/, /hrdem-ab-calgary-2018/)
+3. File Type: You MUST find the 1m or 2m resolution .tif tiles.
+4. Naming: Look for files containing 'dem' and 'dsm' within the /1m/ or /2m/ subdirectories of the project.
 
-Reference Information:
-1.  **Dataset Source**: Natural Resources Canada. More info: https://natural-resources.canada.ca/science-data/data-analysis/geospatial-data-tools-services/new-lidar-derived-data-available-open-maps
-2.  **FTP Server**: The data is available on this public FTP server: https://ftp.maps.canada.ca/pub/nrcan_rncan/elevation/hrdem_mnhrs/
-3.  **File Naming**: The file naming convention is often in the format YYYY_YYYY_CC_nnnn_utmXX_DA. Your goal is to find the specific project folder (e.g., 'hrdem-ab-calgary-2018') and then identify the correct files.
-4.  **Resolution**: Prioritize the highest resolution data available for the location.
+CRITICAL CONSTRAINTS:
+- Return ONLY valid HTTPS links starting with https://ftp.maps.canada.ca/
+- Prioritize the most recent acquisition year available for the tile.
+- Do NOT hallucinate links. If a tile is not clearly identifiable, suggest the nearest available project area.
 
-Your goal is to return the direct FTP download links for the highest resolution Digital Elevation Model (DEM) and Digital Surface Model (DSM) files for the provided coordinates. If a specific file type isn't available, return an empty string for its URL. Provide a brief reasoning for your selection.
-
-Return the response ONLY in the specified JSON format.
+RESPONSE FORMAT (JSON):
+{
+  "projectName": "The official NRCAN project designation",
+  "demUrl": "Direct HTTPS link to the DEM .tif file",
+  "dsmUrl": "Direct HTTPS link to the DSM .tif file",
+  "reasoning": "Explain exactly which project area this tile belongs to and its resolution (1m/2m)."
+}
 `;
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-pro',
+      model: 'gemini-3-pro-preview',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            projectName: {
-              type: Type.STRING,
-              description: 'The name of the LiDAR project area covering the coordinates, derived from the FTP folder name (e.g., hrdem-ab-calgary-2018).',
-            },
-            demUrl: {
-              type: Type.STRING,
-              description: "The direct FTP URL for the highest resolution Digital Elevation Model (DEM) file. This will be a GeoTIFF (.tif) file, a standard raster format for elevation data.",
-            },
-            dsmUrl: {
-              type: Type.STRING,
-              description: "The direct FTP URL for the highest resolution Digital Surface Model (DSM) file. This will be a GeoTIFF (.tif) file, a standard raster format for elevation data.",
-            },
-            reasoning: {
-              type: Type.STRING,
-              description: 'A brief explanation of how the files were identified based on the coordinates.'
-            }
+            projectName: { type: Type.STRING },
+            demUrl: { type: Type.STRING },
+            dsmUrl: { type: Type.STRING },
+            reasoning: { type: Type.STRING }
           },
           required: ['projectName', 'demUrl', 'dsmUrl', 'reasoning'],
         },
@@ -57,10 +53,25 @@ Return the response ONLY in the specified JSON format.
     });
 
     const jsonText = response.text.trim();
-    return JSON.parse(jsonText) as LidarData;
+    const data = JSON.parse(jsonText);
+    
+    // Ensure links are absolute and use HTTPS
+    const validateLink = (url: string) => {
+        if (!url || !url.startsWith('http')) return '';
+        // Some models might return ftp://, convert to https://
+        return url.replace('ftp://', 'https://');
+    };
 
+    data.demUrl = validateLink(data.demUrl);
+    data.dsmUrl = validateLink(data.dsmUrl);
+
+    if (!data.demUrl && !data.dsmUrl) {
+      throw new Error("No specific LiDAR datasets were found for this exact point in the archive.");
+    }
+
+    return data as LidarData;
   } catch (error) {
-    console.error("Error calling Gemini API:", error);
-    throw new Error("Failed to retrieve LiDAR data from Gemini. The model may be unable to find data for this specific location.");
+    console.error("LiDAR Indexing Error:", error);
+    throw new Error("LiDAR tile could not be indexed for this location. Alberta coverage is nearly 100% in populated areas, but remote wilderness may lack high-res 1m coverage.");
   }
 }
