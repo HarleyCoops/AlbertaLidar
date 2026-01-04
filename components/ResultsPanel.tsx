@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { LatLngLiteral } from '../types';
-import type { LidarSearchResult, LidarProject, CoordinateSystemData } from '../services/lidarService';
+import type { LidarSearchResult, LidarTile } from '../services/lidarService';
 import { InfoIcon, LocationMarkerIcon, ExclamationIcon, DownloadIcon } from './icons';
 
 interface ResultsPanelProps {
@@ -97,19 +97,35 @@ const FtpLink: React.FC<{ label: string; url: string }> = ({ label, url }) => {
   );
 };
 
-const CoordSystemCard: React.FC<{ data: CoordinateSystemData }> = ({ data }) => (
-  <div className="space-y-2 p-3 bg-gray-800/30 rounded-lg">
-    <h5 className="text-sm font-semibold text-gray-300 uppercase">{data.name}</h5>
-    <FtpLink label="Digital Terrain Model (DTM)" url={data.ftpDtm} />
-    <FtpLink label="Digital Surface Model (DSM)" url={data.ftpDsm} />
-  </div>
-);
+const DownloadButton: React.FC<{ label: string; url: string; primary?: boolean }> = ({ label, url, primary = false }) => {
+  if (!url) return null;
 
-const ProjectCard: React.FC<{ project: LidarProject; isExpanded?: boolean }> = ({ project, isExpanded = false }) => {
+  const filename = url.split('/').pop() || 'file';
+
+  return (
+    <a
+      href={url}
+      download={filename}
+      className={`flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+        primary
+          ? 'bg-cyan-600 hover:bg-cyan-500 text-white'
+          : 'bg-gray-700 hover:bg-gray-600 text-gray-200'
+      }`}
+    >
+      <DownloadIcon className="w-4 h-4" />
+      {label}
+    </a>
+  );
+};
+
+const TileCard: React.FC<{ tile: LidarTile; isExpanded?: boolean }> = ({ tile, isExpanded = false }) => {
   const [expanded, setExpanded] = useState(isExpanded);
-  const yearDisplay = project.yearMax && project.yearMax !== project.yearMin
-    ? `${project.yearMin}-${project.yearMax}`
-    : project.yearMin;
+  const yearDisplay = tile.yearMax && tile.yearMax !== tile.yearMin
+    ? `${tile.yearMin}-${tile.yearMax}`
+    : tile.yearMin;
+
+  const dtmFilename = tile.dtmUrl.split('/').pop() || '';
+  const dsmFilename = tile.dsmUrl.split('/').pop() || '';
 
   return (
     <div className="border border-gray-700 rounded-lg overflow-hidden">
@@ -118,9 +134,12 @@ const ProjectCard: React.FC<{ project: LidarProject; isExpanded?: boolean }> = (
         className="w-full p-4 bg-gray-800/50 hover:bg-gray-800 transition-colors text-left flex items-center justify-between"
       >
         <div>
-          <h4 className="font-semibold text-cyan-300">{project.projectName}</h4>
+          <h4 className="font-semibold text-cyan-300">{tile.tileName}</h4>
           <p className="text-xs text-gray-400">
-            {project.provider} &bull; {yearDisplay}
+            {tile.projectName} &bull; {yearDisplay} &bull; {tile.resolution} resolution
+          </p>
+          <p className="text-xs text-gray-500">
+            ~{tile.tileAreaSqKm.toFixed(1)} km² ({(tile.tileAreaSqKm * 0.386102).toFixed(1)} sq mi)
           </p>
         </div>
         <span className="text-gray-400 text-xl">{expanded ? '−' : '+'}</span>
@@ -128,25 +147,45 @@ const ProjectCard: React.FC<{ project: LidarProject; isExpanded?: boolean }> = (
 
       {expanded && (
         <div className="p-4 space-y-4 bg-gray-900/30">
-          <div className="p-3 bg-blue-900/30 border border-blue-700 rounded-lg text-sm text-blue-200">
+          <div className="p-3 bg-green-900/30 border border-green-700 rounded-lg text-sm text-green-200">
             <div className="flex items-center font-semibold mb-2">
-              <InfoIcon className="w-4 h-4 mr-2" />
-              FTP Directory Access
+              <DownloadIcon className="w-4 h-4 mr-2" />
+              Direct GeoTIFF Downloads
             </div>
-            <p className="text-blue-100 text-xs">
-              These links open FTP directories containing GeoTIFF tiles. Use an FTP client or browser to download individual files.
+            <p className="text-green-100 text-xs">
+              Click to download the exact tile file. Open directly in QGIS or any GIS software.
             </p>
           </div>
 
-          {project.coordinateSystems.length > 0 ? (
-            <div className="space-y-3">
-              {project.coordinateSystems.map((cs, idx) => (
-                <CoordSystemCard key={idx} data={cs} />
-              ))}
+          <div className="space-y-3">
+            <div className="space-y-2">
+              <h5 className="text-sm font-semibold text-gray-300">Primary Data</h5>
+              <div className="grid grid-cols-2 gap-2">
+                <DownloadButton label="DTM" url={tile.dtmUrl} primary />
+                <DownloadButton label="DSM" url={tile.dsmUrl} primary />
+              </div>
+              <div className="text-xs text-gray-500 font-mono break-all">
+                {dtmFilename && <p>DTM: {dtmFilename}</p>}
+                {dsmFilename && <p>DSM: {dsmFilename}</p>}
+              </div>
             </div>
-          ) : (
-            <p className="text-gray-500 text-sm italic">No download paths available.</p>
-          )}
+
+            {(tile.hillshadeUrl || tile.slopeUrl || tile.aspectUrl) && (
+              <div className="space-y-2">
+                <h5 className="text-sm font-semibold text-gray-300">Derived Products</h5>
+                <div className="grid grid-cols-3 gap-2">
+                  <DownloadButton label="Hillshade" url={tile.hillshadeUrl} />
+                  <DownloadButton label="Slope" url={tile.slopeUrl} />
+                  <DownloadButton label="Aspect" url={tile.aspectUrl} />
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="text-xs text-gray-500 pt-2 border-t border-gray-700">
+            <p><strong>Coordinate System:</strong> {tile.coordSystem}</p>
+            <p><strong>Provider:</strong> {tile.provider}</p>
+          </div>
         </div>
       )}
     </div>
@@ -157,7 +196,7 @@ const ResultsDisplay: React.FC<{ data: LidarSearchResult; location: LatLngLitera
   <div className="space-y-6 w-full">
     <div>
       <h2 className="text-2xl font-bold text-cyan-300 tracking-wide">
-        {data.numberMatched} Project{data.numberMatched !== 1 ? 's' : ''} Found
+        {data.tiles.length} Tile{data.tiles.length !== 1 ? 's' : ''} Found
       </h2>
       <p className="text-sm text-gray-400">
         Lat: {location.lat.toFixed(5)}, Lng: {location.lng.toFixed(5)}
@@ -172,14 +211,14 @@ const ResultsDisplay: React.FC<{ data: LidarSearchResult; location: LatLngLitera
       <p className="text-gray-300 text-sm">
         High-Resolution Digital Elevation Model (HRDEM) data from Natural Resources Canada.
         DTM shows bare-earth elevation, DSM includes buildings and vegetation.
-        Files are GeoTIFF format at 1m or 2m resolution.
+        Click to download the exact GeoTIFF tile for your location.
       </p>
     </div>
 
     <div className="space-y-3">
-      <h3 className="text-lg font-semibold text-white">Available Projects</h3>
-      {data.projects.map((project, index) => (
-        <ProjectCard key={project.projectName} project={project} isExpanded={index === 0} />
+      <h3 className="text-lg font-semibold text-white">Available Tiles</h3>
+      {data.tiles.map((tile, index) => (
+        <TileCard key={tile.dtmUrl || index} tile={tile} isExpanded={index === 0} />
       ))}
     </div>
   </div>

@@ -37,7 +37,12 @@ const CesiumMap: React.FC<CesiumMapProps> = ({ onMapClick, markerPosition }) => 
       navigationHelpButton: false,
       fullscreenButton: false,
       infoBox: false,
-      selectionIndicator: false
+      selectionIndicator: false,
+      baseLayer: new Cesium.ImageryLayer(
+        new Cesium.OpenStreetMapImageryProvider({
+          url: 'https://a.tile.openstreetmap.org/'
+        })
+      )
     });
 
     // Set initial camera position over Alberta

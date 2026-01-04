@@ -1,26 +1,30 @@
 import type { LatLngLiteral } from '../types';
 
-export interface LidarProject {
+export interface LidarTile {
+  tileName: string;
   projectName: string;
   provider: string;
+  coordSystem: string;
   yearMin: number;
   yearMax: number | null;
-  coordinateSystems: CoordinateSystemData[];
-}
-
-export interface CoordinateSystemData {
-  name: string;
-  ftpDtm: string;
-  ftpDsm: string;
+  resolution: string;
+  dtmUrl: string;
+  dsmUrl: string;
+  hillshadeUrl: string;
+  slopeUrl: string;
+  aspectUrl: string;
+  tileAreaSqKm: number;
 }
 
 export interface LidarSearchResult {
   found: boolean;
-  projects: LidarProject[];
-  numberMatched: number;
+  tiles: LidarTile[];
+  coordinates: LatLngLiteral;
 }
 
-const ESRI_REST_URL = 'https://maps-cartes.services.geo.ca/server_serveur/rest/services/NRCan/coverage_HRDEM_en/MapServer/5/query';
+// Layer 2 = even UTM zones, Layer 3 = odd UTM zones
+const TILE_LAYER_EVEN = 'https://maps-cartes.services.geo.ca/server_serveur/rest/services/NRCan/coverage_HRDEM_en/MapServer/2/query';
+const TILE_LAYER_ODD = 'https://maps-cartes.services.geo.ca/server_serveur/rest/services/NRCan/coverage_HRDEM_en/MapServer/3/query';
 
 export async function findLidarFiles(coords: LatLngLiteral): Promise<LidarSearchResult> {
   const params = new URLSearchParams({
@@ -28,64 +32,70 @@ export async function findLidarFiles(coords: LatLngLiteral): Promise<LidarSearch
     geometryType: 'esriGeometryPoint',
     inSR: '4326',
     spatialRel: 'esriSpatialRelIntersects',
-    outFields: 'project_name,provider,year_min,year_max,coord_sys1,ftp_dtm1,ftp_dsm1,coord_sys2,ftp_dtm2,ftp_dsm2,coord_sys3,ftp_dtm3,ftp_dsm3',
+    outFields: 'tile_name,project_name,provider,coord_sys,year_min,year_max,ftp_dtm,ftp_dsm,ftp_dtmHS,ftp_dtmSlo,ftp_dtmAsp,SHAPE_Area',
     returnGeometry: 'false',
     f: 'json'
   });
 
   try {
-    const response = await fetch(`${ESRI_REST_URL}?${params}`);
+    // Query both even and odd UTM zone layers in parallel
+    const [evenResponse, oddResponse] = await Promise.all([
+      fetch(`${TILE_LAYER_EVEN}?${params}`),
+      fetch(`${TILE_LAYER_ODD}?${params}`)
+    ]);
 
-    if (!response.ok) {
-      throw new Error(`ESRI REST API returned ${response.status}: ${response.statusText}`);
+    if (!evenResponse.ok || !oddResponse.ok) {
+      throw new Error('ESRI REST API request failed');
     }
 
-    const data = await response.json();
+    const [evenData, oddData] = await Promise.all([
+      evenResponse.json(),
+      oddResponse.json()
+    ]);
 
-    if (data.error) {
-      throw new Error(data.error.message || 'ESRI REST API error');
-    }
+    // Combine features from both layers
+    const allFeatures = [
+      ...(evenData.features || []),
+      ...(oddData.features || [])
+    ];
 
-    const projects: LidarProject[] = (data.features || []).map((feature: any) => {
+    const tiles: LidarTile[] = allFeatures.map((feature: any) => {
       const attrs = feature.attributes;
-      const coordinateSystems: CoordinateSystemData[] = [];
+      const tileName = attrs.tile_name || '';
 
-      // Add coordinate systems that have data
-      if (attrs.coord_sys1 && attrs.ftp_dtm1) {
-        coordinateSystems.push({
-          name: attrs.coord_sys1,
-          ftpDtm: attrs.ftp_dtm1,
-          ftpDsm: attrs.ftp_dsm1 || ''
-        });
-      }
-      if (attrs.coord_sys2 && attrs.ftp_dtm2) {
-        coordinateSystems.push({
-          name: attrs.coord_sys2,
-          ftpDtm: attrs.ftp_dtm2,
-          ftpDsm: attrs.ftp_dsm2 || ''
-        });
-      }
-      if (attrs.coord_sys3 && attrs.ftp_dtm3) {
-        coordinateSystems.push({
-          name: attrs.coord_sys3,
-          ftpDtm: attrs.ftp_dtm3,
-          ftpDsm: attrs.ftp_dsm3 || ''
-        });
-      }
+      // Extract resolution from tile name (e.g., "1m_utm11_e_21_165" -> "1m")
+      const resMatch = tileName.match(/^(\d+m)/);
+      const resolution = resMatch ? resMatch[1] : 'unknown';
+
+      // Convert area from m² to km²
+      const tileAreaSqKm = (attrs.SHAPE_Area || 0) / 1_000_000;
 
       return {
+        tileName,
         projectName: attrs.project_name || 'Unknown Project',
-        provider: attrs.provider || 'Unknown',
+        provider: attrs.provider || 'NRCan',
+        coordSystem: attrs.coord_sys || '',
         yearMin: attrs.year_min || 0,
         yearMax: attrs.year_max || null,
-        coordinateSystems
+        resolution,
+        dtmUrl: attrs.ftp_dtm || '',
+        dsmUrl: attrs.ftp_dsm || '',
+        hillshadeUrl: attrs.ftp_dtmHS || '',
+        slopeUrl: attrs.ftp_dtmSlo || '',
+        aspectUrl: attrs.ftp_dtmAsp || '',
+        tileAreaSqKm
       };
     });
 
+    // Remove duplicates based on dtmUrl
+    const uniqueTiles = tiles.filter((tile, index, self) =>
+      index === self.findIndex(t => t.dtmUrl === tile.dtmUrl)
+    );
+
     return {
-      found: projects.length > 0,
-      projects,
-      numberMatched: projects.length
+      found: uniqueTiles.length > 0,
+      tiles: uniqueTiles,
+      coordinates: coords
     };
   } catch (error) {
     console.error('Error querying ESRI REST API:', error);
