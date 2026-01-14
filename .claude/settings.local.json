@@ -20,7 +20,8 @@
       "Bash(timeout:*)",
       "Bash(\"C:\\\\OSGeo4W\\\\bin\\\\python-qgis.bat\" -c:*)",
       "Bash(\"C:\\\\OSGeo4W\\\\bin\\\\python-qgis.bat\" \"C:\\\\Users\\\\chris\\\\qgis-mcp\\\\load_tile_now.py\")",
-      "Bash(dir \"C:\\\\Users\\\\chris\\\\LidarCache\\\\downloads\")"
+      "Bash(dir \"C:\\\\Users\\\\chris\\\\LidarCache\\\\downloads\")",
+      "Skill(google-earth-navigation)"
     ]
   }
 }

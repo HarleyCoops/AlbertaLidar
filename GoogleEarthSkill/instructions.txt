@@ -1,0 +1,32 @@
+Stage 1: Installation and Cache Configuration
+Before importing data, you must install the add-on and define where temporary data will be stored.
+1. Download the Add-on: Visit the Blender GIS GitHub page, download the zip file, and save it to your local machine.
+2. Install in Blender: Open Blender, go to Edit > Preferences > Add-ons, and click Install. Locate your downloaded blender-gis-master.zip and check the box to enable it.
+3. Set the Cache (Critical Step): Expand the add-on settings in the preferences window. Scroll down to the Cache Folder section and select a temporary file location on your computer.
+    ◦ Screenshot Recommendation: Show the Preferences window with the "Cache Folder" path highlighted to ensure the user doesn't skip this required setting.
+
+--------------------------------------------------------------------------------
+Stage 2: Defining Your Geographic Area
+This stage involves finding your target location using web-based maps directly inside the Blender viewport.
+4. Load the Basemap: In the 3D viewport, click the new GIS menu at the top, select Web Geo Data, and choose Basemap.
+5. Configure Source: Leave the source set to Google and the layer to Satellite, then press OK.
+6. Search for a Location: Press 'G' on your keyboard to open the search bar. Type your destination (e.g., "London") and set a zoom level (e.g., 15).
+7. Export the Selection: Once you have navigated to the specific area you want to model, press 'E'.
+    ◦ Screenshot Recommendation: Show the Blender viewport displaying the satellite map with the "G" search dialogue box open.
+
+--------------------------------------------------------------------------------
+Stage 3: Generating Terrain and 3D Geometry
+After exporting, you will have a flat 2D image plane. These steps transform it into a 3D environment.
+8. Apply Height Elevation: Select the image plane, go to GIS > Web Geo Data, and select Get SRTM. This will automatically displace the plane to match the real-world terrain (elevation).
+9. Import Open Street Map (OSM) Data: With the plane still selected, go to GIS > Web Geo Data > Get OSM.
+10. Select Data Layers: In the popup, hold Shift and drag to select all desired layers, such as Buildings, Highway, Landuse, and Railway.
+11. Enable Elevation Alignment: Crucial: Ensure "Elevation from object" is enabled. This ensures buildings and roads are placed correctly on top of your 3D terrain rather than sitting flat at the bottom of the scene.
+    ◦ Screenshot Recommendation: Show the "Get OSM" dialogue box with all layers selected and the "Elevation from object" checkbox clearly marked.
+
+--------------------------------------------------------------------------------
+Stage 4: Finalizing the Visuals
+Because the data import can take 10 to 15 minutes depending on the area's complexity, patience is required during processing.
+12. Optimize Shading: To better see the geometry of the buildings, go to the Shading menu and enable Cavity.
+13. Review Layers: You will now have organized collections in your outliner for different real-world features, allowing you to hide or edit specific elements like rivers or skyscrapers.
+Pro-Tip for Success: Do not select an area that is too large; importing an entire city at once may exceed your computer's memory limitations.
+To visualize this process, think of it like digital tracing: you are laying down a high-resolution "map" (the basemap), pulling it up into 3D using "topological data" (SRTM), and then "snapping" pre-made building blocks (OSM) onto that height to create a complete miniature world.
