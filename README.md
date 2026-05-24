@@ -4,22 +4,11 @@
 
 ---
 
-## TODO: QGIS 3D LiDAR Visualization
+## Outstanding Issues / Roadmap Focus
 
-**Goal:** Drop a pin on a location (e.g., buffalo jump) → download LiDAR → open in QGIS with 3D view where I can rotate and zoom around reconstructed terrain with vegetation removed.
-
-### Issues to Fix
-- [ ] **File size too large** - Currently downloading 10km x 10km tiles (~200MB). Need smaller area around the pin drop (e.g., 1km radius)
-- [ ] **No 3D visualization** - Need to set up QGIS 3D Map View that actually works
-- [ ] **Can't see terrain detail** - Need proper hillshade/3D rendering, not flat color maps
-- [ ] **Point cloud vs raster** - Consider using LAZ point cloud files instead of DTM rasters for true 3D point visualization
-
-### Options to Explore
-1. **QGIS 3D Map View** - View → 3D Map Views → New 3D Map View (needs testing)
-2. **QGIS Hillshade** - Layer Properties → Symbology → Hillshade render type
-3. **Point Cloud Support** - QGIS 3.18+ supports LAZ/LAS point clouds natively
-4. **Blender Pipeline** - Export terrain to Blender for cinematic 3D rendering
-5. **Clip to smaller extent** - Use GDAL to clip tiles to area of interest before loading
+*   **File Size Reduction**: Currently downloading massive 10km × 10km tiles (~200MB) from NRCan. The goal is to clip files to a smaller area of interest (e.g., 1km radius around the dropped pin) to optimize performance.
+*   **True 3D Point Visualization**: Exploring the use of LAZ point cloud files instead of flat DTM/DSM rasters.
+*   **QGIS & Blender Pipeline**: Enhancing the terrain detail using hillshade/3D rendering, setting up native QGIS 3D Map views, or exporting to Blender for cinematic 3D terrain flyovers.
 
 ### Data Types Available from NRCan
 - **DTM (Digital Terrain Model)** - Bare ground, vegetation removed (what we want)
