@@ -1,91 +1,63 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+# Archaeo-LiDAR: Automated Feature Extraction and Spatial Pattern Matching in Anthropogenic Landscapes
 
-# Project Peter Fidler
-### *Deciphering Cultural and Anthropogenic Footprints in the Canadian Landscape via High-Resolution LiDAR*
-
-[![Vite Build](https://img.shields.io/badge/Vite-Built-green.svg?style=flat-square&logo=vite)](https://vite.dev)
-[![React Version](https://img.shields.io/badge/React-19-blue.svg?style=flat-square&logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Typed-blue.svg?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-
-</div>
+An academic-grade, automated computational pipeline for the discovery, extraction, and spatial pattern classification of archaeological sites across the Canadian landscape using high-resolution LiDAR Digital Terrain Models (DTMs) and LAZ point clouds.
 
 ---
 
-## The Vision: Deciphering the Earth's Memory
+## Abstract and System Architecture
 
-Every civilization, culture, and corporation that has inhabited the Canadian vastness has left a signature in the landscape. Some are prominent, like modern cities; others are faint, hidden beneath centuries of soil, dense vegetation, and river silt. 
+This repository implements a high-performance geospatial processing system designed to identify and visualize anthropomorphic landscape modifications. It bridges the gap between raw public remote-sensing databases and professional GIS/rendering environments (QGIS and Blender), with a focus on preserving and analyzing historical features of cultural significance.
 
-**Project Peter Fidler** (named after the English explorer, surveyor, and cartographer of the Hudson's Bay Company) is an advanced archaeo-informatics system. We have built an automated pipeline that can discover, download, and analyze high-resolution LiDAR data, stripping away vegetation to reveal the bare earth below. 
+The pipeline integrates the **Borden System**—the standard national archaeological coordinate registry utilized by the **Canadian Archaeological Association (CAA)**—to perform targeted geospatial analysis of known and potential sites.
 
-By integrating the **Borden System**—the national archaeological site coordinate standard recognized by the **Canadian Archaeological Association (CAA)**—we are transforming how we locate, visualize, and protect historic sites.
-
-```
-                  THE PETER FIDLER ARCHITECTURE
-                  
-     [ Interactive 3D Web App ] <---> [ Borden Site DB ]
-                 │
-                 ▼
-    [ NRCan HRDEM API Discovery ]
-                 │
-                 ▼ (Bare-Earth DTM / LAZ Point Clouds)
-   ┌─────────────┴─────────────┐
-   ▼                           ▼
-[ QGIS 3D GIS Bridge ]   [ Blender Cinematic Renderer ]
- - Auto-CRS Projection    - Geometry Node Terrain Generators
- - Bare-Earth Hillshade   - Cycles GPU Movie-Quality Flyovers
+```mermaid
+graph TD
+    A[Borden Coordinate Input] --> B[NRCan HRDEM REST API Query]
+    B --> C[Retrieve 10km x 10km DTM / LAZ Tiles]
+    C --> D[Programmatic Spatial Clipping to 1km AOI]
+    D --> E[Bare-Earth Terrain Classification Engine]
+    E --> F[QGIS Automated 3D GIS Project Loading]
+    E --> G[Blender Cycles 3D Mesh Generation & Render]
 ```
 
 ---
 
-## The Science: Corporate Blueprints vs. Cultural Footprints
+## Core Scientific Methodology
 
-Our core research explores the concept of **Landform Pattern Matching**. We are building a statistical analysis engine capable of distinguishing natural topography from historical human intervention by analyzing subtle patterns in bare-earth LiDAR datasets.
+Our research centers on automated **Landform Pattern Matching**—developing algorithms capable of distinguishing geological formations from highly degraded archaeological remnants. This tool extracts micro-topographical variances by stripping vegetative canopies (Bare-Earth classification) and running statistical classifiers over the resulting surfaces.
 
-### Corporate Uniformity (The Hudson's Bay Company)
-The Hudson's Bay Company and early colonial ventures operated as corporate entities governed by standardized training methods, structural rules, and military/trading guidelines. 
-*   **Geometric Rules**: Forts, trading posts, and colonial camps followed strict rules regarding construction, size, aspect ratio, and cardinal orientation.
-*   **The Signature**: These sites present sharp, rectilinear shapes—right angles, palisades, bastions, and systematic trenching—which are mathematically unique compared to natural landscapes.
+### Comparative Spatial Morphology
 
-### Cultural Harmonics (First Nations Camps)
-In contrast, Indigenous camps, tipi rings, and processing sites (like buffalo jumps) reflect systems of harmony, landscape navigation, and cultural rules optimized over thousands of years.
-*   **Geometric Rules**: Circular cluster arrangements, seasonal orientations (such as door-openings facing away from prevailing winds), and tactical proximity to natural topography (cliffs, creeks, coulees).
-*   **The Signature**: Gentle, repeating circular patterns and strategic soil density modifications that manifest as subtle elevation variations.
+The computational model differentiates between two distinct spatial and architectural paradigms:
 
-Our statistical tool parses high-density Digital Terrain Models (DTMs) to detect these geometric and spatial signatures, acting as an automated "pattern matcher" across thousands of square kilometers of Canadian wilderness.
+#### 1. Corporate Uniformity: Standardized Colonial Cartography
+The Hudson's Bay Company (HBC) and contemporary colonial actors operated under centralized corporate and military doctrines. Their physical sites (forts, trading posts, and colonies) represent highly structured, geometric intrusions into the landscape.
+*   **Geometric Parameters**: Rectilinear boundaries, precise right-angle intersections, systematic fortification sizing, and cardinal orientation of bastions and palisades.
+*   **Signal Signature**: Sharp, high-frequency linear gradients in the elevation profile that remain detectable through sub-surface anomalies even after centuries of degradation and erosion.
 
----
-
-## Gallery: Visualizing the Landscape
-
-### The Interactive 3D Cesium Explorer
-Drop pins on known archaeological boundaries or enter precise Borden designations to automatically pull live coverage tiles.
-<div align="center">
-<img width="800" alt="Cesium Globe Interface" src=".playwright-mcp/cesium-globe.png" />
-</div>
-
-### Reconstructed Terrains
-Strip away forests and undergrowth to reveal the absolute raw topography.
-<div align="center">
-<img width="800" alt="Terrain Exploration" src=".playwright-mcp/cesium-after-drag.png" />
-</div>
+#### 2. Indigenous Cultural Harmonics: Topologically Adaptive Landscapes
+First Nations spatial footprints (tipi ring clusters, bison driving lanes, and processing sites like buffalo jumps) reflect sophisticated adaptions to local geomorphology.
+*   **Geometric Parameters**: Circular and curvilinear geometries, localized clustered arrangements, and tactical alignment with natural landscape features (cliffs, coulees, and river drainage systems).
+*   **Signal Signature**: Low-amplitude, repeating circular micro-elevations (such as stone circles under sediment) and highly structured linear patterns (drive lanes) converging on natural geographic drop-offs.
 
 ---
 
-## Core Capabilities
+## Pipeline Capabilities and Module Specifications
 
-### 1. Automated LiDAR Discovery (services/lidarService.ts)
-Direct integration with the **Natural Resources Canada (NRCan) High-Resolution Digital Elevation Model (HRDEM)** database. The app queries ESRI MapServer layers in parallel to locate available bare-earth data for any given coordinate on the globe.
+### 1. Automated GIS Query and Sub-Tile Clipping
+To resolve performance limits caused by downloading massive 10km x 10km tiles (~200MB) from the Natural Resources Canada (NRCan) database, the pipeline automates:
+*   **API Interrogation**: Interrogates the ESRI MapServer REST layers to determine local UTM coordinate coverage.
+*   **GDAL/Rasterio Sub-Tile Clipping**: Programmatically slices the source GeoTIFF/LAZ file to a precise 1km radius Area of Interest (AOI) around the Borden coordinate, reducing file size by 99% for real-time visualization.
 
-### 2. QGIS GIS Bridge (peter-fidler/qgis_bridge.py)
-An automated QGIS workflow script. Run within the QGIS Python Console, it downloads targeted LiDAR GeoTIFF tiles and loads them directly into your active project, auto-configuring the Coordinate Reference System (CRS) for immediate geospatial analysis.
+### 2. Automated QGIS Integration (`peter-fidler/qgis_bridge.py`)
+This module enables programmatic loading of remote sensing data directly into QGIS:
+*   Auto-resolves appropriate local Projected Coordinate Systems (e.g., UTM Zone 11N or 12N) based on the target coordinate.
+*   Constructs hillshade, slope, and aspect layers to highlight micro-topographical structural details.
 
-### 3. Blender Cinematic Renderer (peter-fidler/lidar_terrain_renderer.py)
-An advanced Python script that drives Blender's rendering engine (using `bpy` and `bmesh`).
-*   **DEM Loader**: Reads GeoTIFF files and builds high-density 3D meshes using true elevation data.
-*   **Cinematic Camera**: Sets up an automated, mathematically perfect camera orbit around the area of interest.
-*   **Cycles Engine**: Renders high-fidelity, movie-quality terrain flyover videos (`.mp4`) with realistic lighting, shadows, and geological hillshading.
+### 3. Blender Cycles Terrain flyovers (`peter-fidler/lidar_terrain_renderer.py`)
+A custom Python implementation leveraging Blender's `bpy` and `bmesh` APIs to produce movie-quality, medically accurate 3D terrain reconstructions:
+*   **High-Density Mesh Construction**: Converted from Bare-Earth Digital Terrain Models with user-controlled vertical exaggeration (Z-scale) to accentuate micro-topography.
+*   **Cycles GPU Renderer Setup**: Implements realistic light path calculations, sun angle simulation, and cinematic camera tracking to capture micro-topological features.
 
 ---
 
@@ -93,65 +65,62 @@ An advanced Python script that drives Blender's rendering engine (using `bpy` an
 
 ### Prerequisites
 *   **Node.js** (v18+)
-*   **Python 3.10+** (with `rasterio`, `numpy`, and `matplotlib` for GIS tools)
-*   **Blender** (for cinematic renderings)
+*   **Python 3.10+** (with `rasterio`, `numpy`, and `matplotlib` installed)
+*   **Blender** (with `bpy` capability)
 
-### Step 1: Clone & Configure
+### Step 1: Environment Setup
+Clone the repository and install the web dashboard dependencies:
 ```bash
 git clone https://github.com/HarleyCoops/AlbertaLidar.git
 cd AlbertaLidar
 npm install
 ```
 
-### Step 2: Setup Environment Keys
-Create a `.env.local` file at the root:
+### Step 2: API Credentials
+Create a `.env.local` file at the root level of the project:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 REACT_APP_GOOGLE_MAPS_API_KEY=your_google_maps_key_here
 ```
 
-### Step 3: Launch Web Interface
+### Step 3: Run the Web Dashboard
 ```bash
 npm run dev
 ```
-Open your browser to `http://localhost:5173` to explore the interactive 3D map!
 
 ---
 
-## Generating Movie-Quality Terrain Flyovers in Blender
+## Executing the Blender Rendering Pipeline
 
-To render a 3D LiDAR tile in Blender, use the automated script in the `peter-fidler` toolkit:
+The rendering system can be invoked programmatically via the python command line to process and render bare-earth terrains:
 
 ```python
 import sys
-# Insert path to your local clone
+# Update to reflect the path of your local repository installation
 sys.path.insert(0, r"C:/Users/admin/AppData/Local/Temp/opencode/AlbertaLidar/peter-fidler")
 from lidar_terrain_renderer import render_terrain
 
-# Render bare-earth terrain with vertical exaggeration
-result = render_terrain({
-    "dem_path": "path/to/downloaded_bare_earth_dtm.tif",
-    "z_exaggeration": 1.3,
+# Generate bare-earth 3D terrain animations
+render_result = render_terrain({
+    "dem_path": "path/to/downloaded_dem_tile.tif",
+    "z_exaggeration": 1.25,
     "render_frames": 120,
     "output_dir": "C:/Users/admin/LidarRenders",
-    "render_type": "animation"  # or "still"
+    "render_type": "animation"
 })
 
-print(f"Render completed: {result['output_path']}")
+print(f"Render completed. Output file: {render_result['output_path']}")
 ```
 
 ---
 
-## Outstanding Issues & Active Development
-*   **File Size Optimization**: Clipping the massive 10km × 10km NRCan LiDAR tiles (~200MB) to a tight 1km radius around the target Borden coordinate prior to local processing.
-*   **True 3D Point Visualization**: Transitioning from raster heights to processing raw LAZ point clouds natively.
-*   **Pattern Matching Classifier**: Developing the machine-learning/statistical classification module to auto-detect palisades, bastions, and circular clusters in new bare-earth scans.
+## Active Development and Research Initiatives
+*   **Localized Sub-Grid Extraction**: Programmatic clipping of LiDAR data down to small grids using coordinate offsets before importing to GIS systems.
+*   **LAZ Native Classification**: Transitioning from rasterized DTMs to native point-cloud processing of raw LAZ files to evaluate 3D structural patterns directly.
+*   **Geospatial Machine Learning Classifiers**: Creating supervised neural-network models trained on known HBC and First Nations configurations to automate predictive spatial sweeps for undiscovered sites.
 
 ---
 
-## Acknowledgments & Affiliations
-*   **Canadian Archaeological Association (CAA)** and the **Borden System of Canada**.
-*   **Natural Resources Canada (NRCan)** for their incredible High-Resolution Digital Elevation Model (HRDEM) open-data coverage.
-*   The open-source communities behind **CesiumJS**, **QGIS**, and **Blender**.
-
-*Developed to protect and explore Canada's hidden historic landscapes.*
+## References & Data Sources
+*   **Natural Resources Canada (NRCan)**: High-Resolution Digital Elevation Model (HRDEM) Open Data Program.
+*   **Borden System of Canada**: Under the guidance and standards of the Canadian Archaeological Association (CAA).
