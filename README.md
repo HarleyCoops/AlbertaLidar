@@ -13,11 +13,11 @@
 
 ---
 
-## 📖 The Vision: Deciphering the Earth's Memory
+## The Vision: Deciphering the Earth's Memory
 
 Every civilization, culture, and corporation that has inhabited the Canadian vastness has left a signature in the landscape. Some are prominent, like modern cities; others are faint, hidden beneath centuries of soil, dense vegetation, and river silt. 
 
-**Project Peter Fidler** (named after the legendary English explorer, surveyor, and cartographer of the Hudson's Bay Company) is an advanced archaeo-informatics system. We have built an automated pipeline that can discover, download, and analyze high-resolution LiDAR data, stripping away vegetation to reveal the bare earth below. 
+**Project Peter Fidler** (named after the English explorer, surveyor, and cartographer of the Hudson's Bay Company) is an advanced archaeo-informatics system. We have built an automated pipeline that can discover, download, and analyze high-resolution LiDAR data, stripping away vegetation to reveal the bare earth below. 
 
 By integrating the **Borden System**—the national archaeological site coordinate standard recognized by the **Canadian Archaeological Association (CAA)**—we are transforming how we locate, visualize, and protect historic sites.
 
@@ -39,16 +39,16 @@ By integrating the **Borden System**—the national archaeological site coordina
 
 ---
 
-## 🔍 The Science: Corporate Blueprints vs. Cultural Footprints
+## The Science: Corporate Blueprints vs. Cultural Footprints
 
 Our core research explores the concept of **Landform Pattern Matching**. We are building a statistical analysis engine capable of distinguishing natural topography from historical human intervention by analyzing subtle patterns in bare-earth LiDAR datasets.
 
-### 🏛️ Corporate Uniformity (The Hudson's Bay Company)
-The Hudson's Bay Company and early colonial ventures operated as corporate entities governed by standardized training methods, structural rules, and rigorous military/trading guidelines. 
+### Corporate Uniformity (The Hudson's Bay Company)
+The Hudson's Bay Company and early colonial ventures operated as corporate entities governed by standardized training methods, structural rules, and military/trading guidelines. 
 *   **Geometric Rules**: Forts, trading posts, and colonial camps followed strict rules regarding construction, size, aspect ratio, and cardinal orientation.
 *   **The Signature**: These sites present sharp, rectilinear shapes—right angles, palisades, bastions, and systematic trenching—which are mathematically unique compared to natural landscapes.
 
-### 🌲 Cultural Harmonics (First Nations Camps)
+### Cultural Harmonics (First Nations Camps)
 In contrast, Indigenous camps, tipi rings, and processing sites (like buffalo jumps) reflect systems of harmony, landscape navigation, and cultural rules optimized over thousands of years.
 *   **Geometric Rules**: Circular cluster arrangements, seasonal orientations (such as door-openings facing away from prevailing winds), and tactical proximity to natural topography (cliffs, creeks, coulees).
 *   **The Signature**: Gentle, repeating circular patterns and strategic soil density modifications that manifest as subtle elevation variations.
@@ -57,7 +57,7 @@ Our statistical tool parses high-density Digital Terrain Models (DTMs) to detect
 
 ---
 
-## 🖼️ Gallery: Visualizing the Landscape
+## Gallery: Visualizing the Landscape
 
 ### The Interactive 3D Cesium Explorer
 Drop pins on known archaeological boundaries or enter precise Borden designations to automatically pull live coverage tiles.
@@ -73,15 +73,15 @@ Strip away forests and undergrowth to reveal the absolute raw topography.
 
 ---
 
-## 🛠️ Core Capabilities
+## Core Capabilities
 
-### 1. Automated LiDAR Discovery (`services/lidarService.ts`)
+### 1. Automated LiDAR Discovery (services/lidarService.ts)
 Direct integration with the **Natural Resources Canada (NRCan) High-Resolution Digital Elevation Model (HRDEM)** database. The app queries ESRI MapServer layers in parallel to locate available bare-earth data for any given coordinate on the globe.
 
-### 2. QGIS GIS Bridge (`peter-fidler/qgis_bridge.py`)
+### 2. QGIS GIS Bridge (peter-fidler/qgis_bridge.py)
 An automated QGIS workflow script. Run within the QGIS Python Console, it downloads targeted LiDAR GeoTIFF tiles and loads them directly into your active project, auto-configuring the Coordinate Reference System (CRS) for immediate geospatial analysis.
 
-### 3. Blender Cinematic Renderer (`peter-fidler/lidar_terrain_renderer.py`)
+### 3. Blender Cinematic Renderer (peter-fidler/lidar_terrain_renderer.py)
 An advanced Python script that drives Blender's rendering engine (using `bpy` and `bmesh`).
 *   **DEM Loader**: Reads GeoTIFF files and builds high-density 3D meshes using true elevation data.
 *   **Cinematic Camera**: Sets up an automated, mathematically perfect camera orbit around the area of interest.
@@ -89,7 +89,7 @@ An advanced Python script that drives Blender's rendering engine (using `bpy` an
 
 ---
 
-## 🚀 Installation & Local Development
+## Installation & Local Development
 
 ### Prerequisites
 *   **Node.js** (v18+)
@@ -118,7 +118,7 @@ Open your browser to `http://localhost:5173` to explore the interactive 3D map!
 
 ---
 
-## 🎬 Generating Movie-Quality Terrain Flyovers in Blender
+## Generating Movie-Quality Terrain Flyovers in Blender
 
 To render a 3D LiDAR tile in Blender, use the automated script in the `peter-fidler` toolkit:
 
@@ -142,16 +142,16 @@ print(f"Render completed: {result['output_path']}")
 
 ---
 
-## 📍 Outstanding Issues & Active Development
+## Outstanding Issues & Active Development
 *   **File Size Optimization**: Clipping the massive 10km × 10km NRCan LiDAR tiles (~200MB) to a tight 1km radius around the target Borden coordinate prior to local processing.
 *   **True 3D Point Visualization**: Transitioning from raster heights to processing raw LAZ point clouds natively.
 *   **Pattern Matching Classifier**: Developing the machine-learning/statistical classification module to auto-detect palisades, bastions, and circular clusters in new bare-earth scans.
 
 ---
 
-## 📜 Acknowledgments & Affiliations
+## Acknowledgments & Affiliations
 *   **Canadian Archaeological Association (CAA)** and the **Borden System of Canada**.
 *   **Natural Resources Canada (NRCan)** for their incredible High-Resolution Digital Elevation Model (HRDEM) open-data coverage.
 *   The open-source communities behind **CesiumJS**, **QGIS**, and **Blender**.
 
-*Developed with ❤️ to protect and explore Canada's hidden historic landscapes.*
+*Developed to protect and explore Canada's hidden historic landscapes.*
