@@ -354,13 +354,28 @@ To publish: in **Settings → Pages**, set Source = **Deploy from a branch**, Br
 
 What works now: the finder app; the NRCan REST queries with even/odd UTM dedupe; the Blender orbit-render demo; the v3 raster detector + candidate picker; **native LAZ point-cloud processing end-to-end** (coverage → density → slice → stage visuals → Blender scene); **the soil-disturbance detector, field-validated at Buckingham House**; **the Borden grid database with per-site density ranking**.
 
-What's next:
-- Point the pipeline at the top of the table: pull the Calgary West tiles over Paskapoo Slopes and Nose Hill (100+ pts/m²) and run the disturbance detector on ring-scale signatures instead of pit-scale.
-- Add rectangularity/circularity scoring to `06` so palisade lines and stone circles are detected as *shapes*, not just clustered pits.
-- Replace the Blender placeholder plane with the real PLY point-cloud scene (done for forts; wire into the flythrough rig).
-- Overlay 1940s NAPL historical aerial imagery to rule modern provenance in or out for any new candidate.
-- Multi-tile baseline statistics so a candidate's anomalousness is quantified, not just ranked.
-- Watch the CanElevation index for new flights over the gap list — especially Head-Smashed-In and Suffield.
+The next pass is not "more pits." It is a shape-aware search. Calgary West is the obvious
+stress test: Paskapoo Slopes and Nose Hill sit under the densest open point clouds in the
+table, where ring-scale stone features should have enough returns to score as geometry rather
+than noise. Any hit still stays a candidate until it survives historical imagery, baseline
+statistics, and the public-coordinate caveats above.
+
+```mermaid
+flowchart LR
+    A["Calgary West tiles<br/>Paskapoo Slopes + Nose Hill"] --> B["Shape detector<br/>rings, rows, rectangles"]
+    B --> C["Candidate checks<br/>NAPL aerials + multi-tile baseline"]
+    C --> D["Human render<br/>real PLY in Blender flythrough"]
+    D --> E["Coverage watch<br/>Head-Smashed-In + Suffield"]
+```
+
+| Track | Next move | Output |
+|------|-----------|--------|
+| High-density target run | Pull the Calgary West COPC tiles over Paskapoo Slopes and Nose Hill, then run `06` at ring scale instead of cellar-pit scale. | A first candidate set from 60-107 pts/m² data, tuned for low cobble rings and drive-lane traces. |
+| Shape scoring | Extend `pipeline/06_disturbance_detector.py` with rectangularity and circularity scores so palisade lines, cellar rows, stone circles, and annular traces are detected as forms. | Ranked shapes, not just clustered depression blobs. |
+| Blender flythrough | Replace the placeholder plane in the `Blender/` flythrough rig with the real PLY point-cloud scene already proven for the forts. | A cinematic orbit through the same evidence used by the detector. |
+| Provenance filter | Overlay 1940s NAPL aerial imagery wherever a new candidate appears. | Modern tracks, grading, roads, cutlines, and agricultural scars get ruled in or out before any archaeological claim. |
+| Anomaly baseline | Build multi-tile background statistics so each candidate is compared against nearby terrain, vegetation, slope, and acquisition noise. | An anomalousness score with context, not just an internal detector rank. |
+| Gap watch | Recheck the CanElevation index for new flights over the no-coverage anchors, especially Head-Smashed-In and Suffield. | A repeatable alert path for the moment key Indigenous-geometry landscapes enter the open-data record. |
 
 ---
 

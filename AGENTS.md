@@ -154,3 +154,5 @@ framework; `npm run dev` on :3001. Conventional commits (`feat:`, `fix:`, `docs:
 4. NAPL 1940s air-photo overlay to filter modern provenance on any new candidate.
 5. Add per-block point *counts* (not just density) to the Borden GeoJSON so block-level
    completeness can be quantified.
+
+## Imported Claude Cowork project instructions
