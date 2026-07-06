@@ -1,0 +1,302 @@
+[
+ {
+  "site": "Paskapoo Slopes (Calgary)",
+  "borden": "EgPn-?",
+  "kind": "tipi rings + bison processing",
+  "lat": 51.07,
+  "lon": -114.2,
+  "approx": true,
+  "project": "Calgary_West_utm11_2020",
+  "density": 106.6,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20201003_NAD83CSRS_UTM11_1km_E6960_N56610_CLASS.copc.laz"
+ },
+ {
+  "site": "Fort Calgary (NWMP 1875)",
+  "borden": "EgPm-?",
+  "kind": "mounted police fort at Bow/Elbow",
+  "lat": 51.0453,
+  "lon": -114.0431,
+  "approx": false,
+  "project": "Calgary_West_utm11_2020",
+  "density": 100.5,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20201004_NAD83CSRS_UTM11_1km_E7070_N56590_CLASS.copc.laz"
+ },
+ {
+  "site": "Fish Creek Park sites",
+  "borden": "EfPm-?",
+  "kind": "campsites + bison kills",
+  "lat": 50.917,
+  "lon": -114.07,
+  "approx": true,
+  "project": "Calgary_West_utm11_2020",
+  "density": 61.9,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20201007_NAD83CSRS_UTM11_1km_E7050_N56440_CLASS.copc.laz"
+ },
+ {
+  "site": "Nose Hill tipi rings (Calgary)",
+  "borden": "EgPm-?",
+  "kind": "stone circles in city park",
+  "lat": 51.11,
+  "lon": -114.11,
+  "approx": true,
+  "project": "Calgary_West_utm11_2020",
+  "density": 60.9,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20201008_NAD83CSRS_UTM11_1km_E7020_N56660_CLASS.copc.laz"
+ },
+ {
+  "site": "Fort Whoop-Up",
+  "borden": "DkPf-?",
+  "kind": "whisky post 1869",
+  "lat": 49.6866,
+  "lon": -112.8628,
+  "approx": true,
+  "project": "Lethbridge_2019",
+  "density": 30.5,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Lethbridge_2019/AB_Lethbridge2019_20190609_NAD83CSRS_UTM12_1km_E3650_N55050_CLASS.copc.laz"
+ },
+ {
+  "site": "Fort Macleod (NWMP 1874)",
+  "borden": "DkPi-?",
+  "kind": "mounted police fort",
+  "lat": 49.7231,
+  "lon": -113.4042,
+  "approx": false,
+  "project": "Fort_MacLeod_2018",
+  "density": 22.8,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Fort_MacLeod_2018/pc_082H11NW37NW_20181026.copc.laz"
+ },
+ {
+  "site": "Fort George (NWC, 1792)",
+  "borden": "FlOq-?",
+  "kind": "fur-trade post",
+  "lat": 53.8667,
+  "lon": -110.7667,
+  "approx": false,
+  "project": "Frog_Lake_2024",
+  "density": 21.2,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Frog_Lake_2024/AB_ExistingLiDAR2026_20241015_NAD83CSRS_UTMZ12_1Km_E5150_N59680_CLASS.copc.laz"
+ },
+ {
+  "site": "Buckingham House (HBC, 1792)",
+  "borden": "FlOq-?",
+  "kind": "fur-trade post (our detection)",
+  "lat": 53.8669,
+  "lon": -110.7692,
+  "approx": false,
+  "project": "Frog_Lake_2024",
+  "density": 21.2,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Frog_Lake_2024/AB_ExistingLiDAR2026_20241015_NAD83CSRS_UTMZ12_1Km_E5150_N59680_CLASS.copc.laz"
+ },
+ {
+  "site": "Glenbow Ranch tipi rings",
+  "borden": "EgPo-?",
+  "kind": "stone circles above Bow River",
+  "lat": 51.083,
+  "lon": -114.36,
+  "approx": true,
+  "project": "Calgary_West_utm11_2020",
+  "density": 17.4,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20200528_NAD83CSRS_UTM11_1km_E6840_N56620_CLASS.copc.laz"
+ },
+ {
+  "site": "Fort Ostell (1885, Ponoka)",
+  "borden": "FePj-?",
+  "kind": "militia fort",
+  "lat": 52.67,
+  "lon": -113.58,
+  "approx": true,
+  "project": "Ponoka_2023",
+  "density": 15.9,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Ponoka_2023/pc_083A12NE19SW_20231019.copc.laz"
+ },
+ {
+  "site": "Fort Vermilion I / Paint Creek House",
+  "borden": "FjOo-?",
+  "kind": "fur post pair 1798 (Fort George salvage)",
+  "lat": 53.6639,
+  "lon": -110.3347,
+  "approx": false,
+  "project": "Lloydminster_2021",
+  "density": 13.7,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Lloydminster_2021/AB_Lloydminster2021_20211028_NAD83_CSRS_UTM12_1km_E5430_N59460_CLASS.copc.laz"
+ },
+ {
+  "site": "Rocky Mountain House NHS",
+  "borden": "FcPr-?",
+  "kind": "4 fur-trade posts 1799-1875",
+  "lat": 52.3694,
+  "lon": -114.9639,
+  "approx": false,
+  "project": "RockyMountainHouse_UTM11_2020",
+  "density": 13.1,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/RockyMountainHouse_UTM11_2020/pc_083B07SW42NW_20201010.copc.laz"
+ },
+ {
+  "site": "Fort Edmonton V (Rossdale)",
+  "borden": "FjPj-?",
+  "kind": "fur-trade post under Edmonton",
+  "lat": 53.5305,
+  "lon": -113.5075,
+  "approx": false,
+  "project": "Edmonton",
+  "density": 12.8,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Edmonton/pc_083H12SE16SE_20180504.copc.laz"
+ },
+ {
+  "site": "Cluny Fortified Village",
+  "borden": "EePf-1",
+  "kind": "fortified earthlodge village",
+  "lat": 50.7735,
+  "lon": -112.999,
+  "approx": false,
+  "project": "Siksika_First_Nation",
+  "density": 11.8,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Siksika_First_Nation/pc_082I15SW09SW_20171217.copc.laz"
+ },
+ {
+  "site": "Strathcona Science Park (FjPi-29)",
+  "borden": "FjPi-29",
+  "kind": "precontact campsite",
+  "lat": 53.558,
+  "lon": -113.383,
+  "approx": true,
+  "project": "Edmonton",
+  "density": 10.4,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Edmonton/pc_083H11SW21NE_20180505.copc.laz"
+ },
+ {
+  "site": "Majorville Medicine Wheel (Iniskim Umaapi)",
+  "borden": "EdPc-1",
+  "kind": "medicine wheel, ~5200 yr",
+  "lat": 50.5852,
+  "lon": -112.4106,
+  "approx": false,
+  "project": "Siksika_First_Nation",
+  "density": 8.4,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Siksika_First_Nation/pc_082I09SW38SE_20171020.copc.laz"
+ },
+ {
+  "site": "Historic Dunvegan",
+  "borden": "GlQp-?",
+  "kind": "HBC/NWC post + mission",
+  "lat": 55.9,
+  "lon": -118.6167,
+  "approx": false,
+  "project": "Blueberry_2015",
+  "density": 6.0,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Blueberry_2015/AB_ExistingLiDAR2026_20150610_NAD83CSRS_UTMZ11_1Km_E3980_N61960_CLASS.copc.laz"
+ },
+ {
+  "site": "Okotoks Erratic (Big Rock)",
+  "borden": "EePm-?",
+  "kind": "glacial erratic, rock art",
+  "lat": 50.6994,
+  "lon": -114.0272,
+  "approx": false,
+  "project": "Elbow_River_UTM11_2015",
+  "density": 4.7,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Elbow_River_UTM11_2015/pc_082J09NE32NW_20150416.copc.laz"
+ },
+ {
+  "site": "Old Women's Buffalo Jump",
+  "borden": "EcPl-1",
+  "kind": "bison jump",
+  "lat": 50.417,
+  "lon": -113.65,
+  "approx": true,
+  "project": "Highwood_UTM12_2015",
+  "density": 4.6,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Highwood_UTM12_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ12_1km_E3110_N55880_CLASS.copc.laz"
+ },
+ {
+  "site": "Fort Chipewyan (NWC 1788)",
+  "borden": "IeOs-?",
+  "kind": "oldest AB settlement",
+  "lat": 58.712,
+  "lon": -111.157,
+  "approx": false,
+  "project": "Fort_Chipewan_2020",
+  "density": 1.4,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Fort_Chipewan_2020/AB_ExistingLiDAR2026_20200529_NAD83CSRS_UTMZ12_1Km_E4900_N65070_CLASS.copc.laz"
+ },
+ {
+  "site": "Head-Smashed-In Buffalo Jump",
+  "borden": "DkPj-1",
+  "kind": "bison jump + drive lanes",
+  "lat": 49.7061,
+  "lon": -113.6536,
+  "approx": false,
+  "project": null,
+  "density": 0.0
+ },
+ {
+  "site": "Writing-on-Stone / Aisinai'pi",
+  "borden": "DgOv-?",
+  "kind": "rock art, hoodoos",
+  "lat": 49.0833,
+  "lon": -111.6333,
+  "approx": false,
+  "project": null,
+  "density": 0.0
+ },
+ {
+  "site": "Victoria Settlement / Fort Victoria",
+  "borden": "GaPc-?",
+  "kind": "HBC post + Methodist mission 1862",
+  "lat": 54.0033,
+  "lon": -112.4,
+  "approx": false,
+  "project": null,
+  "density": 0.0
+ },
+ {
+  "site": "Lac La Biche Mission NHS",
+  "borden": "GePa-?",
+  "kind": "mission + NWC post 1798",
+  "lat": 54.8236,
+  "lon": -112.0922,
+  "approx": false,
+  "project": null,
+  "density": 0.0
+ },
+ {
+  "site": "Fort Assiniboine (HBC 1823)",
+  "borden": "GcPq-?",
+  "kind": "portage post",
+  "lat": 54.3342,
+  "lon": -114.7747,
+  "approx": false,
+  "project": null,
+  "density": 0.0
+ },
+ {
+  "site": "Frog Lake NHS (1885)",
+  "borden": "FlOn-?",
+  "kind": "1885 resistance site",
+  "lat": 53.9192,
+  "lon": -110.2769,
+  "approx": false,
+  "project": null,
+  "density": 0.0
+ },
+ {
+  "site": "Bodo Archaeological Site",
+  "borden": "FaOm-?",
+  "kind": "bison pound + camps, 5000 yr",
+  "lat": 52.1533,
+  "lon": -110.0792,
+  "approx": true,
+  "project": null,
+  "density": 0.0
+ },
+ {
+  "site": "British Block Cairn / Suffield rings",
+  "borden": "EdOp-?",
+  "kind": "tipi-ring landscape + cairn",
+  "lat": 50.59,
+  "lon": -110.59,
+  "approx": true,
+  "project": null,
+  "density": 0.0
+ }
+]
