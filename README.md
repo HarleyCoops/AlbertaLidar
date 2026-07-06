@@ -131,6 +131,66 @@ herds came over, read from the air.*
 
 ---
 
+## Franklin expedition search silo: King William Island
+
+The same coverage-first method also works as a negative result. I added a Franklin / King
+William Island silo for public search anchors along the west and south coasts of King William
+Island: Victory Point, Erebus Bay, Terror Bay, Wilmot and Crampton Bay, Cape Felix, and Cape
+John Herschel. The live NRCan CanElevation point-cloud service returns **zero public airborne
+LiDAR COPC tiles** at those public coordinates.
+
+What *is* public is HRDEM's 2 m ArcticDEM DSM coverage. That is not LiDAR and it is not a
+bare-earth DTM, so the images below are treated as **search artifacts**, not detections or
+archaeological confirmations. The point is to build the evidence silo honestly: where the
+public LiDAR ends, which public elevation product can still support terrain context, and which
+coordinates are only coarse public place anchors.
+
+<a href="https://earth.google.com/web/@69.666667,-98.300000,9000a,14400d,35y,0h,0t,0r">
+<img src="docs/images/franklin_kwi_hero.png" alt="Franklin expedition King William Island search artifacts from public elevation coverage" width="920"/>
+</a>
+
+*Franklin / King William Island artifact hero: Victory Point rendered from HRDEM ArcticDEM DSM
+where live raster access succeeded, plus coverage/coordinate artifacts for Erebus Bay, Terror
+Bay, and Wilmot and Crampton Bay where the federal service advertises DSM tiles but the direct
+GeoTIFF request returned HTTP 403 during this build. All six public lead points have zero
+CanElevation point-cloud tiles in the live query.*
+
+<img src="docs/images/franklin_kwi_coverage_map.png" alt="King William Island Franklin lead coverage map" width="760"/>
+
+The machine-readable silo lives in [`data/franklin_kwi_sites.json`](data/franklin_kwi_sites.json).
+It records the public coordinate source, caveat level, Google Earth URL, CanElevation
+point-cloud query result, and HRDEM ArcticDEM DSM tile/project returned for each lead. The
+repeatable builder is [`pipeline/10_franklin_kwi_silo.py`](pipeline/10_franklin_kwi_silo.py):
+
+```bash
+python pipeline/10_franklin_kwi_silo.py
+python pipeline/10_franklin_kwi_silo.py --reuse-manifest
+```
+
+| Lead | Public coordinate basis | CanElevation LiDAR | Public elevation fallback |
+|------|--------------------------|-------------------:|---------------------------|
+| Victory Point / Victory Point Note area | CGNDB cape coordinate; public note-location narrative | 0 tiles | HRDEM ArcticDEM DSM 27_23 |
+| Erebus Bay boat-place landscape | CGNDB bay coordinate; individual site coordinates withheld | 0 tiles | HRDEM ArcticDEM DSM 27_22 |
+| Terror Bay / HMS Terror protected area | CGNDB bay coordinate; protected wreck-area context | 0 tiles | HRDEM ArcticDEM DSM 27_22 |
+| Wilmot and Crampton Bay / HMS Erebus protected area | CGNDB bay coordinate; protected wreck-area context | 0 tiles | HRDEM ArcticDEM DSM 26_21 |
+| Cape Felix northern search coast | CGNDB cape coordinate | 0 tiles | HRDEM ArcticDEM DSM 27_23 |
+| Cape John Herschel southern route coast | CGNDB cape coordinate | 0 tiles | HRDEM ArcticDEM DSM 26_22 |
+
+Close-up artifacts:
+[Victory Point](docs/images/franklin_victory_point_closeup.png),
+[Erebus Bay](docs/images/franklin_erebus_bay_closeup.png),
+[Terror Bay](docs/images/franklin_terror_bay_closeup.png),
+[Wilmot and Crampton Bay](docs/images/franklin_wilmot_crampton_bay_closeup.png),
+[Cape Felix](docs/images/franklin_cape_felix_closeup.png), and
+[Cape John Herschel](docs/images/franklin_cape_john_herschel_closeup.png).
+
+The next useful move is not a detector run. It is a coverage watch and source upgrade: rerun
+`10_franklin_kwi_silo.py` when CanElevation refreshes, and replace the coarse public place
+anchors only with published, citable Franklin archaeological coordinates where disclosure is
+appropriate.
+
+---
+
 ## Where the data is best
 
 Before choosing targets, the pipeline answers a prior question: *where does Alberta actually

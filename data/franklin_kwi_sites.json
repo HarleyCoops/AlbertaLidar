@@ -1,0 +1,245 @@
+{
+  "created_utc": "2026-07-06T20:19:59.200497+00:00",
+  "scope": "Franklin expedition public elevation leads on King William Island, Nunavut",
+  "important_caveat": "No CanElevation airborne LiDAR point-cloud tiles were found at these public KWI lead coordinates. Rendered images are HRDEM ArcticDEM DSM artifacts, not LiDAR and not archaeological confirmations.",
+  "sources": {
+    "canelevation_lidar": "https://app.geo.ca/en-ca/map-browser/record/7069387e-9986-4297-9f55-0288e9676947",
+    "hrdem": "https://app.geo.ca/en-ca/map-browser/record/957782bf-847c-4644-a757-e383c0057995",
+    "arcticdem": "https://www.pgc.umn.edu/data/arcticdem/",
+    "parks_wrecks": "https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=334",
+    "victory_note": "https://www.historymuseum.ca/blog/a-very-special-piece-of-paper",
+    "boat_places": "https://journalhosting.ucalgary.ca/index.php/arctic/article/view/67687",
+    "relic_chart": "https://www.rmg.co.uk/collections/objects/rmgc-object-533993",
+    "cgnDB": "https://geogratis.gc.ca/services/geoname/en/geonames.json"
+  },
+  "sites": [
+    {
+      "slug": "victory_point",
+      "name": "Victory Point / Victory Point Note area",
+      "lat": 69.666667,
+      "lon": -98.3,
+      "kind": "Franklin cairn/document lead",
+      "public_coordinate_source": "CGNDB: Victory Point (cape), Nunavut",
+      "evidence_note": "Canadian Museum of History describes the Victory Point Note as found just south of Victory Point on the northwest coast of King William Island.",
+      "caveat": "public place coordinate, not a new archaeological fix",
+      "render_half_width_m": 3500,
+      "google_earth_url": "https://earth.google.com/web/@69.666667,-98.300000,9000a,14400d,35y,0h,0t,0r",
+      "canelevation_lidar_tiles": [],
+      "arcticdem_tiles": [
+        {
+          "provider": "arcticdem",
+          "project_name": "27_23",
+          "tile_name": "2m_polarstereo_27_23_2_1",
+          "coord_sys": "EPSG:3413",
+          "year_min": 2011,
+          "year_max": 2021,
+          "ftp_dsm": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_23/polarstereo/dsm_2m_polarstereo_27_23_2_1.tif",
+          "ftp_dtm": null
+        }
+      ],
+      "arcticdem_project": [
+        {
+          "provider": "arcticdem",
+          "project_name": "27_23",
+          "year_min": 2011,
+          "year_max": 2021,
+          "coord_sys1": "EPSG:3413",
+          "ftp_dsm1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_23/polarstereo",
+          "ftp_dtm1": null,
+          "index_shp1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_23/INDEX_polarstereo_arcticdem_27_23.zip"
+        }
+      ],
+      "coverage_result": "No CanElevation LiDAR point-cloud tile found; HRDEM ArcticDEM DSM available"
+    },
+    {
+      "slug": "erebus_bay",
+      "name": "Erebus Bay boat-place landscape",
+      "lat": 69.3,
+      "lon": -98.916667,
+      "kind": "boat-place / artifact landscape lead",
+      "public_coordinate_source": "CGNDB: Erebus Bay, Nunavut",
+      "evidence_note": "Published archaeology treats the Erebus Bay boat places as a landscape of Franklin material, human remains, and Inuit testimony; the artifact uses the bay coordinate rather than unpublished site coordinates.",
+      "caveat": "bay-scale public coordinate; individual site coordinates withheld",
+      "render_half_width_m": 4000,
+      "google_earth_url": "https://earth.google.com/web/@69.300000,-98.916667,9000a,14400d,35y,0h,0t,0r",
+      "canelevation_lidar_tiles": [],
+      "arcticdem_tiles": [
+        {
+          "provider": "arcticdem",
+          "project_name": "27_22",
+          "tile_name": "2m_polarstereo_27_22_2_2",
+          "coord_sys": "EPSG:3413",
+          "year_min": 2011,
+          "year_max": 2021,
+          "ftp_dsm": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_22/polarstereo/dsm_2m_polarstereo_27_22_2_2.tif",
+          "ftp_dtm": null
+        }
+      ],
+      "arcticdem_project": [
+        {
+          "provider": "arcticdem",
+          "project_name": "27_22",
+          "year_min": 2011,
+          "year_max": 2021,
+          "coord_sys1": "EPSG:3413",
+          "ftp_dsm1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_22/polarstereo",
+          "ftp_dtm1": null,
+          "index_shp1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_22/INDEX_polarstereo_arcticdem_27_22.zip"
+        }
+      ],
+      "coverage_result": "No CanElevation LiDAR point-cloud tile found; HRDEM ArcticDEM DSM available"
+    },
+    {
+      "slug": "terror_bay",
+      "name": "Terror Bay / HMS Terror protected area",
+      "lat": 68.866667,
+      "lon": -98.95,
+      "kind": "wreck protected-area lead",
+      "public_coordinate_source": "CGNDB: Terror Bay, Nunavut",
+      "evidence_note": "Parks Canada places HMS Terror in Terror Bay on the south shore of King William Island.",
+      "caveat": "bay-scale public coordinate; protected wreck area, not a land artifact",
+      "render_half_width_m": 4000,
+      "google_earth_url": "https://earth.google.com/web/@68.866667,-98.950000,9000a,14400d,35y,0h,0t,0r",
+      "canelevation_lidar_tiles": [],
+      "arcticdem_tiles": [
+        {
+          "provider": "arcticdem",
+          "project_name": "27_22",
+          "tile_name": "2m_polarstereo_27_22_1_1",
+          "coord_sys": "EPSG:3413",
+          "year_min": 2011,
+          "year_max": 2021,
+          "ftp_dsm": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_22/polarstereo/dsm_2m_polarstereo_27_22_1_1.tif",
+          "ftp_dtm": null
+        }
+      ],
+      "arcticdem_project": [
+        {
+          "provider": "arcticdem",
+          "project_name": "27_22",
+          "year_min": 2011,
+          "year_max": 2021,
+          "coord_sys1": "EPSG:3413",
+          "ftp_dsm1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_22/polarstereo",
+          "ftp_dtm1": null,
+          "index_shp1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_22/INDEX_polarstereo_arcticdem_27_22.zip"
+        }
+      ],
+      "coverage_result": "No CanElevation LiDAR point-cloud tile found; HRDEM ArcticDEM DSM available"
+    },
+    {
+      "slug": "wilmot_crampton_bay",
+      "name": "Wilmot and Crampton Bay / HMS Erebus protected area",
+      "lat": 68.183333,
+      "lon": -98.75,
+      "kind": "wreck protected-area lead",
+      "public_coordinate_source": "CGNDB: Wilmot and Crampton Bay, Nunavut",
+      "evidence_note": "Parks Canada places HMS Erebus in Wilmot and Crampton Bay.",
+      "caveat": "bay-scale public coordinate; protected wreck area, not a land artifact",
+      "render_half_width_m": 4000,
+      "google_earth_url": "https://earth.google.com/web/@68.183333,-98.750000,9000a,14400d,35y,0h,0t,0r",
+      "canelevation_lidar_tiles": [],
+      "arcticdem_tiles": [
+        {
+          "provider": "arcticdem",
+          "project_name": "26_21",
+          "tile_name": "2m_polarstereo_26_21_2_2",
+          "coord_sys": "EPSG:3413",
+          "year_min": 2009,
+          "year_max": 2021,
+          "ftp_dsm": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/26_21/polarstereo/dsm_2m_polarstereo_26_21_2_2.tif",
+          "ftp_dtm": null
+        }
+      ],
+      "arcticdem_project": [
+        {
+          "provider": "arcticdem",
+          "project_name": "26_21",
+          "year_min": 2009,
+          "year_max": 2021,
+          "coord_sys1": "EPSG:3413",
+          "ftp_dsm1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/26_21/polarstereo",
+          "ftp_dtm1": null,
+          "index_shp1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/26_21/INDEX_polarstereo_arcticdem_26_21.zip"
+        }
+      ],
+      "coverage_result": "No CanElevation LiDAR point-cloud tile found; HRDEM ArcticDEM DSM available"
+    },
+    {
+      "slug": "cape_felix",
+      "name": "Cape Felix northern search coast",
+      "lat": 69.9,
+      "lon": -97.966667,
+      "kind": "northern King William Island search lead",
+      "public_coordinate_source": "CGNDB: Cape Felix, Nunavut",
+      "evidence_note": "Included as a northern King William Island search anchor for Franklin-era maps and overland route comparison.",
+      "caveat": "public place coordinate; no site claim",
+      "render_half_width_m": 3500,
+      "google_earth_url": "https://earth.google.com/web/@69.900000,-97.966667,9000a,14400d,35y,0h,0t,0r",
+      "canelevation_lidar_tiles": [],
+      "arcticdem_tiles": [
+        {
+          "provider": "arcticdem",
+          "project_name": "27_23",
+          "tile_name": "2m_polarstereo_27_23_2_1",
+          "coord_sys": "EPSG:3413",
+          "year_min": 2011,
+          "year_max": 2021,
+          "ftp_dsm": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_23/polarstereo/dsm_2m_polarstereo_27_23_2_1.tif",
+          "ftp_dtm": null
+        }
+      ],
+      "arcticdem_project": [
+        {
+          "provider": "arcticdem",
+          "project_name": "27_23",
+          "year_min": 2011,
+          "year_max": 2021,
+          "coord_sys1": "EPSG:3413",
+          "ftp_dsm1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_23/polarstereo",
+          "ftp_dtm1": null,
+          "index_shp1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/27_23/INDEX_polarstereo_arcticdem_27_23.zip"
+        }
+      ],
+      "coverage_result": "No CanElevation LiDAR point-cloud tile found; HRDEM ArcticDEM DSM available"
+    },
+    {
+      "slug": "cape_john_herschel",
+      "name": "Cape John Herschel southern route coast",
+      "lat": 68.683333,
+      "lon": -98.083333,
+      "kind": "southern route / coast lead",
+      "public_coordinate_source": "CGNDB: Cape John Herschel, Nunavut",
+      "evidence_note": "Included as a public southern King William Island route anchor for Franklin search-map comparison.",
+      "caveat": "public place coordinate; no site claim",
+      "render_half_width_m": 3500,
+      "google_earth_url": "https://earth.google.com/web/@68.683333,-98.083333,9000a,14400d,35y,0h,0t,0r",
+      "canelevation_lidar_tiles": [],
+      "arcticdem_tiles": [
+        {
+          "provider": "arcticdem",
+          "project_name": "26_22",
+          "tile_name": "2m_polarstereo_26_22_2_1",
+          "coord_sys": "EPSG:3413",
+          "year_min": 2009,
+          "year_max": 2021,
+          "ftp_dsm": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/26_22/polarstereo/dsm_2m_polarstereo_26_22_2_1.tif",
+          "ftp_dtm": null
+        }
+      ],
+      "arcticdem_project": [
+        {
+          "provider": "arcticdem",
+          "project_name": "26_22",
+          "year_min": 2009,
+          "year_max": 2021,
+          "coord_sys1": "EPSG:3413",
+          "ftp_dsm1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/26_22/polarstereo",
+          "ftp_dtm1": null,
+          "index_shp1": "https://download-telecharger.services.geo.ca/pub/elevation/dem_mne/highresolution_hauteresolution/dsm_mns/2m/arcticdem/26_22/INDEX_polarstereo_arcticdem_26_22.zip"
+        }
+      ],
+      "coverage_result": "No CanElevation LiDAR point-cloud tile found; HRDEM ArcticDEM DSM available"
+    }
+  ]
+}
