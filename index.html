@@ -1,30 +1,281 @@
-
 <!DOCTYPE html>
 <html lang="en" class="h-full">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alberta LiDAR Finder</title>
+    <title>AlbertaLidar — Reading Culture in the Ground</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: #0d1117; }
+      #finder-section { height: 100vh; }
       #root { height: 100%; }
-      body { height: 100%; margin: 0; overflow: hidden; }
+      .card-img { transition: transform .25s ease, box-shadow .25s ease; }
+      .card-img:hover { transform: scale(1.015); box-shadow: 0 0 32px rgba(0,229,255,.25); }
+      .earth-chip { font-variant-numeric: tabular-nums; }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "@react-google-maps/api": "https://aistudiocdn.com/@react-google-maps/api@^2.20.7"
-  }
-}
-</script>
-</head>
-  <body class="bg-gray-900 text-white">
-    <div id="root"></div>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "@react-google-maps/api": "https://aistudiocdn.com/@react-google-maps/api@^2.20.7"
+      }
+    }
+    </script>
+  </head>
+  <body class="bg-[#0d1117] text-gray-200 antialiased">
+
+    <!-- ============ NAV ============ -->
+    <nav class="sticky top-0 z-50 bg-[#0d1117]/90 backdrop-blur border-b border-gray-800">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-6 text-sm">
+        <span class="font-bold text-cyan-300 tracking-wide">AlbertaLidar</span>
+        <a href="#findings" class="hover:text-cyan-300">Findings</a>
+        <a href="#top20" class="hover:text-cyan-300">Top-20 Sites</a>
+        <a href="#density" class="hover:text-cyan-300">Density &amp; Borden</a>
+        <a href="#pipeline" class="hover:text-cyan-300">Pipeline</a>
+        <a href="#finder-section" class="hover:text-cyan-300">3D Finder</a>
+        <a href="https://harleycoops.github.io/AlbertaLidar/" class="ml-auto text-amber-300 hover:text-amber-200">Live essay ↗</a>
+      </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header class="relative overflow-hidden">
+      <a href="https://earth.google.com/web/@53.866700,-110.766700,600a,960d,35y,0h,0t,0r" target="_blank" rel="noopener">
+        <img src="/docs/images/stage6_fortgeorge_closeup.png" alt="Fort George point cloud"
+             class="w-full max-h-[62vh] object-cover opacity-80"/>
+      </a>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 max-w-6xl mx-auto px-4 pb-8">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white drop-shadow">Reading culture in the ground</h1>
+        <p class="mt-3 max-w-3xl text-lg text-gray-300">
+          A worldview leaves a footprint. Free Canadian LiDAR can see it. This is
+          <span class="text-cyan-300">Fort George (1792)</span> — cellar pits of a fur-trade post,
+          resolved in 334,197 raw laser returns. Click the image to fly there in Google Earth.
+        </p>
+        <p class="mt-2 text-sm text-gray-400">Every located image on this page is clickable → Google Earth. The link is also embedded in each PNG's metadata.</p>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+
+      <!-- ============ FINDINGS ============ -->
+      <section id="findings" class="pt-16">
+        <h2 class="text-3xl font-bold text-white">Field results</h2>
+        <p class="mt-2 text-gray-400 max-w-3xl">Three runs of the point-cloud pipeline against sites with known answers — and one candidate located by soil disturbance alone.</p>
+
+        <div class="mt-8 grid md:grid-cols-2 gap-8" id="gallery"></div>
+      </section>
+
+      <!-- ============ TOP 20 ============ -->
+      <section id="top20" class="pt-20">
+        <h2 class="text-3xl font-bold text-white">Twenty documented sites, ranked by the data that covers them</h2>
+        <p class="mt-2 text-gray-400 max-w-3xl">
+          For each documented archaeological site we probe the actual COPC tile containing it —
+          375 bytes of LAS header over HTTP — and measure point density at the site itself.
+          Sortable; every row flies to the location in Google Earth.
+        </p>
+        <div class="mt-6 overflow-x-auto rounded-lg border border-gray-800">
+          <table class="w-full text-sm" id="siteTable">
+            <thead class="bg-gray-900 text-gray-400 select-none">
+              <tr>
+                <th class="px-3 py-2 text-left cursor-pointer" data-k="rank">#</th>
+                <th class="px-3 py-2 text-left cursor-pointer" data-k="site">Site</th>
+                <th class="px-3 py-2 text-left cursor-pointer" data-k="borden">Borden</th>
+                <th class="px-3 py-2 text-right cursor-pointer" data-k="density">pts/m²</th>
+                <th class="px-3 py-2 text-left cursor-pointer" data-k="project">Project (vintage)</th>
+                <th class="px-3 py-2 text-left">Fly to</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800"></tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-sm text-gray-500">
+          The gap list matters as much as the ranking: Head-Smashed-In, Writing-on-Stone, Victoria Settlement,
+          Lac La Biche Mission, Frog Lake NHS, Bodo, the Suffield ring landscape and Fort Assiniboine currently have
+          <span class="text-amber-300">no CanElevation point cloud at all</span>.
+        </p>
+      </section>
+
+      <!-- ============ DENSITY + BORDEN ============ -->
+      <section id="density" class="pt-20">
+        <h2 class="text-3xl font-bold text-white">Where the data is — and the grid archaeology uses</h2>
+        <div class="mt-8 grid md:grid-cols-2 gap-8">
+          <figure>
+            <img src="/docs/images/alberta_density_map.png" alt="Alberta LiDAR density" class="rounded-lg card-img w-full"/>
+            <figcaption class="mt-3 text-sm text-gray-400">
+              104 CanElevation projects sampled by one 375-byte header each. Calgary West peaks at
+              80–107 pts/m²; the 2024 Frog Lake flight over the forts runs 16–23.
+              Data: <a class="text-cyan-300" href="/pipeline/ab_density.json">pipeline/ab_density.json</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="/docs/images/borden_grid_map.png" alt="Borden grid over Alberta" class="rounded-lg card-img w-full"/>
+            <figcaption class="mt-3 text-sm text-gray-400">
+              The Borden grid — Canada's archaeological coordinate system — built as a database:
+              4,020 minor blocks over Alberta, 1,175 with LiDAR, density-joined. Encoder verified against
+              DkPj-1, EdPc-1, EePf-1, FjPi-29. Data:
+              <a class="text-cyan-300" href="/data/borden_alberta.geojson">data/borden_alberta.geojson</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ PIPELINE ============ -->
+      <section id="pipeline" class="pt-20">
+        <h2 class="text-3xl font-bold text-white">The pipeline</h2>
+        <p class="mt-2 text-gray-400 max-w-3xl">Eight small Python scripts, no GPU, free data. Coverage → density → slice → visuals → detection → Borden ranking → Google Earth links → Blender scene.</p>
+        <div class="mt-6 grid md:grid-cols-2 gap-6 text-sm">
+          <div class="rounded-lg border border-gray-800 bg-gray-900/50 p-5 font-mono leading-7 overflow-x-auto">
+            <div class="text-gray-500"># find, rank, pull, render</div>
+            <div>python 01_find_coverage.py 53.8667 -110.7667</div>
+            <div>python 02_density_scan.py</div>
+            <div>python 03_extract_slice.py</div>
+            <div>python 04_stage_visuals.py</div>
+            <div class="text-gray-500 mt-2"># hunt + catalogue</div>
+            <div>python 06_disturbance_detector.py</div>
+            <div>python 07_borden_sites.py</div>
+            <div>python 08_earth_links.py</div>
+            <div class="text-gray-500 mt-2"># stage in Blender</div>
+            <div>blender --python 05_blender_import.py</div>
+          </div>
+          <div class="space-y-3 text-gray-300">
+            <p><span class="text-cyan-300 font-semibold">01 coverage</span> — every COPC tile URL for any lat/lon in Canada, from NRCan's tile index.</p>
+            <p><span class="text-cyan-300 font-semibold">02 density scan</span> — one HTTP range read per project ranks all of Alberta without downloading a tile.</p>
+            <p><span class="text-cyan-300 font-semibold">03–04 slice &amp; stages</span> — crop an archaeology-sized slice, render the six-stage visual argument.</p>
+            <p><span class="text-cyan-300 font-semibold">06 disturbance detector</span> — LRM band-pass + pit clustering; located Buckingham House to a 30×25 m box.</p>
+            <p><span class="text-cyan-300 font-semibold">07 Borden database</span> — the national site grid as GeoJSON, density-joined, plus the top-20 table above.</p>
+            <p><span class="text-cyan-300 font-semibold">08 Earth links</span> — stamps every located PNG with its Google Earth URL (metadata + clickable captions).</p>
+            <p><span class="text-cyan-300 font-semibold">05 Blender</span> — PLY → Geometry Nodes points → lit, framed, orbit-ready scene.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESPECT ============ -->
+      <section class="pt-16 pb-10">
+        <div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-5 text-sm text-amber-100/90 max-w-4xl">
+          The sites named here are sacred to the First Nations whose ancestors built and used them, and remain under the
+          cultural stewardship of Treaty 6, 7 and 8 communities. This project uses only publicly released LiDAR;
+          no survey, no excavation, no disturbance. Coordinates shown are those already published by federal and provincial agencies.
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ 3D FINDER APP ============ -->
+    <section id="finder-section" class="border-t border-gray-800">
+      <div class="max-w-6xl mx-auto px-4 py-4 text-sm text-gray-400">
+        <span class="text-white font-semibold">The 3D finder.</span>
+        Click anywhere on the globe → direct NRCan download links for that spot.
+      </div>
+      <div id="root"></div>
+    </section>
+
+    <script>
+      // ---------- Google Earth URL builder (mirror of pipeline/08_earth_links.py) ----------
+      const earthUrl = (lat, lon, eye = 1200, tilt = 35) =>
+        `https://earth.google.com/web/@${lat.toFixed(6)},${lon.toFixed(6)},${eye}a,${Math.round(eye * 1.6)}d,${tilt}y,0h,0t,0r`;
+
+      // ---------- top-20 (generated by pipeline/07_borden_sites.py -> data/sites_ranked.json) ----------
+      const SITES = [
+        { rank: 1,  site: "Paskapoo Slopes tipi rings, Calgary",        borden: "EgPn",    density: 106.6, project: "Calgary West (2020)",      lat: 51.0700, lon: -114.2000 },
+        { rank: 2,  site: "Fort Calgary (NWMP 1875)",                   borden: "EgPm",    density: 100.5, project: "Calgary West (2020)",      lat: 51.0453, lon: -114.0431 },
+        { rank: 3,  site: "Fish Creek Park campsites & kills",          borden: "EfPm",    density: 61.9,  project: "Calgary West (2020)",      lat: 50.9170, lon: -114.0700 },
+        { rank: 4,  site: "Nose Hill tipi rings",                       borden: "EgPm",    density: 60.9,  project: "Calgary West (2020)",      lat: 51.1100, lon: -114.1100 },
+        { rank: 5,  site: "Fort Whoop-Up (1869)",                       borden: "DkPf",    density: 30.5,  project: "Lethbridge (2019)",        lat: 49.6866, lon: -112.8628 },
+        { rank: 6,  site: "Fort Macleod (NWMP 1874)",                   borden: "DkPi",    density: 22.8,  project: "Fort MacLeod (2018)",      lat: 49.7231, lon: -113.4042 },
+        { rank: 7,  site: "Fort George (NWC 1792)",                     borden: "FlOq",    density: 21.2,  project: "Frog Lake (2024)",         lat: 53.8667, lon: -110.7667 },
+        { rank: 8,  site: "Buckingham House (HBC 1792)",                borden: "FlOq",    density: 21.2,  project: "Frog Lake (2024)",         lat: 53.8669, lon: -110.7692 },
+        { rank: 9,  site: "Glenbow Ranch tipi rings",                   borden: "EgPo",    density: 17.4,  project: "Calgary West (2020)",      lat: 51.0830, lon: -114.3600 },
+        { rank: 10, site: "Fort Ostell (1885)",                         borden: "FePj",    density: 15.9,  project: "Ponoka (2023)",            lat: 52.6700, lon: -113.5800 },
+        { rank: 11, site: "Fort Vermilion I / Paint Creek House (1798)",borden: "FjOo",    density: 13.7,  project: "Lloydminster (2021)",      lat: 53.6639, lon: -110.3347 },
+        { rank: 12, site: "Rocky Mountain House NHS",                   borden: "FcPr",    density: 13.1,  project: "RMH dedicated (2020)",     lat: 52.3694, lon: -114.9639 },
+        { rank: 13, site: "Fort Edmonton V (Rossdale)",                 borden: "FjPj",    density: 12.8,  project: "Edmonton (2018)",          lat: 53.5305, lon: -113.5075 },
+        { rank: 14, site: "Cluny Fortified Village",                    borden: "EePf-1",  density: 11.8,  project: "Siksika First Nation (2017)", lat: 50.7735, lon: -112.9990 },
+        { rank: 15, site: "Strathcona Science Park",                    borden: "FjPi-29", density: 10.4,  project: "Edmonton (2018)",          lat: 53.5580, lon: -113.3830 },
+        { rank: 16, site: "Majorville Medicine Wheel (Iniskim Umaapi)", borden: "EdPc-1",  density: 8.4,   project: "Siksika First Nation (2017)", lat: 50.5852, lon: -112.4106 },
+        { rank: 17, site: "Historic Dunvegan",                          borden: "GlQp",    density: 6.0,   project: "Blueberry (2015)",         lat: 55.9000, lon: -118.6167 },
+        { rank: 18, site: "Old Women's Buffalo Jump",                   borden: "EcPl-1",  density: 5.1,   project: "Highwood (2015)",          lat: 50.4792, lon: -113.8925 },
+        { rank: 19, site: "Okotoks Erratic (Big Rock)",                 borden: "EePm",    density: 4.7,   project: "Elbow River (2015)",       lat: 50.6994, lon: -114.0272 },
+        { rank: 20, site: "Fort Chipewyan (NWC 1788)",                  borden: "IeOs",    density: 1.4,   project: "Fort Chipewyan (2020)",    lat: 58.7120, lon: -111.1570 },
+      ];
+
+      // ---------- findings gallery ----------
+      const GALLERY = [
+        { img: "/docs/images/stage4_dtm_annotated.png",
+          title: "Run 2 — Fort George & Buckingham House",
+          cap: "Both 1792 fur-trade forts in one bare-earth model: multidirectional hillshade + local relief, 0.4 m grid, Oct-2024 flight.",
+          lat: 53.8667, lon: -110.7667, eye: 1200 },
+        { img: "/docs/images/buckingham_plan_vs_lidar.png",
+          title: "Buckingham House — found by soil disturbance",
+          cap: "The detector's pit cluster beside the Elk Point Historical Society excavation plan. Six cellar-scale pits in a 30×25 m box, 280 m from Fort George.",
+          lat: 53.8669, lon: -110.7692, eye: 600 },
+        { img: "/docs/images/owbj_dtm_annotated.png",
+          title: "Run 3 — Old Women's Buffalo Jump (EcPl-1)",
+          cap: "The curvilinear signature: Squaw Coulee, the scalloped jump rim, kill terrace and gathering prairie. Highwood 2015, 5.1 pts/m².",
+          lat: 50.4792, lon: -113.8925, eye: 1500 },
+        { img: "/docs/images/owbj_oblique.png",
+          title: "Old Women's — the coulee as a point cloud",
+          cap: "1.9M returns, ground colored by local relief, canopy in green. The escarpment the herds came over, read from 60 m of relief.",
+          lat: 50.4792, lon: -113.8925, eye: 1500 },
+        { img: "/docs/images/stage6_fortgeorge_closeup.png",
+          title: "Fort George, point by point",
+          cap: "334,197 raw ground returns. Cellar depressions, palisade platform, interpretive trail — no raster in between.",
+          lat: 53.8667, lon: -110.7667, eye: 600 },
+        { img: "/docs/images/stage1_raw_cloud.png",
+          title: "Stage 1 — the raw cloud",
+          cap: "6.77M returns over 600 × 500 m at 22.6 pts/m². Elevation × intensity. The forest still standing.",
+          lat: 53.8667, lon: -110.7667, eye: 1200 },
+      ];
+
+      const gal = document.getElementById("gallery");
+      GALLERY.forEach(g => {
+        const url = earthUrl(g.lat, g.lon, g.eye);
+        gal.insertAdjacentHTML("beforeend", `
+          <figure class="group">
+            <a href="${url}" target="_blank" rel="noopener">
+              <img src="${g.img}" alt="${g.title}" loading="lazy" class="rounded-lg card-img w-full"/>
+            </a>
+            <figcaption class="mt-3">
+              <div class="font-semibold text-white">${g.title}</div>
+              <p class="text-sm text-gray-400 mt-1">${g.cap}</p>
+              <a class="inline-block mt-1 text-xs text-cyan-300 hover:text-cyan-200 earth-chip" href="${url}" target="_blank" rel="noopener">
+                🌍 ${g.lat.toFixed(4)}, ${g.lon.toFixed(4)} — open in Google Earth
+              </a>
+            </figcaption>
+          </figure>`);
+      });
+
+      // ---------- sortable top-20 table ----------
+      let sortKey = "rank", asc = true;
+      const tbody = document.querySelector("#siteTable tbody");
+      function renderTable() {
+        const rows = [...SITES].sort((a, b) => {
+          const va = a[sortKey], vb = b[sortKey];
+          return (typeof va === "number" ? va - vb : String(va).localeCompare(String(vb))) * (asc ? 1 : -1);
+        });
+        tbody.innerHTML = rows.map(s => `
+          <tr class="hover:bg-gray-900/60">
+            <td class="px-3 py-2 text-gray-500">${s.rank}</td>
+            <td class="px-3 py-2 text-gray-100">${s.site}</td>
+            <td class="px-3 py-2 font-mono text-amber-300">${s.borden}</td>
+            <td class="px-3 py-2 text-right font-mono ${s.density >= 20 ? "text-cyan-300" : "text-gray-300"}">${s.density.toFixed(1)}</td>
+            <td class="px-3 py-2 text-gray-400">${s.project}</td>
+            <td class="px-3 py-2"><a class="text-cyan-300 hover:text-cyan-200" target="_blank" rel="noopener"
+                href="${earthUrl(s.lat, s.lon)}">🌍 fly</a></td>
+          </tr>`).join("");
+      }
+      document.querySelectorAll("#siteTable th[data-k]").forEach(th =>
+        th.addEventListener("click", () => {
+          const k = th.dataset.k;
+          asc = (sortKey === k) ? !asc : (k === "site" || k === "borden" || k === "project");
+          sortKey = k; renderTable();
+        }));
+      renderTable();
+    </script>
+
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>

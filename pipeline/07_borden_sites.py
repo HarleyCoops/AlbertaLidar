@@ -65,7 +65,7 @@ SITES = [
     ("British Block Cairn / Suffield rings", None, "tipi-ring landscape + cairn", 50.5900, -110.5900, True),
     ("Nose Hill tipi rings (Calgary)", None, "stone circles in city park", 51.1100, -114.1100, True),
     ("Strathcona Science Park (FjPi-29)", "FjPi-29", "precontact campsite", 53.5580, -113.3830, True),
-    ("Old Women's Buffalo Jump", "EcPl-1", "bison jump", 50.4170, -113.6500, True),
+    ("Old Women's Buffalo Jump", "EcPl-1", "bison jump", 50.4792, -113.8925, False),
     ("Fort Ostell (1885, Ponoka)", None, "militia fort", 52.6700, -113.5800, True),
     ("Fort Calgary (NWMP 1875)", None, "mounted police fort at Bow/Elbow", 51.0453, -114.0431, False),
     ("Fish Creek Park sites", None, "campsites + bison kills", 50.9170, -114.0700, True),

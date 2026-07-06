@@ -5,11 +5,14 @@
 **🌐 Live essay:** [harleycoops.github.io/AlbertaLidar](https://harleycoops.github.io/AlbertaLidar/) — scrollable field essay with the thesis, the anchor sites, the pipeline diagram, and the first-run findings rendered against real NRCan LiDAR.
 
 <div align="center">
+<a href="https://earth.google.com/web/@53.866700,-110.766700,600a,960d,35y,0h,0t,0r">
 <img src="docs/images/stage6_fortgeorge_closeup.png" alt="Fort George cellar depressions resolved in raw LiDAR points" width="920"/>
+</a>
 
 *Fort George (North West Company, 1792–1800) resolved in 334,197 raw ground returns from the
 October 2024 Frog Lake flight. The dark pits are cellar depressions of the excavated fur-trade
-post. Not a photograph, not a raster — the point cloud itself, lit and colored by local relief.*
+post. Not a photograph, not a raster — the point cloud itself, lit and colored by local relief.
+[🌍 Open this location in Google Earth](https://earth.google.com/web/@53.866700,-110.766700,600a,960d,35y,0h,0t,0r)*
 </div>
 
 ---
@@ -89,13 +92,42 @@ compound with the Big House and provision shed along its north range — matchin
 pit row. The oblique point splat even resolves two *dashed* parallel lines: individual post
 markers of the site's modern palisade ground-marking.
 
+<a href="https://earth.google.com/web/@53.866900,-110.769200,600a,960d,35y,0h,0t,0r">
 <img src="docs/images/buckingham_plan_vs_lidar.png" alt="Excavation plan vs LiDAR" width="920"/>
+</a>
 
 <img src="docs/images/buckingham_closeup.png" alt="Buckingham House oblique point cloud" width="920"/>
+
+*[🌍 Open Buckingham House in Google Earth](https://earth.google.com/web/@53.866900,-110.769200,600a,960d,35y,0h,0t,0r)*
 
 *Honest caveat: Fort George is unambiguous; Buckingham House is a strong candidate fix, not a
 survey-grade georeference — the pit cluster sits near a drainage head and some detections may
 be erosional. The case rests on the pattern: compound scale + bearing + pit row + marker lines.*
+
+### Run 3 — Old Women's Buffalo Jump: the curvilinear signature
+
+The thesis needs both geometries. Old Women's Buffalo Jump (EcPl-1, near Cayley) is the
+counterpoint to the forts: a kill site used for millennia, where the "architecture" is the
+landform itself. The Highwood 2015 flight covers it at 5.1 pts/m² — coarse next to Frog Lake,
+but drive-lane and coulee-scale features are landscape-sized. Two 1-km tiles, merged, 10.2M
+points, 60 m of relief:
+
+<a href="https://earth.google.com/web/@50.479200,-113.892500,1500a,2400d,35y,0h,0t,0r">
+<img src="docs/images/owbj_dtm_annotated.png" alt="Old Women's Buffalo Jump annotated DTM" width="920"/>
+</a>
+
+*The scalloped south rim of Squaw Coulee, the kill/processing terrace at its base, the spring
+creek, and the open gathering prairie above — no right angles anywhere.
+[🌍 Open in Google Earth](https://earth.google.com/web/@50.479200,-113.892500,1500a,2400d,35y,0h,0t,0r)*
+
+<img src="docs/images/owbj_oblique.png" alt="Old Women's Buffalo Jump oblique point cloud" width="920"/>
+
+*The coulee as a point cloud — 1.9M returns, ground colored by local relief. The escarpment the
+herds came over, read from the air.*
+
+> Every located image above is clickable — it flies to the exact spot in Google Earth. The same
+> URL is embedded in each PNG's metadata by `pipeline/08_earth_links.py`, so the files carry
+> their own georeference wherever they travel.
 
 ---
 
@@ -165,8 +197,8 @@ density at the site itself, not a project average ([`data/sites_ranked.json`](da
 | 15 | Strathcona Science Park | FjPi-29 | 10.4 | Edmonton (2018) |
 | 16 | Majorville Medicine Wheel (Iniskim Umaapi) | EdPc-1 | 8.4 | Siksika First Nation (2017) |
 | 17 | Historic Dunvegan | GlQp | 6.0 | Blueberry (2015) |
-| 18 | Okotoks Erratic (Big Rock) | EePm | 4.7 | Elbow River (2015) |
-| 19 | Old Women's Buffalo Jump | EcPl-1 | 4.6 | Highwood (2015) |
+| 18 | Old Women's Buffalo Jump | EcPl-1 | 5.1 | Highwood (2015) |
+| 19 | Okotoks Erratic (Big Rock) | EePm | 4.7 | Elbow River (2015) |
 | 20 | Fort Chipewyan (NWC 1788) | IeOs | 1.4 | Fort Chipewyan (2020) |
 
 Two headlines fall out of this table. First, **the best-instrumented archaeology in Alberta is
@@ -218,6 +250,7 @@ python 03_extract_slice.py                     # download tile -> crop slice -> 
 python 04_stage_visuals.py                     # regenerate the six stage images
 python 06_disturbance_detector.py              # ranked pit list in UTM, any slice
 python 07_borden_sites.py                      # Borden grid DB + top-20 site ranking
+python 08_earth_links.py                       # stamp Google Earth URLs into the PNGs
 ```
 
 Every script is small, dependency-light, and parameterized — feed `01` any coordinates in
