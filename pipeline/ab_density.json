@@ -1,0 +1,730 @@
+[
+ {
+  "project": "Calgary_West_utm11_2020",
+  "provider": "NRCAN",
+  "density": 80.3,
+  "cx": -114.20388827777693,
+  "cy": 51.14109727004945
+ },
+ {
+  "project": "Athabasca_2018",
+  "provider": "AB",
+  "density": 48.7,
+  "cx": -113.29687619268266,
+  "cy": 54.72533268309943
+ },
+ {
+  "project": "North_Fort_McMurray_UTM12_2022",
+  "provider": "NRCAN",
+  "density": 37.1,
+  "cx": -111.82257833588366,
+  "cy": 57.45863914164828
+ },
+ {
+  "project": "South_Fort_McMurray_UTM12_2022",
+  "provider": "NRCAN",
+  "density": 32.6,
+  "cx": -111.21267987113673,
+  "cy": 55.90565501680811
+ },
+ {
+  "project": "Lethbridge_2019",
+  "provider": "NRCAN",
+  "density": 30.7,
+  "cx": -112.80664120432874,
+  "cy": 49.68854026959087
+ },
+ {
+  "project": "Oil_Sands_2017_2",
+  "provider": "NRCAN",
+  "density": 30.6,
+  "cx": -111.32148200697088,
+  "cy": 57.05868106012735
+ },
+ {
+  "project": "Lac_la_Biche_2022",
+  "provider": "NRCAN",
+  "density": 30.1,
+  "cx": -111.67289655100811,
+  "cy": 55.14099157449504
+ },
+ {
+  "project": "Athabasca_Clearwater_UTM12_2022",
+  "provider": "NRCAN",
+  "density": 26.5,
+  "cx": -111.88953346325737,
+  "cy": 56.48572388501145
+ },
+ {
+  "project": "Negus_Road_2023",
+  "provider": "NRCAN",
+  "density": 23.3,
+  "cx": -117.69164306513919,
+  "cy": 54.10575004804783
+ },
+ {
+  "project": "Fort_MacLeod_2018",
+  "provider": "AB",
+  "density": 23.0,
+  "cx": -113.4087160940988,
+  "cy": 49.74067929703805
+ },
+ {
+  "project": "Pinto_Creek_Canyon_2023",
+  "provider": "NRCAN",
+  "density": 23.0,
+  "cx": -117.6068417350295,
+  "cy": 53.89580474844852
+ },
+ {
+  "project": "PaddlePrairie_2023",
+  "provider": "AB",
+  "density": 22.3,
+  "cx": -117.49316815278152,
+  "cy": 57.9370819650837
+ },
+ {
+  "project": "Ponoka_2023",
+  "provider": "AB",
+  "density": 22.2,
+  "cx": -113.58490194194243,
+  "cy": 52.67890808915891
+ },
+ {
+  "project": "Pincher_Creek_2018",
+  "provider": "AB",
+  "density": 21.2,
+  "cx": -113.94591396062663,
+  "cy": 49.49118669081899
+ },
+ {
+  "project": "Watino_2023",
+  "provider": "AB",
+  "density": 20.7,
+  "cx": -117.64059880798698,
+  "cy": 55.71876095837211
+ },
+ {
+  "project": "Priddis",
+  "provider": "AB",
+  "density": 19.8,
+  "cx": -114.37500985830017,
+  "cy": 50.89136393854667
+ },
+ {
+  "project": "Frog_Lake_2024",
+  "provider": "NRCAN",
+  "density": 19.6,
+  "cx": -110.52813180410385,
+  "cy": 53.79912484146772
+ },
+ {
+  "project": "Manning_2023",
+  "provider": "AB",
+  "density": 18.7,
+  "cx": -117.61981768153363,
+  "cy": 56.92534602015893
+ },
+ {
+  "project": "Cardston_2018",
+  "provider": "AB",
+  "density": 18.6,
+  "cx": -113.31249976256142,
+  "cy": 49.18749995066969
+ },
+ {
+  "project": "Fox_Creek_2017",
+  "provider": "NRCAN",
+  "density": 17.8,
+  "cx": -116.97570040904256,
+  "cy": 54.5150537791525
+ },
+ {
+  "project": "St_Albert_UTM12_2018",
+  "provider": "AB",
+  "density": 16.6,
+  "cx": -113.65572105189183,
+  "cy": 53.63541041989311
+ },
+ {
+  "project": "Kinuso_2023",
+  "provider": "AB",
+  "density": 16.6,
+  "cx": -115.40107635857466,
+  "cy": 55.3418379083635
+ },
+ {
+  "project": "Camrose_2018",
+  "provider": "AB",
+  "density": 16.5,
+  "cx": -112.84722148536133,
+  "cy": 53.01504507652898
+ },
+ {
+  "project": "GrandePrairie_2023",
+  "provider": "AB",
+  "density": 16.4,
+  "cx": -118.77184009535199,
+  "cy": 55.17135218177275
+ },
+ {
+  "project": "Markerville_UTM11_2022",
+  "provider": "AB",
+  "density": 16.3,
+  "cx": -114.15725085678824,
+  "cy": 52.069011217468024
+ },
+ {
+  "project": "Millet_2023",
+  "provider": "AB",
+  "density": 16.1,
+  "cx": -113.4531364771348,
+  "cy": 53.07291064980749
+ },
+ {
+  "project": "Lamont_2023",
+  "provider": "AB",
+  "density": 16.0,
+  "cx": -112.77950666958094,
+  "cy": 53.7627296209497
+ },
+ {
+  "project": "Lacombe_2023",
+  "provider": "AB",
+  "density": 15.8,
+  "cx": -113.70312318017235,
+  "cy": 52.48958228094778
+ },
+ {
+  "project": "StandOff_UTM12_2020",
+  "provider": "AB",
+  "density": 15.7,
+  "cx": -113.32968749622007,
+  "cy": 49.45729272604237
+ },
+ {
+  "project": "Lloydminster_South_2024",
+  "provider": "NRCAN",
+  "density": 15.2,
+  "cx": -110.10625825132023,
+  "cy": 53.042253410434874
+ },
+ {
+  "project": "Hinton_UTM11_2021",
+  "provider": "AB",
+  "density": 15.1,
+  "cx": -117.59921290687545,
+  "cy": 53.40043157681966
+ },
+ {
+  "project": "Vegreville_2022",
+  "provider": "AB",
+  "density": 15.0,
+  "cx": -112.05301254625435,
+  "cy": 53.510411997247225
+ },
+ {
+  "project": "Calgary_East_utm12_2020",
+  "provider": "NRCAN",
+  "density": 14.5,
+  "cx": -113.83600268677219,
+  "cy": 51.14064078926134
+ },
+ {
+  "project": "Rochester_UTM12_2020",
+  "provider": "AB",
+  "density": 14.5,
+  "cx": -113.45309660209111,
+  "cy": 54.37496668258955
+ },
+ {
+  "project": "Sangudo_UTM11_2020",
+  "provider": "AB",
+  "density": 14.4,
+  "cx": -114.91406173937904,
+  "cy": 53.88801805392113
+ },
+ {
+  "project": "Stettler_2022",
+  "provider": "AB",
+  "density": 14.4,
+  "cx": -112.70834820496995,
+  "cy": 52.33531329233096
+ },
+ {
+  "project": "Fort_McMurray",
+  "provider": "AB",
+  "density": 14.2,
+  "cx": -111.36164371984721,
+  "cy": 56.71913295468155
+ },
+ {
+  "project": "MartenBeach_UTM11_2020",
+  "provider": "AB",
+  "density": 14.1,
+  "cx": -114.90246019923946,
+  "cy": 55.50239216318684
+ },
+ {
+  "project": "Markerville_UTM12_2022",
+  "provider": "AB",
+  "density": 13.9,
+  "cx": -113.94393972704556,
+  "cy": 52.138043350435844
+ },
+ {
+  "project": "Rocky_Mountain_House_2017",
+  "provider": "NRCAN",
+  "density": 13.4,
+  "cx": -114.86920822524858,
+  "cy": 52.375983745509714
+ },
+ {
+  "project": "Grovedale_2017",
+  "provider": "NRCAN",
+  "density": 13.1,
+  "cx": -118.80508623598321,
+  "cy": 54.84403089574302
+ },
+ {
+  "project": "RockyMountainHouse_UTM11_2020",
+  "provider": "AB",
+  "density": 13.0,
+  "cx": -114.96352246795503,
+  "cy": 52.373481567499624
+ },
+ {
+  "project": "Edmonton_2018",
+  "provider": "NRCAN",
+  "density": 12.9,
+  "cx": -113.25293102958965,
+  "cy": 53.504789387465685
+ },
+ {
+  "project": "Fort_Chipewan_2020",
+  "provider": "NRCAN",
+  "density": 12.5,
+  "cx": -110.99003261172386,
+  "cy": 59.119677699511115
+ },
+ {
+  "project": "Lloydminster_2021",
+  "provider": "NRCAN",
+  "density": 11.6,
+  "cx": -109.73531316097272,
+  "cy": 53.3905138766748
+ },
+ {
+  "project": "MilkRiver_UTM12_2021",
+  "provider": "AB",
+  "density": 11.6,
+  "cx": -112.0937393524679,
+  "cy": 49.13541927790203
+ },
+ {
+  "project": "Upper_Red_Deer",
+  "provider": "AB",
+  "density": 11.4,
+  "cx": -114.54995232094807,
+  "cy": 51.88504060562871
+ },
+ {
+  "project": "Fort_McMurray_2018",
+  "provider": "NRCAN",
+  "density": 10.8,
+  "cx": -111.33467059381829,
+  "cy": 56.69504464246082
+ },
+ {
+  "project": "Siksika_First_Nation",
+  "provider": "AB",
+  "density": 10.8,
+  "cx": -112.90243733745052,
+  "cy": 50.731005506419486
+ },
+ {
+  "project": "Jasper_Park_2019_2",
+  "provider": "NRCAN",
+  "density": 10.5,
+  "cx": -117.9952105563108,
+  "cy": 53.05397050357543
+ },
+ {
+  "project": "Red_Deer_2019",
+  "provider": "NRCAN",
+  "density": 10.5,
+  "cx": -113.81470998696251,
+  "cy": 52.28077748634984
+ },
+ {
+  "project": "Slave_Lake_2018",
+  "provider": "AB",
+  "density": 9.4,
+  "cx": -114.73096591532276,
+  "cy": 55.27990198521973
+ },
+ {
+  "project": "Peace_Athabasca_2019",
+  "provider": "NRCAN",
+  "density": 8.9,
+  "cx": -111.823964331486,
+  "cy": 58.60406997588144
+ },
+ {
+  "project": "Medicine_Hat",
+  "provider": "AB",
+  "density": 8.7,
+  "cx": -110.6796887950877,
+  "cy": 50.03980405067109
+ },
+ {
+  "project": "Edmonton",
+  "provider": "AB",
+  "density": 8.6,
+  "cx": -113.3605793926028,
+  "cy": 53.62063911703911
+ },
+ {
+  "project": "Cutbank_2015",
+  "provider": "NRCAN",
+  "density": 8.6,
+  "cx": -118.73429242878392,
+  "cy": 54.75178919684376
+ },
+ {
+  "project": "Fort_Vermilion_2018",
+  "provider": "AB",
+  "density": 8.2,
+  "cx": -116.01053262545008,
+  "cy": 58.42282886142386
+ },
+ {
+  "project": "Red_Deer",
+  "provider": "AB",
+  "density": 8.0,
+  "cx": -113.79119414974258,
+  "cy": 52.247475507901605
+ },
+ {
+  "project": "Drumheller",
+  "provider": "AB",
+  "density": 7.6,
+  "cx": -112.61908569421033,
+  "cy": 51.40416231249655
+ },
+ {
+  "project": "Elbow_River_UTM11_2015",
+  "provider": "AB",
+  "density": 7.4,
+  "cx": -114.24977330357065,
+  "cy": 50.721768026417
+ },
+ {
+  "project": "BuffaloLake_2022",
+  "provider": "AB",
+  "density": 7.3,
+  "cx": -112.99965319798945,
+  "cy": 52.340617780286
+ },
+ {
+  "project": "Big_Horn_South_2015",
+  "provider": "NRCAN",
+  "density": 7.3,
+  "cx": -118.24627893030149,
+  "cy": 53.82980436514503
+ },
+ {
+  "project": "Bow_River_South",
+  "provider": "AB",
+  "density": 7.1,
+  "cx": -113.87960247901671,
+  "cy": 50.848643858505014
+ },
+ {
+  "project": "Wildhay_Glacial_Cascades_2014",
+  "provider": "NRCAN",
+  "density": 7.1,
+  "cx": -117.68800119246407,
+  "cy": 53.514659342619765
+ },
+ {
+  "project": "TideLake_2022",
+  "provider": "AB",
+  "density": 6.9,
+  "cx": -111.33067270409893,
+  "cy": 50.53948118438314
+ },
+ {
+  "project": "Sundance_Provincial_Park_2014",
+  "provider": "NRCAN",
+  "density": 6.6,
+  "cx": -116.84893564654662,
+  "cy": 53.76227959646151
+ },
+ {
+  "project": "Long_Lake_2014",
+  "provider": "NRCAN",
+  "density": 6.5,
+  "cx": -117.75650202510936,
+  "cy": 54.813980745350726
+ },
+ {
+  "project": "Falher_2014",
+  "provider": "NRCAN",
+  "density": 6.4,
+  "cx": -117.6409628624223,
+  "cy": 55.55282247560425
+ },
+ {
+  "project": "Peace_River",
+  "provider": "AB",
+  "density": 6.2,
+  "cx": -117.37817979733558,
+  "cy": 56.19343562337027
+ },
+ {
+  "project": "Bilby_UTM11_2015",
+  "provider": "NRCAN",
+  "density": 6.0,
+  "cx": -114.16738850261666,
+  "cy": 53.74051517475338
+ },
+ {
+  "project": "Wildhay_2014",
+  "provider": "NRCAN",
+  "density": 6.0,
+  "cx": -117.08242454066533,
+  "cy": 54.22068273307007
+ },
+ {
+  "project": "Big_Horn_2015",
+  "provider": "NRCAN",
+  "density": 5.8,
+  "cx": -118.19848249479628,
+  "cy": 54.17050110457096
+ },
+ {
+  "project": "Upper_Bow_River",
+  "provider": "AB",
+  "density": 5.6,
+  "cx": -114.86621503934526,
+  "cy": 51.14925156888179
+ },
+ {
+  "project": "Bonanza_2015",
+  "provider": "NRCAN",
+  "density": 5.4,
+  "cx": -119.2030556165819,
+  "cy": 56.16604087188318
+ },
+ {
+  "project": "Elbow_River",
+  "provider": "AB",
+  "density": 5.3,
+  "cx": -114.3523354710813,
+  "cy": 51.00167438662989
+ },
+ {
+  "project": "Highwood_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 5.1,
+  "cx": -113.6093371040505,
+  "cy": 50.46632880991777
+ },
+ {
+  "project": "Highwood_UTM11_2015",
+  "provider": "NRCAN",
+  "density": 4.9,
+  "cx": -114.12525667357208,
+  "cy": 50.42674201915812
+ },
+ {
+  "project": "Bilby_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 4.9,
+  "cx": -113.91038738604466,
+  "cy": 53.741838453582716
+ },
+ {
+  "project": "Lamont_UTM12_2014",
+  "provider": "NRCAN",
+  "density": 4.8,
+  "cx": -112.7477072691913,
+  "cy": 53.868873968348666
+ },
+ {
+  "project": "Gibbons_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 4.8,
+  "cx": -113.45535072569481,
+  "cy": 53.91803963955929
+ },
+ {
+  "project": "Oil_Sands",
+  "provider": "NRCAN",
+  "density": 4.7,
+  "cx": -110.99785186662015,
+  "cy": 56.311231135995286
+ },
+ {
+  "project": "Roselea_UTM11_2014",
+  "provider": "NRCAN",
+  "density": 4.7,
+  "cx": -114.94307091807944,
+  "cy": 53.71708460375005
+ },
+ {
+  "project": "Sheep_River",
+  "provider": "AB",
+  "density": 4.7,
+  "cx": -113.9570345721577,
+  "cy": 50.71614276201865
+ },
+ {
+  "project": "Blueberry_2015",
+  "provider": "NRCAN",
+  "density": 4.7,
+  "cx": -118.4864567127777,
+  "cy": 56.09818999152659
+ },
+ {
+  "project": "Roselea_2014",
+  "provider": "NRCAN",
+  "density": 4.6,
+  "cx": -115.09519943152979,
+  "cy": 53.9007696744275
+ },
+ {
+  "project": "Carbondale_UTM12_2014",
+  "provider": "NRCAN",
+  "density": 4.5,
+  "cx": -113.74782320344251,
+  "cy": 53.91040759743263
+ },
+ {
+  "project": "Highwood_River",
+  "provider": "AB",
+  "density": 4.1,
+  "cx": -113.46370404837879,
+  "cy": 50.402378445125755
+ },
+ {
+  "project": "Brooks_UTM12_2017",
+  "provider": "NRCAN",
+  "density": 3.8,
+  "cx": -112.07862614912855,
+  "cy": 50.281866615491715
+ },
+ {
+  "project": "Glenevis_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 3.6,
+  "cx": -113.55306538255697,
+  "cy": 54.16360555782884
+ },
+ {
+  "project": "Meekwap_Lake_2015",
+  "provider": "NRCAN",
+  "density": 2.9,
+  "cx": -116.84187654183773,
+  "cy": 54.863521031984014
+ },
+ {
+  "project": "Glenevis_UTM11_2015",
+  "provider": "NRCAN",
+  "density": 2.8,
+  "cx": -114.56234322667613,
+  "cy": 53.933748194657355
+ },
+ {
+  "project": "Spirit_River_2014",
+  "provider": "NRCAN",
+  "density": 2.3,
+  "cx": -119.40469278371222,
+  "cy": 55.6936207112021
+ },
+ {
+  "project": "Goose_River_2015",
+  "provider": "NRCAN",
+  "density": 2.2,
+  "cx": -116.13656767791217,
+  "cy": 54.76403187751164
+ },
+ {
+  "project": "Sundre_2015",
+  "provider": "NRCAN",
+  "density": 2.1,
+  "cx": -114.63938158679836,
+  "cy": 51.89886133923816
+ },
+ {
+  "project": "Swan_Hills_2015",
+  "provider": "NRCAN",
+  "density": 2.1,
+  "cx": -115.3715322361596,
+  "cy": 54.707002411523845
+ },
+ {
+  "project": "Rumsey_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 2.0,
+  "cx": -112.88616119892154,
+  "cy": 51.77253421044802
+ },
+ {
+  "project": "Bassano_UTM12_2014",
+  "provider": "NRCAN",
+  "density": 2.0,
+  "cx": -112.68613391895681,
+  "cy": 50.47972131244315
+ },
+ {
+  "project": "Drumheller_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 2.0,
+  "cx": -112.87862473098554,
+  "cy": 51.17170151561818
+ },
+ {
+  "project": "McGregor_UTM12_2013",
+  "provider": "NRCAN",
+  "density": 1.9,
+  "cx": -112.8588031390723,
+  "cy": 50.52534720751153
+ },
+ {
+  "project": "Arrowwood_UTM12_2014",
+  "provider": "NRCAN",
+  "density": 1.8,
+  "cx": -113.11277010921671,
+  "cy": 50.486395560603235
+ },
+ {
+  "project": "Enchant_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 1.7,
+  "cx": -112.33878839906644,
+  "cy": 50.49229396578549
+ },
+ {
+  "project": "Tomahawk_UTM11_2013",
+  "provider": "NRCAN",
+  "density": 1.5,
+  "cx": -114.91376640569597,
+  "cy": 53.4962966069927
+ },
+ {
+  "project": "Whitecourt_2013",
+  "provider": "NRCAN",
+  "density": 1.5,
+  "cx": -116.41753828974029,
+  "cy": 54.346059155584086
+ },
+ {
+  "project": "Three_Creeks_2013",
+  "provider": "NRCAN",
+  "density": 1.3,
+  "cx": -117.11531514781066,
+  "cy": 56.18722607898795
+ }
+]
