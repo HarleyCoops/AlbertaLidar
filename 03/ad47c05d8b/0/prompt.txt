@@ -1,0 +1,25 @@
+Generate exactly one single-line git commit message in conventional commit format:
+
+type(scope): description
+
+Rules:
+- types: feat, fix, chore, docs, ci, refactor, test, style, perf
+- scope optional
+- lowercase imperative
+- max 72 chars
+- output ONLY the commit line, no quotes, no explanation
+
+Changed files summary:
+ .claude/settings.json | 84 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ .entire/.gitignore    |  5 +++
+ .entire/settings.json |  4 +++
+ AGENTS.md             |  2 ++
+ README.md             | 29 +++++++++++++-----
+ 5 files changed, 117 insertions(+), 7 deletions(-)
+
+Changed files (name-status, truncated):
+A	.claude/settings.json
+A	.entire/.gitignore
+A	.entire/settings.json
+M	AGENTS.md
+M	README.md
