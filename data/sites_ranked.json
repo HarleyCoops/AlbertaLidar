@@ -146,12 +146,12 @@
   "site": "Cluny Fortified Village",
   "borden": "EePf-1",
   "kind": "fortified earthlodge village",
-  "lat": 50.7735,
-  "lon": -112.999,
-  "approx": false,
+  "lat": 50.77425,
+  "lon": -112.83845,
+  "approx": true,
   "project": "Siksika_First_Nation",
   "density": 11.8,
-  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Siksika_First_Nation/pc_082I15SW09SW_20171217.copc.laz"
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Siksika_First_Nation/pc_082I15SW14SW_20171028.copc.laz"
  },
  {
   "site": "Strathcona Science Park (FjPi-29)",

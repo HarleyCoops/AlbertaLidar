@@ -31,3 +31,16 @@ data/*.laz
 data/slice.npz
 pipeline/_index_cache/
 pipeline/__pycache__/
+__pycache__/
+
+# per-site silo raw artifacts (regenerate via pipeline/09)
+sites/_tiles/
+sites/top8_silo_manifest.json
+sites/*/slice.npz
+sites/*/*.ply
+sites/*/*.png
+sites/*/*.json
+sites/*/*.npy
+
+# Blender backup files
+*.blend1

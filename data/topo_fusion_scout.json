@@ -1,0 +1,205 @@
+{
+  "purpose": "Overlay official BC topo vectors on existing LidarBC DEM crops and derive creek/ridge rasters from LiDAR terrain.",
+  "caveat": "Terrain context only. Candidate interpretation still requires historic-map, field, or excavation corroboration.",
+  "targets": [
+    "Castlegar",
+    "Fort Langley National Historic Site of Canada",
+    "Hope"
+  ],
+  "outputs": [
+    {
+      "candidate": {
+        "name": "Castlegar",
+        "tag": "river fork / valley",
+        "lat": 49.324444,
+        "lon": -117.666944,
+        "source": "CGNDB",
+        "note": "Columbia/Kootenay confluence valley."
+      },
+      "dem_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/dem/bc_082f032_xli1m_utm11_2018.tif",
+      "output": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\topo_fusion_castlegar.png",
+      "focus": {
+        "lat": 49.32441237369738,
+        "lon": -117.66687620550279,
+        "easting": 451541.7712146423,
+        "northing": 5463733.361771058
+      },
+      "crs": "EPSG:2955",
+      "resolution_m": 1.0,
+      "bounds_utm": [
+        450241.0,
+        5462434.0,
+        452841.0,
+        5465034.0
+      ],
+      "bbox_lonlat": [
+        -117.68493783616188,
+        49.31262062834869,
+        -117.64884442528587,
+        49.33621276959718
+      ],
+      "valid_fraction": 1.0,
+      "topo_layers": {
+        "streams": {
+          "label": "Freshwater Atlas streams",
+          "feature_count": 45,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.FWA_STREAM_NETWORKS_SP"
+        },
+        "roads": {
+          "label": "Digital Road Atlas roads",
+          "feature_count": 488,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP"
+        },
+        "contours": {
+          "label": "TRIM contour lines",
+          "feature_count": 112,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.TRIM_CONTOUR_LINES"
+        }
+      },
+      "drawn_line_counts": {
+        "contours": 112,
+        "streams": 45,
+        "roads": 488
+      },
+      "derived": {
+        "creek_pixels": 535097,
+        "ridge_pixels": 535284
+      }
+    },
+    {
+      "candidate": {
+        "name": "Hope",
+        "tag": "river fork / valley",
+        "lat": 49.38,
+        "lon": -121.441389,
+        "source": "CGNDB",
+        "note": "Fraser/Coquihalla valley junction."
+      },
+      "dem_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/092/092h/2016/dem/bc_092h033_xl1m_utm10_170713.tif",
+      "output": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\topo_fusion_hope.png",
+      "focus": {
+        "lat": 49.38009461378126,
+        "lon": -121.44155474757767,
+        "easting": 613117.7190152801,
+        "northing": 5470877.701754386
+      },
+      "crs": "EPSG:3157",
+      "resolution_m": 1.0,
+      "bounds_utm": [
+        611817.0,
+        5469578.0,
+        614417.0,
+        5472178.0
+      ],
+      "bbox_lonlat": [
+        -121.45983361876536,
+        49.368165537960145,
+        -121.4232870246808,
+        49.39202672066287
+      ],
+      "valid_fraction": 1.0,
+      "topo_layers": {
+        "streams": {
+          "label": "Freshwater Atlas streams",
+          "feature_count": 27,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.FWA_STREAM_NETWORKS_SP"
+        },
+        "roads": {
+          "label": "Digital Road Atlas roads",
+          "feature_count": 396,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP"
+        },
+        "contours": {
+          "label": "TRIM contour lines",
+          "feature_count": 76,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.TRIM_CONTOUR_LINES"
+        }
+      },
+      "drawn_line_counts": {
+        "contours": 76,
+        "streams": 27,
+        "roads": 396
+      },
+      "derived": {
+        "creek_pixels": 536308,
+        "ridge_pixels": 536720
+      }
+    },
+    {
+      "candidate": {
+        "name": "Fort Langley National Historic Site of Canada",
+        "tag": "river valley / known historic place",
+        "lat": 49.168056,
+        "lon": -122.56944,
+        "source": "CGNDB",
+        "note": "Known historic place in the Fraser lowland; included as a data-quality control."
+      },
+      "dem_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/092/092g/2016/dem/bc_092g018_x1m_utm10_170714.tif",
+      "output": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\topo_fusion_fort_langley_national_historic_site_of_canada.png",
+      "focus": {
+        "lat": 49.16811568078667,
+        "lon": -122.56940286439546,
+        "easting": 531389.898775172,
+        "northing": 5446233.290800443
+      },
+      "crs": "EPSG:3157",
+      "resolution_m": 0.9999980000000039,
+      "bounds_utm": [
+        530089.0191243767,
+        5444933.648310447,
+        532689.0139243768,
+        5447533.643110448
+      ],
+      "bbox_lonlat": [
+        -122.58734522408709,
+        49.156357458092685,
+        -122.55147625552975,
+        49.179877655418196
+      ],
+      "valid_fraction": 1.0,
+      "topo_layers": {
+        "streams": {
+          "label": "Freshwater Atlas streams",
+          "feature_count": 40,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.FWA_STREAM_NETWORKS_SP"
+        },
+        "roads": {
+          "label": "Digital Road Atlas roads",
+          "feature_count": 167,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP"
+        },
+        "contours": {
+          "label": "TRIM contour lines",
+          "feature_count": 24,
+          "error": null,
+          "type_name": "pub:WHSE_BASEMAPPING.TRIM_CONTOUR_LINES"
+        }
+      },
+      "drawn_line_counts": {
+        "contours": 24,
+        "streams": 40,
+        "roads": 167
+      },
+      "derived": {
+        "creek_pixels": 533971,
+        "ridge_pixels": 534592
+      }
+    }
+  ],
+  "hero": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\topo_fusion_hero.png",
+  "sources": {
+    "LidarBC": "https://lidar.gov.bc.ca/",
+    "BC Geographic Warehouse WFS": "https://openmaps.gov.bc.ca/geo/pub/wfs",
+    "Freshwater Atlas streams": "pub:WHSE_BASEMAPPING.FWA_STREAM_NETWORKS_SP",
+    "Digital Road Atlas roads": "pub:WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+    "TRIM contour lines": "pub:WHSE_BASEMAPPING.TRIM_CONTOUR_LINES"
+  }
+}

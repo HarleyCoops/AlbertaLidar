@@ -45,7 +45,9 @@ def borden_bounds(code):
 SITES = [
     ("Head-Smashed-In Buffalo Jump", "DkPj-1", "bison jump + drive lanes", 49.7061, -113.6536, False),
     ("Majorville Medicine Wheel (Iniskim Umaapi)", "EdPc-1", "medicine wheel, ~5200 yr", 50.5852, -112.4106, False),
-    ("Cluny Fortified Village", "EePf-1", "fortified earthlodge village", 50.7735, -112.9990, False),
+    # Anchor = Canadian Register of Historic Places point for Earthlodge Village
+    # NHS (generalized; true works are on the flat below the interpretive centre)
+    ("Cluny Fortified Village", "EePf-1", "fortified earthlodge village", 50.7810, -112.8550, True),
     ("Fort George (NWC, 1792)", None, "fur-trade post", 53.8667, -110.7667, False),
     ("Buckingham House (HBC, 1792)", None, "fur-trade post (our detection)", 53.8669, -110.7692, False),
     ("Rocky Mountain House NHS", None, "4 fur-trade posts 1799-1875", 52.3694, -114.9639, False),

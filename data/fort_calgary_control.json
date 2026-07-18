@@ -1,0 +1,146 @@
+{
+  "site": "Fort Calgary (NWMP 1875)",
+  "lat": 51.0453,
+  "lon": -114.0431,
+  "google_earth_url": "https://earth.google.com/web/@51.045300,-114.043100,700a,1120d,35y,0h,0t,0r",
+  "source_slice": "C:\\Users\\chris\\AlbertaLidar\\sites\\fort_calgary_nwmp_1875\\slice.npz",
+  "slice_points": 22380882,
+  "slice_density_pts_m2": 89.5,
+  "slice_ground_fraction": 0.347,
+  "focus_local_box_m": [
+    95.0,
+    425.0,
+    0.0,
+    245.0
+  ],
+  "focus_utm_box": [
+    707108.2,
+    707438.2,
+    5659000.0,
+    5659245.0
+  ],
+  "focus_ground_points": 2761521,
+  "focus_ground_density_pts_m2": 34.2,
+  "detections_in_focus_crop": 7,
+  "top_focus_detections": [
+    {
+      "local": [
+        347.3,
+        205.3
+      ],
+      "utm": [
+        707360,
+        5659205
+      ],
+      "area_m2": 20.3,
+      "depth_m": 0.23,
+      "focus_local": [
+        252.3,
+        205.3
+      ]
+    },
+    {
+      "local": [
+        294.4,
+        218.9
+      ],
+      "utm": [
+        707308,
+        5659219
+      ],
+      "area_m2": 39.1,
+      "depth_m": 0.21,
+      "focus_local": [
+        199.4,
+        218.9
+      ]
+    },
+    {
+      "local": [
+        402.8,
+        154.7
+      ],
+      "utm": [
+        707416,
+        5659155
+      ],
+      "area_m2": 3.6,
+      "depth_m": 0.2,
+      "focus_local": [
+        307.8,
+        154.7
+      ]
+    },
+    {
+      "local": [
+        289.6,
+        49.7
+      ],
+      "utm": [
+        707303,
+        5659050
+      ],
+      "area_m2": 28.6,
+      "depth_m": 0.19,
+      "focus_local": [
+        194.6,
+        49.7
+      ]
+    },
+    {
+      "local": [
+        390.0,
+        170.2
+      ],
+      "utm": [
+        707403,
+        5659170
+      ],
+      "area_m2": 13.3,
+      "depth_m": 0.17,
+      "focus_local": [
+        295.0,
+        170.2
+      ]
+    },
+    {
+      "local": [
+        300.9,
+        222.4
+      ],
+      "utm": [
+        707314,
+        5659222
+      ],
+      "area_m2": 2.4,
+      "depth_m": 0.17,
+      "focus_local": [
+        205.9,
+        222.4
+      ]
+    },
+    {
+      "local": [
+        424.6,
+        232.9
+      ],
+      "utm": [
+        707438,
+        5659233
+      ],
+      "area_m2": 12.2,
+      "depth_m": 0.17,
+      "focus_local": [
+        329.6,
+        232.9
+      ]
+    }
+  ],
+  "outputs": {
+    "closeup": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\fort_calgary_control_closeup.png",
+    "lrm": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\fort_calgary_control_lrm.png",
+    "detections": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\fort_calgary_control_detections.png",
+    "hero": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\fort_calgary_control_hero.png"
+  },
+  "caveat": "context/control artifact; not a new archaeological confirmation"
+}
