@@ -1,0 +1,63 @@
+{
+  "site": {
+    "name": "Emerald Lake Lodge",
+    "lat": 51.43993,
+    "lon": -116.538544
+  },
+  "peaks": [
+    {
+      "name": "Emerald Peak",
+      "lat": 51.4594,
+      "lon": -116.57
+    },
+    {
+      "name": "Mount Burgess",
+      "lat": 51.4597,
+      "lon": -116.5219
+    },
+    {
+      "name": "Wapta Mountain",
+      "lat": 51.4303,
+      "lon": -116.5889
+    },
+    {
+      "name": "Michael Peak",
+      "lat": 51.4667,
+      "lon": -116.55
+    },
+    {
+      "name": "The President",
+      "lat": 51.4964,
+      "lon": -116.5761
+    }
+  ],
+  "box_latlon": {
+    "S": 51.405,
+    "N": 51.5,
+    "W": -116.63,
+    "E": -116.46
+  },
+  "box_utm": [
+    525683.7068401133,
+    5694928.212317522,
+    537561.6657910473,
+    5705566.680959715
+  ],
+  "epsg": 2955,
+  "grid_shape": [
+    354,
+    395
+  ],
+  "res_m": 30.0,
+  "scene_size_m": [
+    11850.0,
+    10620.0
+  ],
+  "elevation_range_m": [
+    1217.853759765625,
+    3117.652587890625
+  ],
+  "surface_source": "Copernicus DEM GLO-30 (30 m) - no public LiDAR at site",
+  "lidar_context": "LidarBC 082n018 1 m DEM; tile edge 26.7 km S, nearest valid data 35.6 km S (context artifact)",
+  "coverage": "see coverage_report.json"
+}

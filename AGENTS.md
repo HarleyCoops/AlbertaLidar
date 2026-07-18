@@ -42,6 +42,7 @@ counterpart.
 | `detector/` | earlier raster-DTM detector (run #1, Rocky Mountain House) — honest negative | legacy, keep |
 | `docs/` (jsx, index.html) | GitHub Pages field essay (React+Babel, no build step) | live site |
 | `index.html` (root) | dev landing page: findings gallery, sortable top-20, Cesium finder mount | verified |
+| `EmeralLake/` | Emerald Lake Lodge (Yoho, BC): LiDAR coverage audit (gap — nearest valid LiDAR 35.6 km), COP30+ESRI zoomable Blender surface via BlenderMCP socket | verified 2026-07-18 |
 | `App.tsx`, `components/`, `services/` | the CesiumJS finder app (HRDEM rasters, not point clouds) | works |
 
 **Do not** re-derive any of this from scratch — extend it.
@@ -154,5 +155,9 @@ framework; `npm run dev` on :3001. Conventional commits (`feat:`, `fix:`, `docs:
 4. NAPL 1940s air-photo overlay to filter modern provenance on any new candidate.
 5. Add per-block point *counts* (not just density) to the Borden GeoJSON so block-level
    completeness can be quantified.
+6. Yoho gap watch: Emerald Lake Lodge has zero public LiDAR (CanElevation, HRDEM real
+   coverage, LidarBC DEM + point clouds all confirmed 2026-07-18). LidarBC discovery is
+   the ArcGIS `LiDAR_BC_S3_Public` FeatureServer (layer 6 = DEM 1:20k, 4 = point clouds);
+   HRDEM discovery is the datacube STAC (`hrdem-lidar`). Re-check on index refreshes.
 
 ## Imported Claude Cowork project instructions

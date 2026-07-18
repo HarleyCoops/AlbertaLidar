@@ -1,0 +1,193 @@
+{
+  "shape": [
+    354,
+    395
+  ],
+  "res_m": 30.0,
+  "extent_km": [
+    -5.91,
+    5.91,
+    -5.295,
+    5.295
+  ],
+  "z_range_km": [
+    0.0,
+    2.849698305130005
+  ],
+  "ve": 1.5,
+  "z_min_true_m": 1217.853759765625,
+  "lake": {
+    "name": "Emerald Lake",
+    "local": [
+      0.9867,
+      -0.9518
+    ],
+    "z_km": 0.1168,
+    "z_true_m": 1295.7,
+    "outline_local_km": [
+      [
+        0.795,
+        -0.21
+      ],
+      [
+        0.795,
+        -0.54
+      ],
+      [
+        0.675,
+        -0.81
+      ],
+      [
+        0.525,
+        -0.93
+      ],
+      [
+        0.525,
+        -0.99
+      ],
+      [
+        0.405,
+        -1.02
+      ],
+      [
+        0.345,
+        -1.11
+      ],
+      [
+        0.255,
+        -1.11
+      ],
+      [
+        0.195,
+        -1.26
+      ],
+      [
+        0.255,
+        -1.29
+      ],
+      [
+        0.255,
+        -1.41
+      ],
+      [
+        0.315,
+        -1.41
+      ],
+      [
+        0.375,
+        -1.29
+      ],
+      [
+        0.465,
+        -1.29
+      ],
+      [
+        0.525,
+        -1.38
+      ],
+      [
+        0.645,
+        -1.38
+      ],
+      [
+        0.705,
+        -1.47
+      ],
+      [
+        0.825,
+        -1.5
+      ],
+      [
+        1.005,
+        -1.68
+      ],
+      [
+        1.155,
+        -1.68
+      ],
+      [
+        1.155,
+        -1.62
+      ],
+      [
+        1.395,
+        -1.5
+      ],
+      [
+        1.365,
+        -1.05
+      ],
+      [
+        1.215,
+        -0.87
+      ],
+      [
+        1.215,
+        -0.57
+      ],
+      [
+        1.275,
+        -0.54
+      ],
+      [
+        1.335,
+        -0.21
+      ]
+    ],
+    "area_km2": 0.98
+  },
+  "lodge": {
+    "name": "Emerald Lake Lodge",
+    "local": [
+      0.4653,
+      -1.4078
+    ],
+    "z_km": 0.1432
+  },
+  "peaks": [
+    {
+      "name": "Emerald Peak",
+      "local": [
+        -1.7337,
+        0.7442
+      ],
+      "z_km": 1.9424
+    },
+    {
+      "name": "Mount Burgess",
+      "local": [
+        1.6077,
+        0.7983
+      ],
+      "z_km": 0.1392
+    },
+    {
+      "name": "Wapta Mountain",
+      "local": [
+        -3.0286,
+        -2.4996
+      ],
+      "z_km": 1.1655
+    },
+    {
+      "name": "Michael Peak",
+      "local": [
+        -0.3493,
+        1.5644
+      ],
+      "z_km": 0.478
+    },
+    {
+      "name": "The President",
+      "local": [
+        -2.1814,
+        4.8566
+      ],
+      "z_km": 2.1517
+    }
+  ],
+  "imagery_png": "C:\\Users\\chris\\AlbertaLidar\\EmeralLake\\imagery\\esri_world_utm11.png",
+  "ply": "C:\\Users\\chris\\AlbertaLidar\\EmeralLake\\blender\\emerald_surface.ply",
+  "grid_npy": "C:\\Users\\chris\\AlbertaLidar\\EmeralLake\\blender\\dem_grid.npy",
+  "source": "Copernicus DEM GLO-30 + ESRI World Imagery - no public LiDAR at site"
+}

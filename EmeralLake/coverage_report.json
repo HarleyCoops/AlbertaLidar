@@ -1,0 +1,50 @@
+{
+  "site": {
+    "name": "Emerald Lake Lodge",
+    "lat": 51.43993,
+    "lon": -116.538544
+  },
+  "checked": "2026-07-18",
+  "sources": {
+    "lidarbc_dem_1_20k": {
+      "status": "GAP at site",
+      "nearest": [
+        {
+          "tile": "082n018",
+          "year": 2015,
+          "dist_km": 26.7
+        },
+        {
+          "tile": "082n017",
+          "year": 2015,
+          "dist_km": 27.0
+        },
+        {
+          "tile": "082n016",
+          "year": 2015,
+          "dist_km": 32.3
+        },
+        {
+          "tile": "082n025",
+          "year": 2015,
+          "dist_km": 35.7
+        },
+        {
+          "tile": "082n008",
+          "year": 2015,
+          "dist_km": 37.8
+        }
+      ]
+    },
+    "nrcan_hrdem_1m": {
+      "status": "no coverage polygons in region"
+    },
+    "canelevation_pointclouds": {
+      "status": "GAP: 0 tiles within +/-0.8 deg (~55 km) of lodge (pipeline/01)"
+    },
+    "lidarbc_pointclouds": {
+      "status": "GAP: nearest index tile 62.8 km away"
+    }
+  },
+  "conclusion": "No public LiDAR covers Emerald Lake Lodge. Surface built from Copernicus DEM GLO-30 (30 m radar), honestly labelled; nearest real LiDAR tile LidarBC 082n018 (26.7 km) included as context artifact."
+}
