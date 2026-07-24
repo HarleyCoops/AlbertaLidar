@@ -29,6 +29,9 @@ nul
 # LiDAR pipeline artifacts (regenerate via pipeline/03)
 data/*.laz
 data/slice.npz
+data/big_hill_springs/**/*.laz
+data/big_hill_springs/**/*.npz
+data/big_hill_springs/**/*.ply
 pipeline/_index_cache/
 pipeline/__pycache__/
 __pycache__/

@@ -239,6 +239,81 @@ invitation to visit the flat except through the park's own interpretive program.
 
 ---
 
+## Run 5 -- Big Hill Springs: a park-scale spring-valley scout
+
+Big Hill Springs Provincial Park is a stronger open-data target than a speculative remote
+search. Alberta Parks describes a **31.54 ha spring-fed valley** with rocky terraces, small
+waterfalls, a historic fish hatchery, and the remains of Alberta's first commercial creamery.
+Its public visitor map also gives a visible check on the modern creek trail and park
+infrastructure. That makes the park useful for a different test: can the pipeline separate
+landform structure from modern-use surfaces before anyone starts calling a shape cultural?
+
+<a href="https://earth.google.com/web/@51.2517163069,-114.387743067,1300a,2080d,35y,0h,0t,0r">
+<img src="docs/images/big_hill_springs_hero.png" alt="Big Hill Springs LiDAR hero: canopy-off terrain, micro-relief, and landform context" width="920"/>
+</a>
+
+*Big Hill Springs as a public terrain artifact. The main plate fuses a 0.25 m ground DTM,
+multidirectional hillshade, and 8 m local relief; the close-ups separate fine surface
+continuity from 30 m drainage and crest context. The star is the published park entrance,
+not an archaeological location. [Open the public park entrance in Google
+Earth](https://earth.google.com/web/@51.2517163069,-114.387743067,1300a,2080d,35y,0h,0t,0r).*
+
+### The coverage correction
+
+An entrance-only query suggested two north/south kilometre tiles because the parking area
+sits only 59 m north of a tile edge. The official park map showed the real geometry: the
+spring corridor runs west from the entrance and crosses an easting edge as well. The honest
+park-wide pull is therefore **four Calgary West 2020 COPC tiles**, not two.
+
+<img src="docs/images/big_hill_springs_coverage.png" alt="Four CanElevation LiDAR tiles covering the Big Hill Springs public park window" width="920"/>
+
+The streamed 1.14 km2 scout retained **25,975,170 returns**, including **14,350,137 class-2
+ground returns**. Ground density supported a **0.25 m DTM**; 40.7% of raster cells were
+directly observed before nearest-neighbour gap filling. Raw COPC files and the 442 MB local
+crop cache stay gitignored. The source URLs, byte counts, point counts, processing caveats,
+and public output inventory live in `data/big_hill_springs/big_hill_springs_scout.json`.
+
+### What the terrain supports
+
+<img src="docs/images/big_hill_springs_terrain.png" alt="Big Hill Springs hillshade, 8 metre local relief, and 30 metre local relief" width="920"/>
+
+The products make the **sinuous spring-creek corridor**, inset gullies, terrace and bench
+edges, valley shoulders, the road embankment, and concentrated modern-use surfaces legible
+under the canopy. The 8 m band emphasizes fine morphology and trail-scale continuity; the
+30 m band suppresses that texture and holds the valley's larger benches and swales.
+
+<img src="docs/images/big_hill_springs_landforms.png" alt="Terrain-derived drainage lows and crest highs at Big Hill Springs" width="920"/>
+
+*Cyan is a terrain-derived local low; amber is a local high. This is a landform classifier,
+not a cultural-feature detector. Creek migration, erosion, vegetation gaps, trails, and
+historic park infrastructure all produce overlapping morphology.*
+
+The result is **context, not an archaeological identification**. Alberta's public 1979
+archaeology report documents a protected archaeological resource and buried bison-bone
+deposits in the Big Hill Springs valley, including impact from a modern hiking trail. That
+record establishes sensitivity; it does not authorize publishing a precise location. This
+scout stores only the public park entrance, omits protected coordinates, and makes no
+feature-level claim.
+
+Rebuild the complete public artifact set with:
+
+```bash
+python pipeline/19_big_hill_springs_scout.py
+```
+
+Sources: [Alberta Parks research and
+management](https://www.albertaparks.ca/parks/kananaskis/big-hill-springs-pp/park-research-management/),
+[official visitor map](https://www.albertaparks.ca/media/6496989/big-hill-springs-map.pdf),
+and [Archaeology in Alberta
+1979](https://open.alberta.ca/dataset/0246d7f2-564a-4406-a450-247165e03404/resource/94b4ffc2-4128-4ed1-861f-4e6ee377ac40/download/occasional15-albertaarchaeology-1980.pdf).
+
+*Respect note: Big Hill Springs lies in Treaty 7 territory. The terrain shown here is public
+park-scale context assembled from open government data, not an invitation to search,
+disturb, or disclose archaeological places. Any unexpected find should be left in place and
+reported to Alberta Parks staff.*
+
+---
+
 ## Franklin expedition search silo: King William Island
 
 The same coverage-first method also works as a negative result. I added a Franklin / King
