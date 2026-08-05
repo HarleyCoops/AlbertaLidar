@@ -131,6 +131,249 @@ herds came over, read from the air.*
 
 ---
 
+## Run 4 — Cluny Fortified Village: relocating a National Historic Site inside the open data
+
+Cluny (EePf-1, **Earthlodge Village National Historic Site of Canada**) is the site this
+project's thesis needs most. Built around A.D. 1740 by an unidentified people probably from
+the middle Missouri — in the heart of Blackfoot territory, at Blackfoot Crossing on the Siksika
+Nation — it is the only fortified village on the Canadian plains: a semicircular ditch backed
+by vertical posts, enclosing a ring of pit features around an open plaza. It breaks the neat
+square-versus-circle binary the rest of this README leans on, which is exactly why it makes
+the best stress test. Run 4 set out to build its silo. What it actually produced was a
+correction, a relocation, and an honest lesson about coordinates.
+
+### The coordinate bug: passing the Borden check while being eleven kilometres wrong
+
+`data/sites_ranked.json` carried Cluny at **50.7735° N, -112.999° W** with `approx: false`.
+The silo built there without complaint: the probe found a Siksika 2017 COPC tile, the slice
+came back at 12.0 pts/m², and the disturbance detector returned **259 cellar-scale pits**. The
+fine LRM told the real story — hummocky kettle-and-mound upland, no river anywhere in the
+window. Every one of those 259 detections was glacial, not cultural. The published record
+(Canadian Register of Historic Places; Galt Museum; Forbis's 1960 excavation report) puts the
+village *on a grassy flat on the north bank of the Bow*, down the hill from the Blackfoot
+Crossing interpretive centre — eleven kilometres east of where our database pointed. The
+subtle part: both the wrong point and the right one fall inside Borden block **EePf**, so the
+grid-code verification in `07_borden_sites.py` passed all along. A Borden block is 10' × 10'.
+A coordinate can be provably in the right block and still be an entire landscape wrong.
+
+### Triangulating the true setting from public anchors
+
+No survey-grade coordinate for EePf-1 is published (deliberately — provincial disclosure
+policy), so the relocation used only public, citable anchors, cross-checked against the LiDAR:
+
+the Canadian Register's generalized point for the NHS (50.7810, -112.8550 — it plots amid the
+park facilities on the upland, not on the flat); the OSM footprint of the interpretive centre
+(50.78302, -112.84572) and the Highway 842 bridge over the Bow (50.77152, -112.84619); Forbis's
+1960 locational statement — the village sits *about half a mile below (downstream of) the
+crossing, on the north side*; and the physical description shared by Parks Canada and the Galt
+Museum — a semicircular trench roughly 250-300 m long and ~90 m across, its south/east side
+closed by an **old dry channel of the Bow**, with ten or eleven oval pits five to six and a
+half metres wide behind it.
+
+Six Siksika-2017 tiles were pulled and merged (the setting sits at a four-tile NTS corner —
+this run is why `09_build_silo.py` now accepts comma-separated tile lists), and the merged
+DEM rendered hypsometrically:
+
+<a href="https://earth.google.com/web/@50.77425,-112.83845,800a,1280d,35y,0h,0t,0r">
+<img src="sites/cluny_fortified_village/terrain_context_hypso.png" alt="Blackfoot Crossing terrain context, hypsometric LiDAR DEM" width="920"/>
+</a>
+
+*The whole story in one DEM: the interpretive centre on the 870 m upland (top), the Bow
+wrapping the promontory from the 842 bridge (bottom left) and flowing east, and the 818-822 m
+north-bank flats below the long glacis — with an old channel arcing across them.
+[🌍 Open in Google Earth](https://earth.google.com/web/@50.77425,-112.83845,800a,1280d,35y,0h,0t,0r)*
+
+Every published constraint converges on one flat: north bank ✓, ~630 m downstream of the
+modern bridge ✓ (Forbis's *"about half a mile below the crossing"* — the historic ford is not
+the modern bridge line), ~1.1 km down the hill SSE of the interpretive centre ✓, bounded on
+the south and west by a fossil Bow channel ✓. The corrected anchor adopted into
+`sites_ranked.json` is **50.77425° N, -112.83845° W (UTM 12N E370377 N5626332)** — flagged
+`approx: true`, because it is a landscape-argument fix, not a survey point.
+
+### What the 2017 point cloud does and does not resolve
+
+<a href="https://earth.google.com/web/@50.77425,-112.83845,800a,1280d,35y,0h,0t,0r">
+<img src="sites/cluny_fortified_village/cluny_artifact_hero.png" alt="Cluny rebuilt LiDAR artifact sheet: terrain context, candidate-zone close-up, verification pass" width="920"/>
+</a>
+
+*Rebuilt Cluny artifact sheet. Left: the upland, Bow flat, and old channel establish the
+published setting. Centre: the close-up resolves visible terrain signals — trail ruts, channel
+edge, modern dugouts, and a disturbed mound/brush complex inside the approximate candidate
+zone. Right: the verification pass keeps the claim honest; shallow pit-scale lows exist, but
+the fitted ring is scatter, not confirmation.*
+
+<img src="sites/cluny_fortified_village/dtm_annotated.png" alt="Cluny candidate zone annotated DTM" width="920"/>
+
+The rebuilt silo (2.9 M points, 11.6 pts/m², 74 % ground) resolves the setting beautifully:
+the old channel with its levee sweeping past the candidate zone, a **fan of historic trail
+ruts converging on the crossing** — the physical reason Treaty 7 was signed here — two
+sharp-rimmed modern dugouts, and a low brush-covered mound complex inside the candidate
+circle. Those are real LiDAR artifacts in the terrain. What the 2017 flight does *not* cleanly
+resolve is the monument itself:
+
+<img src="sites/cluny_fortified_village/candidate_zone_verify.png" alt="Cluny candidate zone verification pass" width="920"/>
+
+*The verification pass, reported honestly: 13 pit-scale depressions ≥ 10 cm in the candidate
+zone, but the least-squares circle fit (Ø 222 m, rms 12.9 m) is scatter, not a ring — several
+"pits" sit on trail ruts. A stricter 18 cm, 5-9 m pit filter finds 12 depressions, but the
+densest 120 m cluster contains only three. The 2.5 m-wide, centuries-infilled trench is below
+the noise floor of an 8-12 pts/m² summer flight under brush; the mounded vegetation may occupy
+disturbed ground, but this dataset cannot confirm the works.*
+
+Three specific detector lessons came out of Run 4, all now in the pipeline. First, fluvial
+landforms are prolific liars: point-bar swales and channel scars vote as beautiful arcs, which
+is why `17_arc_hough.py` gates on slope and still reported its channel-bar hits — on a braided
+floodplain, arc geometry alone is not evidence. Second, scale gates matter: the 259-pit false
+run and the 177-pit rebuilt run are both dominated by natural depressions until the physical
+thresholds are retuned (ring-scale: ≥ 0.2 m depth, 8-60 m² → 21 candidates). Third, negative
+relief has a vegetation problem the Frog Lake forts didn't have: brush directly degrades
+bare-earth quality precisely where old ground was disturbed. The right next data move is a
+coverage watch for a newer, denser, ideally leaf-off flight over Blackfoot Crossing — and the
+anchor now in the database means the silo rebuilds itself the day that flight appears.
+
+*A note on respect: Earthlodge Village is a National Historic Site inside Blackfoot Crossing
+National Historic Site, on Siksika Nation land, and its precise location is generalized in
+every public record for a reason. This run used only published descriptions and open
+government LiDAR; the adopted anchor stays flagged approximate; and nothing here is an
+invitation to visit the flat except through the park's own interpretive program.*
+
+---
+
+## Run 5 -- Big Hill Springs: a park-scale spring-valley scout
+
+Big Hill Springs Provincial Park is a stronger open-data target than a speculative remote
+search. Alberta Parks describes a **31.54 ha spring-fed valley** with rocky terraces, small
+waterfalls, a historic fish hatchery, and the remains of Alberta's first commercial creamery.
+Its public visitor map also gives a visible check on the modern creek trail and park
+infrastructure. That makes the park useful for a different test: can the pipeline separate
+landform structure from modern-use surfaces before anyone starts calling a shape cultural?
+
+<a href="https://earth.google.com/web/@51.2517163069,-114.387743067,1300a,2080d,35y,0h,0t,0r">
+<img src="docs/images/big_hill_springs_hero.png" alt="Big Hill Springs LiDAR hero: canopy-off terrain, micro-relief, and landform context" width="920"/>
+</a>
+
+*Big Hill Springs as a public terrain artifact. The main plate fuses a 0.25 m ground DTM,
+multidirectional hillshade, and 8 m local relief; the close-ups separate fine surface
+continuity from 30 m drainage and crest context. The star is the published park entrance,
+not an archaeological location. [Open the public park entrance in Google
+Earth](https://earth.google.com/web/@51.2517163069,-114.387743067,1300a,2080d,35y,0h,0t,0r).*
+
+### The coverage correction
+
+An entrance-only query suggested two north/south kilometre tiles because the parking area
+sits only 59 m north of a tile edge. The official park map showed the real geometry: the
+spring corridor runs west from the entrance and crosses an easting edge as well. The honest
+park-wide pull is therefore **four Calgary West 2020 COPC tiles**, not two.
+
+<img src="docs/images/big_hill_springs_coverage.png" alt="Four CanElevation LiDAR tiles covering the Big Hill Springs public park window" width="920"/>
+
+The streamed 1.14 km2 scout retained **25,975,170 returns**, including **14,350,137 class-2
+ground returns**. Ground density supported a **0.25 m DTM**; 40.7% of raster cells were
+directly observed before nearest-neighbour gap filling. Raw COPC files and the 442 MB local
+crop cache stay gitignored. The source URLs, byte counts, point counts, processing caveats,
+and public output inventory live in `data/big_hill_springs/big_hill_springs_scout.json`.
+
+### What the terrain supports
+
+<img src="docs/images/big_hill_springs_terrain.png" alt="Big Hill Springs hillshade, 8 metre local relief, and 30 metre local relief" width="920"/>
+
+The products make the **sinuous spring-creek corridor**, inset gullies, terrace and bench
+edges, valley shoulders, the road embankment, and concentrated modern-use surfaces legible
+under the canopy. The 8 m band emphasizes fine morphology and trail-scale continuity; the
+30 m band suppresses that texture and holds the valley's larger benches and swales.
+
+<img src="docs/images/big_hill_springs_landforms.png" alt="Terrain-derived drainage lows and crest highs at Big Hill Springs" width="920"/>
+
+*Cyan is a terrain-derived local low; amber is a local high. This is a landform classifier,
+not a cultural-feature detector. Creek migration, erosion, vegetation gaps, trails, and
+historic park infrastructure all produce overlapping morphology.*
+
+The result is **context, not an archaeological identification**. Alberta's public 1979
+archaeology report documents a protected archaeological resource and buried bison-bone
+deposits in the Big Hill Springs valley, including impact from a modern hiking trail. That
+record establishes sensitivity; it does not authorize publishing a precise location. This
+scout stores only the public park entrance, omits protected coordinates, and makes no
+feature-level claim.
+
+Rebuild the complete public artifact set with:
+
+```bash
+python pipeline/19_big_hill_springs_scout.py
+```
+
+Sources: [Alberta Parks research and
+management](https://www.albertaparks.ca/parks/kananaskis/big-hill-springs-pp/park-research-management/),
+[official visitor map](https://www.albertaparks.ca/media/6496989/big-hill-springs-map.pdf),
+and [Archaeology in Alberta
+1979](https://open.alberta.ca/dataset/0246d7f2-564a-4406-a450-247165e03404/resource/94b4ffc2-4128-4ed1-861f-4e6ee377ac40/download/occasional15-albertaarchaeology-1980.pdf).
+
+*Respect note: Big Hill Springs lies in Treaty 7 territory. The terrain shown here is public
+park-scale context assembled from open government data, not an invitation to search,
+disturb, or disclose archaeological places. Any unexpected find should be left in place and
+reported to Alberta Parks staff.*
+
+---
+
+## Franklin expedition search silo: King William Island
+
+The same coverage-first method also works as a negative result. I added a Franklin / King
+William Island silo for public search anchors along the west and south coasts of King William
+Island: Victory Point, Erebus Bay, Terror Bay, Wilmot and Crampton Bay, Cape Felix, and Cape
+John Herschel. The live NRCan CanElevation point-cloud service returns **zero public airborne
+LiDAR COPC tiles** at those public coordinates.
+
+What *is* public is HRDEM's 2 m ArcticDEM DSM coverage. That is not LiDAR and it is not a
+bare-earth DTM, so the images below are treated as **search artifacts**, not detections or
+archaeological confirmations. The point is to build the evidence silo honestly: where the
+public LiDAR ends, which public elevation product can still support terrain context, and which
+coordinates are only coarse public place anchors.
+
+<a href="https://earth.google.com/web/@69.666667,-98.300000,9000a,14400d,35y,0h,0t,0r">
+<img src="docs/images/franklin_kwi_hero.png" alt="Franklin expedition King William Island search artifacts from public elevation coverage" width="920"/>
+</a>
+
+*Franklin / King William Island artifact hero: Victory Point rendered from HRDEM ArcticDEM DSM
+where live raster access succeeded, plus coverage/coordinate artifacts for Erebus Bay, Terror
+Bay, and Wilmot and Crampton Bay where the federal service advertises DSM tiles but the direct
+GeoTIFF request returned HTTP 403 during this build. All six public lead points have zero
+CanElevation point-cloud tiles in the live query.*
+
+<img src="docs/images/franklin_kwi_coverage_map.png" alt="King William Island Franklin lead coverage map" width="760"/>
+
+The machine-readable silo lives in [`data/franklin_kwi_sites.json`](data/franklin_kwi_sites.json).
+It records the public coordinate source, caveat level, Google Earth URL, CanElevation
+point-cloud query result, and HRDEM ArcticDEM DSM tile/project returned for each lead. The
+repeatable builder is [`pipeline/10_franklin_kwi_silo.py`](pipeline/10_franklin_kwi_silo.py):
+
+```bash
+python pipeline/10_franklin_kwi_silo.py
+python pipeline/10_franklin_kwi_silo.py --reuse-manifest
+```
+
+| Lead | Public coordinate basis | CanElevation LiDAR | Public elevation fallback |
+|------|--------------------------|-------------------:|---------------------------|
+| Victory Point / Victory Point Note area | CGNDB cape coordinate; public note-location narrative | 0 tiles | HRDEM ArcticDEM DSM 27_23 |
+| Erebus Bay boat-place landscape | CGNDB bay coordinate; individual site coordinates withheld | 0 tiles | HRDEM ArcticDEM DSM 27_22 |
+| Terror Bay / HMS Terror protected area | CGNDB bay coordinate; protected wreck-area context | 0 tiles | HRDEM ArcticDEM DSM 27_22 |
+| Wilmot and Crampton Bay / HMS Erebus protected area | CGNDB bay coordinate; protected wreck-area context | 0 tiles | HRDEM ArcticDEM DSM 26_21 |
+| Cape Felix northern search coast | CGNDB cape coordinate | 0 tiles | HRDEM ArcticDEM DSM 27_23 |
+| Cape John Herschel southern route coast | CGNDB cape coordinate | 0 tiles | HRDEM ArcticDEM DSM 26_22 |
+
+Close-up artifacts:
+[Victory Point](docs/images/franklin_victory_point_closeup.png),
+[Erebus Bay](docs/images/franklin_erebus_bay_closeup.png),
+[Terror Bay](docs/images/franklin_terror_bay_closeup.png),
+[Wilmot and Crampton Bay](docs/images/franklin_wilmot_crampton_bay_closeup.png),
+[Cape Felix](docs/images/franklin_cape_felix_closeup.png), and
+[Cape John Herschel](docs/images/franklin_cape_john_herschel_closeup.png).
+
+The next useful move is not a detector run. It is a coverage watch and source upgrade: rerun
+`10_franklin_kwi_silo.py` when CanElevation refreshes, and replace the coarse public place
+anchors only with published, citable Franklin archaeological coordinates where disclosure is
+appropriate.
+
+---
+
 ## Where the data is best
 
 Before choosing targets, the pipeline answers a prior question: *where does Alberta actually
@@ -213,8 +456,9 @@ asymmetry is itself a finding.
 
 ## What the repo does today
 
-Three legs: a browser app for *finding* LiDAR, a Python pipeline for *processing* point
-clouds, and a Blender stack for *rendering*.
+Four legs: a browser app for *finding* LiDAR, a Python pipeline for *processing* point
+clouds, a Blender stack for *rendering*, and a REST + MCP service that *serves* all of it
+(section below).
 
 ```mermaid
 graph LR
@@ -225,6 +469,9 @@ graph LR
     E --> G[06: disturbance detector]
     C --> H[07: Borden database + site ranking]
     E --> I[05: Blender scene -> orbit/flythrough]
+    C --> J[09: per-site silo builder]
+    J --> K[REST API /v1/*  +  MCP tools]
+    G --> K
 ```
 
 ### The finder (Vite + React + Cesium)
@@ -251,10 +498,16 @@ python 04_stage_visuals.py                     # regenerate the six stage images
 python 06_disturbance_detector.py              # ranked pit list in UTM, any slice
 python 07_borden_sites.py                      # Borden grid DB + top-20 site ranking
 python 08_earth_links.py                       # stamp Google Earth URLs into the PNGs
+python 09_build_silo.py cluny t1.laz,t2.laz    # full per-site silo; tiles may be a
+                                               #   comma-list to straddle NTS corners
+python 16_ditch_scout.py tile.laz 50.78 -112.84  # zoomed high-gain LRM earthwork hunt
+python 17_arc_hough.py tile.laz e0 e1 n0 n1    # Hough vote for circular-arc earthworks
 ```
 
 Every script is small, dependency-light, and parameterized — feed `01` any coordinates in
-Canada, hand its tile URL and a UTM box to `03`, and the rest of the chain follows.
+Canada, hand its tile URL and a UTM box to `03`, and the rest of the chain follows. The
+`_cluny_*.py` files are the working notebooks of Run 4, kept as worked examples of driving
+the toolkit at an unlocated site.
 
 ### The renderer (Blender)
 
@@ -274,6 +527,80 @@ blender --background --python Blender/mcp_entrypoint.py -- \
   --radius 120 --frames 180 --output ./Blender/output
 ```
 
+### When there is no LiDAR: the fallback build (Emerald Lake Lodge, Yoho BC)
+
+Ask the coverage question about a beautiful place and sometimes the honest answer is
+**nobody has flown it**. That is the answer at Emerald Lake Lodge (51.4399, -116.5385),
+verified 2026-07-18 from four independent indexes. The fallback playbook below produces a
+fully-labelled, zoomable Blender surface anyway — and leaves the site on gap-watch. The
+worked example lives in `EmeralLake/`; every render carries the caveat in its pixels and
+its PNG metadata.
+
+**Step 1 — audit before you build, and audit every index.** A "no" from one catalogue is
+not a no from all of them:
+
+```bash
+# (a) NRCan CanElevation point clouds (this repo's tool):
+python pipeline/01_find_coverage.py 51.4399 -116.5385 0.8     # 0 tiles within ~55 km
+
+# (b) NRCan HRDEM 1 m LiDAR-derived rasters (different product, different index!):
+curl "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items?bbox=-116.62,51.40,-116.45,51.51"
+
+# (c) LidarBC DEM + point-cloud tile indexes (ArcGIS FeatureServer):
+#     layer 6 = DEM 1:20k, layer 4 = point clouds, layer 0 = project extents
+curl "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/LiDAR_BC_S3_Public/FeatureServer/6/query?geometry=-117.6,50.8,-116.0,52.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&f=json"
+```
+
+**Step 1b — do not trust extent polygons.** At Emerald Lake the HRDEM project
+`BC_East_Kootenay_UTM11_2015` extent *contains* the lodge on paper, but the real coverage
+stops short of the park: window reads at the site return 100% nodata. Always confirm with
+the `-coverage.gpkg` asset or an actual raster window read before claiming data exists.
+Distance-to-nearest-real-data is the honest metric (here: LidarBC tile edge 26.7 km,
+nearest *valid* data 35.6 km).
+
+**Step 2 — if it is a gap, say so loudly, then build from the best honest elevation.**
+The two no-key sources that cover anywhere in the mountains:
+
+```python
+# Copernicus DEM GLO-30 (30 m radar): 1x1-degree COGs, straight off S3
+COP30 = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_W117_00_DEM/Copernicus_DSM_COG_10_N51_00_W117_00_DEM.tif"
+# ESRI World Imagery drape: MapServer export, reprojected server-side to your UTM zone
+ESRI = "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/export?bbox=<utm>&bboxSR=2955&imageSR=2955&size=2048,1834&format=png32&f=image"
+```
+
+Read the COP30 box with `rasterio` + `WarpedVRT` (reprojects to UTM on the fly; the COG's
+native grid is EPSG:4326 for COP30, EPSG:3979 for HRDEM — never assume). All of this is
+wrapped in `EmeralLake/prepare_emerald_lake.py` (`coverage` / `data` / `renders` stages),
+which also emits the repo-style hillshade/LRM/hypso panels and a coverage-audit map.
+
+**Step 3 — build the surface exactly like a LiDAR build.** The scene recipe does not
+change just because the source is coarser: grid → smooth UV-draped mesh for zooming, plus
+the signature Geometry-Nodes splat cloud (`MeshToPoints`, `Col` vertex-color attribute,
+radius ≥ point spacing) from a repo-format PLY whose colors are sampled from the ortho.
+Add a true-shoreline water sheet (lake-level percentile from the DEM → mask polygon →
+n-gon mesh), emissive site markers, the low NW sun (energy 4, rotation `(0.9, 0.1, 2.4)`),
+`#0d1117` world, EEVEE. `EmeralLake/export_blender_assets.py` writes the PLY/NPY/meta;
+`EmeralLake/blender/build_scene.py` assembles the scene.
+
+**Step 3b — drive Blender over the MCP socket.** With the BlenderMCP addon installed
+(View3D sidebar → BlenderMCP → **Connect to Claude**, port 9876), an external script pushes
+staged `execute_code` calls — clean scene, mesh, water+markers, rig, GN points, save,
+render — each isolated so failures are debuggable:
+
+```bash
+python EmeralLake/blender/push_scene.py all     # builds + saves .blend + 3 renders
+```
+
+**Step 4 — ship the context, not just the surface.** The deliverable includes a crop of
+the *nearest real LiDAR* (LidarBC `082n018`, 1 m, 35.6 km away) so viewers can see what
+the basin would look like flown, a coverage-audit map, and a `coverage_report.json` with
+every distance and query. Then the site goes on the gap-watch list: re-run the audit on
+every index refresh, because first coverage of a place like this is a headline.
+
+Fallback caveats, non-negotiable on every artifact: 30 m radar is not LiDAR — sub-30 m
+features (cabins, bridges, cellar-scale pits) do not exist in this surface; satellite
+imagery may be a snow-season capture; vertical exaggeration (1.5× here) is always labelled.
+
 ### Quick start (finder app)
 
 ```bash
@@ -285,6 +612,130 @@ npm run dev    # http://localhost:3001
 
 `.env.local` (never commit): `CESIUM_ION_TOKEN` required; `GEMINI_API_KEY` optional legacy
 fallback; `REACT_APP_GOOGLE_MAPS_API_KEY` only if using `Map.tsx`.
+
+---
+
+## The API + MCP endpoint: the pipeline as a service
+
+Everything above — coverage discovery, the ranked site database, the Borden encoder, the
+six-stage silo builder, the field-validated disturbance detector — is now also a deployable
+service. One Python core, two transport shells: a **REST API** (FastAPI, OpenAPI 3.1) for
+humans and scripts, and an **MCP server** (Model Context Protocol, stdio + streamable HTTP)
+that hands the same capabilities to AI agents as first-class tools. The design goal is that
+*nothing lives in the shells*: `server/core.py` owns every capability as a plain function
+with JSON-serializable inputs and outputs, and `server/app.py` / `server/mcp_server.py` are
+each under two hundred lines of routing.
+
+```
+server/
+  core.py         the engine — every capability as a typed, documented function
+  app.py          FastAPI shell: REST routes + /mcp mount (streamable HTTP)
+  mcp_server.py   FastMCP shell: 8 tools; stdio entrypoint for Claude Desktop/Code
+  requirements.txt
+  Dockerfile      python:3.12-slim + GDAL, sites/ as a volume
+```
+
+### Run it
+
+```bash
+pip install -r server/requirements.txt
+uvicorn server.app:app --host 0.0.0.0 --port 8080
+# REST docs (interactive):  http://localhost:8080/docs
+# MCP endpoint (agents):    http://localhost:8080/mcp
+```
+
+or containerized, with the artifact store persisted outside the image:
+
+```bash
+docker build -t alberta-lidar -f server/Dockerfile .
+docker run -p 8080:8080 -v $(pwd)/sites:/app/sites alberta-lidar
+```
+
+For Claude Desktop / Claude Code / Cowork, the same server speaks stdio with zero
+configuration beyond:
+
+```json
+{
+  "mcpServers": {
+    "alberta-lidar": {
+      "command": "python",
+      "args": ["<repo>/server/mcp_server.py"]
+    }
+  }
+}
+```
+
+### The REST surface
+
+| Route | What it does |
+|-------|--------------|
+| `GET /health` | liveness + inventory (site records, built silos) |
+| `GET /v1/coverage?lat&lon&radius_deg` | CanElevation COPC tiles covering a point, from NRCan's official tile/project indexes (cached shapefiles, auto-downloaded on first use) |
+| `GET /v1/hrdem?lat&lon` | HRDEM raster products (1 m DTM/DSM, hillshade, slope, aspect) with direct download URLs — a live port of the finder app's `lidarService.ts`, querying both even/odd UTM ESRI layers and deduping on DTM URL |
+| `GET /v1/borden?lat&lon` | Borden minor-block encoder + block bounds (pipeline 07) |
+| `GET /v1/sites` | the density-ranked documented-site database, with per-record `has_silo` |
+| `GET /v1/sites/{slug}` | one site's silo metadata, artifact inventory, and pit detections (fuzzy slug: `cluny` resolves to `cluny_fortified_village`) |
+| `GET /v1/sites/{slug}/artifacts/{name}` | serve any silo artifact — annotated DTM PNGs, colored PLY point clouds, the raw slice NPZ |
+| `POST /v1/analyze` | start a full six-stage silo build as a background job → `202 + job_id` |
+| `GET /v1/jobs/{id}` | poll a job: current stage, status, final silo summary |
+| `POST /v1/detect` | re-run the disturbance detector on a built slice with custom physical thresholds |
+
+A worked example against the live server, end to end on the Cluny anchor:
+
+```bash
+curl 'http://localhost:8080/v1/borden?lat=50.77425&lon=-112.83845'
+# {"borden_block": "EePf", ...}                      <- right block for EePf-1
+
+curl 'http://localhost:8080/v1/coverage?lat=50.77425&lon=-112.83845&radius_deg=0.01'
+# 8 Siksika_First_Nation COPC tiles with S3 URLs
+
+curl -X POST http://localhost:8080/v1/detect -H 'Content-Type: application/json' \
+  -d '{"site":"cluny","pit_depth_m":0.2,"min_area_m2":8,"max_area_m2":60}'
+# ring-scale retune: 21 candidates, deepest 0.32 m, in UTM
+```
+
+### The MCP surface
+
+Eight tools, mirroring the REST routes one-to-one so an agent's session reads like the
+research workflow this README documents: `find_coverage` → `run_analysis` → `poll_job` →
+`get_site` → `detect_disturbances`, with `hrdem_lookup`, `borden_encode`, and `list_sites` as
+context tools. Tool descriptions carry the physical meaning of every parameter (what
+`pit_depth_m` is, why the defaults are the Buckingham House parameters, when to retune to
+ring scale) so a model can drive the detector intelligently rather than blindly. Heavy
+artifacts stay on disk and are returned *by reference* — an agent gets the artifact filename
+list from `get_site` and fetches pixels through the REST artifact route only when it actually
+wants to look at something. Transports: stdio for local agent configs, and streamable HTTP
+mounted at `/mcp` inside the same FastAPI process (the FastMCP session manager runs in the
+app lifespan — one process, one port, both protocols).
+
+### Design decisions worth writing down
+
+**One core, thin shells.** REST and MCP disagree about everything superficial (verbs,
+errors, streaming) and agree about everything that matters. Keeping capabilities in
+`core.py` means a bug fixed once is fixed for curl users and Claude sessions alike, and the
+test suite (`tests/test_server_core.py`) targets the engine, not the transports.
+
+**Jobs are stage-wise subprocesses with an on-disk ledger.** `POST /v1/analyze` shells out to
+`pipeline/09_build_silo.py` one stage at a time — the same restartable stages a human runs —
+and journals progress to `sites/_jobs.json` after every transition. A crashed server loses no
+job history; a crashed stage reports its stderr in the job record; a finished job embeds the
+full silo summary. No queue infrastructure, because the workload is one long geoprocessing
+task at a time, not a thousand small ones.
+
+**Lazy heavy imports.** `laspy`, `geopandas`, and the pipeline modules import inside the
+functions that need them. `/health`, `/docs`, `/v1/sites`, and MCP tool listing respond
+instantly on cold start — which matters when an agent is deciding whether the server is alive.
+
+**The API speaks WGS84 only.** Every UTM zone/EPSG decision (including NAD83(CSRS) zone
+mapping and the four-tile-corner merge that Cluny required) stays inside the pipeline. Callers
+give lat/lon; silo metadata reports the UTM box it chose and the EPSG it used.
+
+**Deployment posture.** The service is deliberately unauthenticated — it serves open
+government data and derived artifacts — but it can write to `sites/` and download tiles, so
+deploy it behind a reverse proxy or on a private network, and mount `sites/` as a volume so
+tiles (hundreds of MB each) and finished silos survive image rebuilds. Verified in this
+build: all ten REST routes live, the MCP `initialize` handshake over streamable HTTP, the
+8-tool stdio listing, and 12/12 pytest tests including five new engine tests.
 
 ---
 
@@ -352,7 +803,7 @@ To publish: in **Settings → Pages**, set Source = **Deploy from a branch**, Br
 
 ## Roadmap (honest about status)
 
-What works now: the finder app; the NRCan REST queries with even/odd UTM dedupe; the Blender orbit-render demo; the v3 raster detector + candidate picker; **native LAZ point-cloud processing end-to-end** (coverage → density → slice → stage visuals → Blender scene); **the soil-disturbance detector, field-validated at Buckingham House**; **the Borden grid database with per-site density ranking**.
+What works now: the finder app; the NRCan REST queries with even/odd UTM dedupe; the Blender orbit-render demo; the v3 raster detector + candidate picker; **native LAZ point-cloud processing end-to-end** (coverage → density → slice → stage visuals → Blender scene); **the soil-disturbance detector, field-validated at Buckingham House**; **the Borden grid database with per-site density ranking**; **multi-tile silos + the arc-Hough shape scout** (Run 4, Cluny); **the REST API + MCP endpoint serving the whole pipeline** (`server/`, smoke-tested live on all routes and both MCP transports).
 
 The next pass is not "more pits." It is a shape-aware search. Calgary West is the obvious
 stress test: Paskapoo Slopes and Nose Hill sit under the densest open point clouds in the
@@ -371,7 +822,7 @@ flowchart LR
 | Track | Next move | Output |
 |------|-----------|--------|
 | High-density target run | Pull the Calgary West COPC tiles over Paskapoo Slopes and Nose Hill, then run `06` at ring scale instead of cellar-pit scale. | A first candidate set from 60-107 pts/m² data, tuned for low cobble rings and drive-lane traces. |
-| Shape scoring | Extend `pipeline/06_disturbance_detector.py` with rectangularity and circularity scores so palisade lines, cellar rows, stone circles, and annular traces are detected as forms. | Ranked shapes, not just clustered depression blobs. |
+| Shape scoring | **First pass shipped in Run 4:** `17_arc_hough.py` votes for circular-arc earthworks with a slope gate. Lesson learned at Blackfoot Crossing: on braided floodplains, point-bar swales vote as beautiful arcs — the next iteration needs a fluvial-context penalty (distance-to-channel, along-arc depth coherence) before arc geometry counts as evidence. | Ranked shapes with landform context, not just clustered depression blobs. |
 | Blender flythrough | Replace the placeholder plane in the `Blender/` flythrough rig with the real PLY point-cloud scene already proven for the forts. | A cinematic orbit through the same evidence used by the detector. |
 | Provenance filter | Overlay 1940s NAPL aerial imagery wherever a new candidate appears. | Modern tracks, grading, roads, cutlines, and agricultural scars get ruled in or out before any archaeological claim. |
 | Anomaly baseline | Build multi-tile background statistics so each candidate is compared against nearby terrain, vegetation, slope, and acquisition noise. | An anomalousness score with context, not just an internal detector rank. |
@@ -386,6 +837,10 @@ flowchart LR
 - **Borden System of Canada** — national archaeological coordinate registry maintained under the [Canadian Archaeological Association](https://canadianarchaeology.com/).
 - **Bison Historical Services** — [*The Visualization of Archaeological Features in Alberta from LiDAR-Based Digital Terrain Models*](https://bisonhistorical.com/visualization-archaeological-features-alberta-from-lidar/) — the Alberta precedent for the LRM method, tested at DjPm-1, DkPj-1, EdPc-1, EePf-1.
 - **Elk Point Historical Society** — [Buckingham House excavation plan](https://elkpointhistory.ca/beginnings/fur-trade-history/fort-george-and-buckingham-house/buckingham-house-map) and fur-trade history archive.
+- **Canadian Register of Historic Places** — [Earthlodge Village National Historic Site of Canada](https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=19552) (Run 4 anchor + site description: semicircular ditch, eleven depressions, old-channel terminus).
+- **Galt Museum & Archives** — [*The Cluny Fortified Village*](https://www.galtmuseum.com/articles/2015/07/the-cluny-fortified-village.html) (trench ~300 m, enclosure ~90 m, ten oval pits 5-6.5 m × ~1 m; old channel on the south side).
+- **Walde, D. & Evans, S.** — [*The 2013 Archaeological Field Season at Blackfoot Crossing Historical Park*](https://arts.ucalgary.ca/sites/default/files/teams/ANTHARKY/Public%20Archaeology/walde_evans_2014_the_2013_archaeological_field_season_at_blackfoot_crossing_historical_parl.pdf), University of Calgary public archaeology program.
+- **OpenStreetMap contributors** — interpretive-centre footprint, Highway 842 bridge node, and hydrography used as public georeference anchors in Run 4 (© OSM, ODbL).
 - **Davis, M.J.M. et al.** — *Archaeological Potential Modelling with LIDAR.* [CAA publications](https://canadianarchaeology.com/caa/publications/archaeological-potential-modelling-lidar).
 - **Guyot, A., Lennon, M., Hubert-Moy, L.** — *LiDAR Applications in Archaeology: A Systematic Review.* *Archaeological Prospection*, open access. [DOI](https://onlinelibrary.wiley.com/doi/10.1002/arp.1931).
 - **Chase, A.S.Z. et al.** — *Lidar, Space, and Time in Archaeology: Promises and Challenges.* *Annual Review of Anthropology* (2023). [DOI](https://www.annualreviews.org/content/journals/10.1146/annurev-anthro-041222-093758).

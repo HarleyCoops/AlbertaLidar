@@ -1,0 +1,92 @@
+{
+  "name": "Big Hill Springs Provincial Park LiDAR terrain-context scout",
+  "generated_utc": "2026-07-24T03:00:33.251078+00:00",
+  "location": {
+    "name": "Big Hill Springs Provincial Park",
+    "lat": 51.2517163069,
+    "lon": -114.387743067,
+    "coordinate_role": "public park entrance",
+    "borden_block": "EhPo"
+  },
+  "analysis": {
+    "purpose": "Public park-scale landform context: creek corridor, terraces, slopes, crests, and visible modern-use surfaces.",
+    "crs": "NAD83(CSRS) / UTM zone 11N (EPSG:2955)",
+    "bounds": [
+      681500.0,
+      682700.0,
+      5680700.0,
+      5681650.0
+    ],
+    "bounds_role": "Approximate public park scout window derived from the Alberta Parks visitor map; not a legal or archaeological boundary.",
+    "point_count": 25975170,
+    "ground_count": 14350137,
+    "ground_density_pts_m2": 12.58783947368421,
+    "resolution_m": 0.25,
+    "products": [
+      "ground-return DTM",
+      "multidirectional hillshade",
+      "8 m local relief model",
+      "30 m local relief model",
+      "terrain-derived drainage and crest context"
+    ],
+    "observed_cell_fraction": 0.40655553728070176
+  },
+  "tiles": [
+    {
+      "name": "AB_Calgary2020_20200529_NAD83CSRS_UTM11_1km_E6810_N56800_CLASS.copc.laz",
+      "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20200529_NAD83CSRS_UTM11_1km_E6810_N56800_CLASS.copc.laz",
+      "project": "Calgary_West_utm11_2020",
+      "bytes": 167037830,
+      "point_count": 24072544
+    },
+    {
+      "name": "AB_Calgary2020_20200529_NAD83CSRS_UTM11_1km_E6810_N56810_CLASS.copc.laz",
+      "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20200529_NAD83CSRS_UTM11_1km_E6810_N56810_CLASS.copc.laz",
+      "project": "Calgary_West_utm11_2020",
+      "bytes": 150403677,
+      "point_count": 21873060
+    },
+    {
+      "name": "AB_Calgary2020_20200529_NAD83CSRS_UTM11_1km_E6820_N56800_CLASS.copc.laz",
+      "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20200529_NAD83CSRS_UTM11_1km_E6820_N56800_CLASS.copc.laz",
+      "project": "Calgary_West_utm11_2020",
+      "bytes": 166548729,
+      "point_count": 24362350
+    },
+    {
+      "name": "AB_Calgary2020_20200529_NAD83CSRS_UTM11_1km_E6820_N56810_CLASS.copc.laz",
+      "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20200529_NAD83CSRS_UTM11_1km_E6820_N56810_CLASS.copc.laz",
+      "project": "Calgary_West_utm11_2020",
+      "bytes": 133182331,
+      "point_count": 18637745
+    }
+  ],
+  "images": [
+    "docs/images/big_hill_springs_coverage.png",
+    "docs/images/big_hill_springs_terrain.png",
+    "docs/images/big_hill_springs_landforms.png",
+    "docs/images/big_hill_springs_hero.png"
+  ],
+  "interpretation": {
+    "status": "terrain context, not archaeological identification",
+    "limits": "LiDAR morphology is non-diagnostic. Trails, drainage, vegetation, erosion, and historic park infrastructure can produce overlapping surface signatures.",
+    "public_safety": "No protected archaeological-resource coordinates or feature-level location claims are included."
+  },
+  "source_notes": [
+    {
+      "title": "Big Hill Springs Provincial Park research and management",
+      "url": "https://www.albertaparks.ca/parks/kananaskis/big-hill-springs-pp/park-research-management/",
+      "note": "Official park area and public historic-landscape context, including springs, terraces, fish hatchery, and creamery."
+    },
+    {
+      "title": "Big Hill Springs Provincial Park visitor map",
+      "url": "https://www.albertaparks.ca/media/6496989/big-hill-springs-map.pdf",
+      "note": "Public trail, creek, entrance, and park-context reference."
+    },
+    {
+      "title": "Archaeology in Alberta 1979",
+      "url": "https://open.alberta.ca/dataset/0246d7f2-564a-4406-a450-247165e03404/resource/94b4ffc2-4128-4ed1-861f-4e6ee377ac40/download/occasional15-albertaarchaeology-1980.pdf",
+      "note": "Public report documents archaeological sensitivity in the valley. The scout deliberately withholds protected locations."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "site": {
+    "name": "Rogers Pass National Historic Site of Canada",
+    "lat": 51.294444,
+    "lon": -117.51667,
+    "source": "CGNDB public place coordinate"
+  },
+  "coverage_result": "CGNDB point has no direct LidarBC point-cloud/DEM hit; nearest LidarBC 1 m DEM tile is east of the pass.",
+  "dem_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082n/2015/dem/bc_082n024_xli1m_utm11_2015.tif",
+  "dsm_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082n/2015/dsm/bc_082n024_xli1m_utm11_2015_dsm.tif",
+  "tile": "082n024",
+  "year": 2015,
+  "projection": "EPSG:2955",
+  "focus_center": {
+    "lat": 51.27617680732669,
+    "lon": -117.30143901525969,
+    "easting": 478975.02,
+    "northing": 5680579.951612903
+  },
+  "focus_bounds_utm": [
+    477375.0,
+    5679480.0,
+    480575.0,
+    5681680.0
+  ],
+  "focus_selection": {
+    "selection": "nearest full-size crop constrained to DEM valid-data overview mask",
+    "site_easting": 463976.56307655934,
+    "site_northing": 5682695.034950842,
+    "site_row_col": [
+      567,
+      -8077
+    ],
+    "overview_shape": [
+      558,
+      700
+    ],
+    "valid_overview_fraction": 0.2609,
+    "valid_overview_row_range": [
+      79,
+      557
+    ],
+    "valid_overview_col_range": [
+      266,
+      699
+    ],
+    "focus_row_col": [
+      2682.5,
+      6921.5
+    ]
+  },
+  "window_shape": [
+    2200,
+    3200
+  ],
+  "valid_fraction_before_fill": 0.4784,
+  "resolution_m": 1.0,
+  "approx_distance_from_cgndb_point_to_tile_west_edge_m": 8076.4,
+  "approx_distance_from_cgndb_point_to_selected_valid_crop_m": 15147.0,
+  "outputs": {
+    "hero": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\rogers_pass_lidar_hero.png",
+    "closeup": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\rogers_pass_lidar_dem_closeup.png",
+    "lrm": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\rogers_pass_lidar_lrm.png"
+  },
+  "caveat": "LiDAR-derived DEM artifact near Rogers Pass corridor; not raw point cloud and not centered on the CGNDB point.",
+  "sources": {
+    "LidarBC": "https://lidar.gov.bc.ca/",
+    "Geo.ca LidarBC metadata": "https://app.geo.ca/en-ca/map-browser/record/d08b2795-d192-4377-8056-eccef50296e6",
+    "CGNDB": "https://geogratis.gc.ca/services/geoname/en/geonames.json"
+  }
+}

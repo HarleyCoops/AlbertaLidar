@@ -20,6 +20,12 @@ IMAGES = os.path.join(HERE, "..", "docs", "images")
 FORT_GEORGE = (53.8667, -110.7667)
 BUCKINGHAM = (53.8669, -110.7692)
 OWBJ = (50.4792, -113.8925)          # CGNDB official, feature class: cliff
+FRANKLIN_VICTORY = (69.666667, -98.300000)
+FRANKLIN_EREBUS = (69.300000, -98.916667)
+FRANKLIN_TERROR = (68.866667, -98.950000)
+FRANKLIN_WILMOT = (68.183333, -98.750000)
+FRANKLIN_CAPE_FELIX = (69.900000, -97.966667)
+FRANKLIN_CAPE_HERSCHEL = (68.683333, -98.083333)
 
 # image file -> (site name, lat, lon, eye altitude m)
 REGISTRY = {
@@ -34,6 +40,18 @@ REGISTRY = {
     "buckingham_closeup.png":          ("Buckingham House (HBC 1792)", *BUCKINGHAM, 600),
     "owbj_dtm_annotated.png":          ("Old Women's Buffalo Jump (EcPl-1)", *OWBJ, 1500),
     "owbj_oblique.png":                ("Old Women's Buffalo Jump (EcPl-1)", *OWBJ, 1500),
+    "franklin_victory_point_closeup.png":
+        ("Victory Point / Victory Point Note area", *FRANKLIN_VICTORY, 9000),
+    "franklin_erebus_bay_closeup.png":
+        ("Erebus Bay boat-place landscape", *FRANKLIN_EREBUS, 9000),
+    "franklin_terror_bay_closeup.png":
+        ("Terror Bay / HMS Terror protected area", *FRANKLIN_TERROR, 9000),
+    "franklin_wilmot_crampton_bay_closeup.png":
+        ("Wilmot and Crampton Bay / HMS Erebus protected area", *FRANKLIN_WILMOT, 9000),
+    "franklin_cape_felix_closeup.png":
+        ("Cape Felix northern search coast", *FRANKLIN_CAPE_FELIX, 9000),
+    "franklin_cape_john_herschel_closeup.png":
+        ("Cape John Herschel southern route coast", *FRANKLIN_CAPE_HERSCHEL, 9000),
 }
 
 

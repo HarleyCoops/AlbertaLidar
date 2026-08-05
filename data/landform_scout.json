@@ -1,0 +1,323 @@
+{
+  "purpose": "Find public LiDAR-derived terrain around passes, river forks, and valleys for visual trail/grade inspection.",
+  "caveat": "These are context artifacts. They do not confirm archaeological features without historic-map, field, or excavation corroboration.",
+  "min_valid_fraction": 0.92,
+  "window_m": 2600,
+  "max_dem_records_per_candidate": 4,
+  "rendered": [
+    {
+      "candidate": {
+        "name": "Castlegar",
+        "tag": "river fork / valley",
+        "lat": 49.324444,
+        "lon": -117.666944,
+        "source": "CGNDB",
+        "note": "Columbia/Kootenay confluence valley."
+      },
+      "dem": {
+        "OBJECTID": 302,
+        "filename": "bc_082f032_xli1m_utm11_2018.tif",
+        "maptile": "082f032",
+        "path": "\\082\\082f\\2018\\dem\\bc_082f032_xli1m_utm11_2018.tif",
+        "grid_scale": "1:20000",
+        "year": 2018,
+        "projection": "utm11",
+        "spacing": "1 metre",
+        "contract": "OP19BMC021",
+        "oper_name": "NDMP Kootenay-Columbia 2018",
+        "op_number": "L-002-EMN-18",
+        "s3Url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/dem/bc_082f032_xli1m_utm11_2018.tif",
+        "s3Hyperlink": "<a href=\"https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/dem/bc_082f032_xli1m_utm11_2018.tif\" target=\"_blank\">bc_082f032_xli1m_utm11_2018.tif</a>",
+        "Shape__Area": 161614737.26470947,
+        "Shape__Length": 51311.925708211325
+      },
+      "dem_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082f/2018/dem/bc_082f032_xli1m_utm11_2018.tif",
+      "crs": "EPSG:2955",
+      "resolution_m": 1.0,
+      "focus": {
+        "lat": 49.32441237369738,
+        "lon": -117.66687620550279,
+        "easting": 451541.7712146423,
+        "northing": 5463733.361771058
+      },
+      "distance_from_named_point_m": 6.134670707970648,
+      "overview_valid_fraction": 1.0,
+      "point_cloud_index_hits_near_named_point": 10,
+      "selection": {
+        "center_e": 451541.7712146423,
+        "center_n": 5463733.361771058,
+        "distance_m": 6.134670707970648,
+        "overview_valid_fraction": 1.0,
+        "site_easting": 451536.87592905416,
+        "site_northing": 5463736.921170136,
+        "site_row_col": [
+          8639,
+          9900
+        ],
+        "focus_row_col": [
+          8642.1,
+          9905.3
+        ]
+      },
+      "output": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\landform_scout_01_castlegar.png",
+      "focus_bounds_utm": [
+        450241.0,
+        5462434.0,
+        452841.0,
+        5465034.0
+      ],
+      "valid_fraction_render_window": 1.0
+    },
+    {
+      "candidate": {
+        "name": "Hope",
+        "tag": "river fork / valley",
+        "lat": 49.38,
+        "lon": -121.441389,
+        "source": "CGNDB",
+        "note": "Fraser/Coquihalla valley junction."
+      },
+      "dem": {
+        "OBJECTID": 966,
+        "filename": "bc_092h033_xl1m_utm10_170713.tif",
+        "maptile": "092h033",
+        "path": "\\092\\092h\\2016\\dem\\bc_092h033_xl1m_utm10_170713.tif",
+        "grid_scale": "1:20000",
+        "year": 2016,
+        "projection": "utm10",
+        "spacing": "1 metre",
+        "contract": "OP17BMC016",
+        "oper_name": "NDMP Fraser 2016",
+        "op_number": "L-001-EMN-16",
+        "s3Url": "https://nrs.objectstore.gov.bc.ca/gdwuts/092/092h/2016/dem/bc_092h033_xl1m_utm10_170713.tif",
+        "s3Hyperlink": "<a href=\"https://nrs.objectstore.gov.bc.ca/gdwuts/092/092h/2016/dem/bc_092h033_xl1m_utm10_170713.tif\" target=\"_blank\">bc_092h033_xl1m_utm10_170713.tif</a>",
+        "Shape__Area": 161614733.0975952,
+        "Shape__Length": 51311.9254755733
+      },
+      "dem_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/092/092h/2016/dem/bc_092h033_xl1m_utm10_170713.tif",
+      "crs": "EPSG:3157",
+      "resolution_m": 1.0,
+      "focus": {
+        "lat": 49.38009461378126,
+        "lon": -121.44155474757767,
+        "easting": 613117.7190152801,
+        "northing": 5470877.701754386
+      },
+      "distance_from_named_point_m": 15.584203332902149,
+      "overview_valid_fraction": 1.0,
+      "point_cloud_index_hits_near_named_point": 10,
+      "selection": {
+        "center_e": 613117.7190152801,
+        "center_n": 5470877.701754386,
+        "distance_m": 15.584203332902149,
+        "overview_valid_fraction": 1.0,
+        "site_easting": 613129.9662486534,
+        "site_northing": 5470867.432329782,
+        "site_row_col": [
+          2286,
+          11554
+        ],
+        "focus_row_col": [
+          2275.8,
+          11542.2
+        ]
+      },
+      "output": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\landform_scout_02_hope.png",
+      "focus_bounds_utm": [
+        611817.0,
+        5469578.0,
+        614417.0,
+        5472178.0
+      ],
+      "valid_fraction_render_window": 1.0
+    },
+    {
+      "candidate": {
+        "name": "Golden",
+        "tag": "river fork / valley",
+        "lat": 51.297778,
+        "lon": -116.964722,
+        "source": "CGNDB",
+        "note": "Columbia valley town at the Kicking Horse River junction."
+      },
+      "dem": {
+        "OBJECTID": 626,
+        "filename": "bc_082n025_xli1m_utm11_2015.tif",
+        "maptile": "082n025",
+        "path": "\\082\\082n\\2015\\dem\\bc_082n025_xli1m_utm11_2015.tif",
+        "grid_scale": "1:20000",
+        "year": 2015,
+        "projection": "utm11",
+        "spacing": "1 metre",
+        "contract": "OP22BMRS029",
+        "oper_name": "Kootenay (Purchased LiDAR)",
+        "op_number": " ",
+        "s3Url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082n/2015/dem/bc_082n025_xli1m_utm11_2015.tif",
+        "s3Hyperlink": "<a href=\"https://nrs.objectstore.gov.bc.ca/gdwuts/082/082n/2015/dem/bc_082n025_xli1m_utm11_2015.tif\" target=\"_blank\">bc_082n025_xli1m_utm11_2015.tif</a>",
+        "Shape__Area": 155353238.8347168,
+        "Shape__Length": 50171.27135138411
+      },
+      "dem_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/082/082n/2015/dem/bc_082n025_xli1m_utm11_2015.tif",
+      "crs": "EPSG:2955",
+      "resolution_m": 1.0,
+      "focus": {
+        "lat": 51.2217041181068,
+        "lon": -117.17648169515584,
+        "easting": 487676.5,
+        "northing": 5674493.769662921
+      },
+      "distance_from_named_point_m": 17026.36241029336,
+      "overview_valid_fraction": 0.9206730769230769,
+      "point_cloud_index_hits_near_named_point": 10,
+      "selection": {
+        "center_e": 487676.5,
+        "center_n": 5674493.769662921,
+        "distance_m": 17026.36241029336,
+        "overview_valid_fraction": 0.9206730769230769,
+        "site_easting": 502460.59887012164,
+        "site_northing": 5682939.644151027,
+        "site_row_col": [
+          266,
+          16434
+        ],
+        "focus_row_col": [
+          8711.7,
+          1650.0
+        ]
+      },
+      "output": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\landform_scout_03_golden.png",
+      "focus_bounds_utm": [
+        486376.0,
+        5673194.0,
+        488976.0,
+        5675794.0
+      ],
+      "valid_fraction_render_window": 0.9122
+    },
+    {
+      "candidate": {
+        "name": "Fort Langley National Historic Site of Canada",
+        "tag": "river valley / known historic place",
+        "lat": 49.168056,
+        "lon": -122.56944,
+        "source": "CGNDB",
+        "note": "Known historic place in the Fraser lowland; included as a data-quality control."
+      },
+      "dem": {
+        "OBJECTID": 837,
+        "filename": "bc_092g018_x1m_utm10_170714.tif",
+        "maptile": "092g018",
+        "path": "\\092\\092g\\2016\\dem\\bc_092g018_x1m_utm10_170714.tif",
+        "grid_scale": "1:20000",
+        "year": 2016,
+        "projection": "utm10",
+        "spacing": "1 metre",
+        "contract": "OP17BMC016",
+        "oper_name": "NDMP Fraser 2016",
+        "op_number": "L-001-EMN-16",
+        "s3Url": "https://nrs.objectstore.gov.bc.ca/gdwuts/092/092g/2016/dem/bc_092g018_x1m_utm10_170714.tif",
+        "s3Hyperlink": "<a href=\"https://nrs.objectstore.gov.bc.ca/gdwuts/092/092g/2016/dem/bc_092g018_x1m_utm10_170714.tif\" target=\"_blank\">bc_092g018_x1m_utm10_170714.tif</a>",
+        "Shape__Area": 162263247.57513428,
+        "Shape__Length": 51430.75730066965
+      },
+      "dem_url": "https://nrs.objectstore.gov.bc.ca/gdwuts/092/092g/2016/dem/bc_092g018_x1m_utm10_170714.tif",
+      "crs": "EPSG:3157",
+      "resolution_m": 0.9999980000000039,
+      "focus": {
+        "lat": 49.16811568078667,
+        "lon": -122.56940286439546,
+        "easting": 531389.898775172,
+        "northing": 5446233.290800443
+      },
+      "distance_from_named_point_m": 7.531761291965791,
+      "overview_valid_fraction": 1.0,
+      "point_cloud_index_hits_near_named_point": 10,
+      "selection": {
+        "center_e": 531389.898775172,
+        "center_n": 5446233.290800443,
+        "distance_m": 7.531761291965791,
+        "overview_valid_fraction": 1.0,
+        "site_easting": 531387.2294719728,
+        "site_northing": 5446226.64081098,
+        "site_row_col": [
+          3637,
+          2249
+        ],
+        "focus_row_col": [
+          3629.9,
+          2251.4
+        ]
+      },
+      "output": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\landform_scout_04_fort_langley_national_historic_site_of_canada.png",
+      "focus_bounds_utm": [
+        530089.0191243767,
+        5444933.648310447,
+        532689.0139243768,
+        5447533.643110448
+      ],
+      "valid_fraction_render_window": 1.0
+    }
+  ],
+  "hero": "C:\\Users\\chris\\AlbertaLidar\\docs\\images\\landform_scout_hero.png",
+  "diagnostics": [
+    {
+      "candidate": {
+        "name": "Fort Langley National Historic Site of Canada",
+        "tag": "river valley / known historic place",
+        "lat": 49.168056,
+        "lon": -122.56944,
+        "source": "CGNDB",
+        "note": "Known historic place in the Fraser lowland; included as a data-quality control."
+      },
+      "usable": true,
+      "checked_dem_records": 3,
+      "errors": []
+    },
+    {
+      "candidate": {
+        "name": "Hope",
+        "tag": "river fork / valley",
+        "lat": 49.38,
+        "lon": -121.441389,
+        "source": "CGNDB",
+        "note": "Fraser/Coquihalla valley junction."
+      },
+      "usable": true,
+      "checked_dem_records": 4,
+      "errors": []
+    },
+    {
+      "candidate": {
+        "name": "Castlegar",
+        "tag": "river fork / valley",
+        "lat": 49.324444,
+        "lon": -117.666944,
+        "source": "CGNDB",
+        "note": "Columbia/Kootenay confluence valley."
+      },
+      "usable": true,
+      "checked_dem_records": 4,
+      "errors": []
+    },
+    {
+      "candidate": {
+        "name": "Golden",
+        "tag": "river fork / valley",
+        "lat": 51.297778,
+        "lon": -116.964722,
+        "source": "CGNDB",
+        "note": "Columbia valley town at the Kicking Horse River junction."
+      },
+      "usable": true,
+      "checked_dem_records": 3,
+      "errors": []
+    }
+  ],
+  "sources": {
+    "LidarBC": "https://lidar.gov.bc.ca/",
+    "Geo.ca LidarBC metadata": "https://app.geo.ca/en-ca/map-browser/record/d08b2795-d192-4377-8056-eccef50296e6",
+    "CGNDB": "https://geogratis.gc.ca/services/geoname/en/geonames.json",
+    "LidarBC DEM index layer": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/LiDAR_BC_S3_Public/FeatureServer/6/query",
+    "LidarBC point-cloud index layer": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/LiDAR_BC_S3_Public/FeatureServer/4/query"
+  }
+}
