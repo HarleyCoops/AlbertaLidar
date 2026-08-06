@@ -399,6 +399,53 @@ coverage grows every year.
 
 ---
 
+## Global search: is there LiDAR here?
+
+`pipeline/20_ab_gov_lidar_index.py` answers the question this repo keeps asking one site at a
+time — *does the Alberta government have LiDAR over this point* — properly, for anywhere in
+the province:
+
+```
+python pipeline/20_ab_gov_lidar_index.py --build          # refresh the full province-wide project index
+python pipeline/20_ab_gov_lidar_index.py 51.0447 -114.0398 # query a point (Fort Calgary)
+```
+
+Two corrections over the earlier ad hoc checks in this repo:
+
+**Bbox overlap isn't coverage.** A project's *bounding box* can span a real hole in its own
+tile mosaic — this is how an early check on Old Bow Fort (51.15°N, 115.073°W, east of Exshaw)
+read as "covered" when it wasn't: the 2015 `Upper_Bow_River` flight's overall extent contains
+the fort's coordinates, but the nearest actual tile edge is **854 m away** — a gap, not a
+rounding error, almost certainly because the fort sits on a terrace bench above the river,
+outside a corridor survey's flight lines. `query_point()` checks true polygon containment
+(reprojected to EPSG:3400, NAD83 / Alberta 10-TM Forest — low-distortion province-wide, and it
+sidesteps the UTM 11N/12N zone-boundary bugs a per-point UTM pick would hit near -114°W), then
+falls back to nearest-tile distance so "no coverage" and "854 m away" are never conflated.
+
+**"Provider=AB" undercounts Alberta's own coverage.** The CanElevation index's `Provider` field
+records who *submitted* a flight to the federal program, not who commissioned it. Checked
+against this README's own density table: `Calgary_West_utm11_2020` — the flight behind Fort
+Calgary and Paskapoo Slopes at 100+ pts/m², the best-documented archaeology in the province —
+is tagged `Provider=NRCAN`. Only 45 of the 112 projects touching Alberta (40%) carry
+`Provider=AB`; filtering to that tag alone silently drops the majority of real coverage,
+including the best of it. `query_point()` therefore searches every provider by default and
+labels each hit's provider rather than filtering on it — pass `provider="AB"` explicitly if
+you specifically want flights the Alberta government itself was the submitting party for. The
+existing `pipeline/ab_projects.geojson` (which feeds `07_borden_sites.py`) already mixes
+providers the same way; this just makes the split visible and re-queryable live instead of
+hand-curated.
+
+It also cross-checks live against **GeoDiscover Alberta** (`geodiscover.alberta.ca/geoportal`),
+the province's own catalog, via its OpenSearch API — not a tile index, but it surfaces
+LiDAR-derived products (habitat models, DEMs, wet-areas mapping) and occasional
+government-hosted downloads that never made it into the CanElevation federation.
+
+Exposed as a service capability too: `core.search_ab_lidar(lat, lon, radius_deg, provider)`,
+`GET /v1/ab-lidar-search`, and the `search_ab_lidar` MCP tool — same polygon-correct check, same
+all-provider default.
+
+---
+
 ## The Borden grid database
 
 Every archaeological site in Canada carries a **Borden number** (Charles Borden, 1952) —
