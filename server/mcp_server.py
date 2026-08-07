@@ -38,8 +38,9 @@ mcp = FastMCP(
     instructions=(
         "Tools for finding and analyzing free Canadian LiDAR (NRCan "
         "CanElevation point clouds + HRDEM rasters), tuned for reading "
-        "archaeological earthworks. Typical flow: find_coverage -> "
-        "run_analysis -> poll_job -> get_site / detect_disturbances."),
+        "archaeological earthworks. Typical flow: search_ab_lidar or "
+        "find_coverage -> run_analysis -> poll_job -> get_site / "
+        "detect_disturbances."),
 )
 
 
@@ -48,6 +49,18 @@ def find_coverage(lat: float, lon: float, radius_deg: float = 0.02) -> dict:
     """List CanElevation COPC LiDAR tiles (project + download URL) covering a
     WGS84 point. radius_deg widens the search box (0.02 ~ 2 km)."""
     return core.find_coverage(lat, lon, radius_deg)
+
+
+@mcp.tool()
+def search_ab_lidar(lat: float, lon: float, radius_deg: float = 0.05, provider: str = "") -> dict:
+    """Global Alberta LiDAR search: true polygon-containment coverage check
+    (not bbox overlap, which can claim coverage across a real gap in a
+    project's own tile mosaic) across every provider touching Alberta, plus
+    a live cross-check against GeoDiscover Alberta's own catalog. Pass
+    provider="AB" to restrict to Alberta-government-submitted flights only
+    — leave blank to search all providers, since the best coverage (e.g.
+    Calgary's 2020 city-wide survey) is often submitted under NRCAN."""
+    return core.search_ab_lidar(lat, lon, radius_deg, provider or None)
 
 
 @mcp.tool()

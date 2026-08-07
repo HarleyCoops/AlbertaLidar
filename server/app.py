@@ -68,6 +68,11 @@ def coverage(lat: float, lon: float, radius_deg: float = 0.02):
     return core.find_coverage(lat, lon, radius_deg)
 
 
+@app.get("/v1/ab-lidar-search")
+def ab_lidar_search(lat: float, lon: float, radius_deg: float = 0.05, provider: str | None = None):
+    return core.search_ab_lidar(lat, lon, radius_deg, provider)
+
+
 @app.get("/v1/hrdem")
 def hrdem(lat: float, lon: float):
     return core.hrdem_lookup(lat, lon)

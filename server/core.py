@@ -8,6 +8,7 @@ transport shells over one implementation.
 Capabilities
 ------------
 find_coverage(lat, lon, radius_deg)   CanElevation COPC tiles + projects (local index)
+search_ab_lidar(lat, lon, ...)        all-provider Alberta coverage + GeoDiscover catalog (20)
 hrdem_lookup(lat, lon)                NRCan HRDEM raster products (live ESRI REST)
 borden_code(lat, lon)                 Borden minor-block encoder (07)
 list_sites() / get_site(slug)         ranked-site DB + per-site silo artifacts
@@ -87,6 +88,21 @@ def find_coverage(lat: float, lon: float, radius_deg: float = 0.02) -> dict:
             for _, r in tiles.iterrows()
         ],
     }
+
+
+def search_ab_lidar(lat: float, lon: float, radius_deg: float = 0.05, provider: str | None = None) -> dict:
+    """Global Alberta LiDAR search: CanElevation coverage + GeoDiscover Alberta catalog.
+
+    Unlike find_coverage, this checks true polygon containment (not bbox
+    overlap — a project's bounding box can span a real gap in its own tile
+    mosaic) and searches every provider touching Alberta by default, since
+    the index's Provider tag records who *submitted* a flight, not who
+    commissioned it — Calgary's own 2020 city-wide survey is tagged NRCAN.
+    Pass provider="AB" to restrict to Alberta-government-submitted flights
+    only. Also queries GeoDiscover Alberta's live catalog for the same area.
+    """
+    mod = _load_pipeline("ab_gov_lidar_index", "20_ab_gov_lidar_index.py")
+    return mod.query_point(lat, lon, radius_deg, provider=provider)
 
 
 def hrdem_lookup(lat: float, lon: float) -> dict:

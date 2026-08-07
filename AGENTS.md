@@ -33,8 +33,10 @@ counterpart.
 | `pipeline/06_disturbance_detector.py` | LRM pit detector → ranked UTM coordinates | **field-validated at Buckingham House** |
 | `pipeline/07_borden_sites.py` | Borden-grid database + per-site density ranking | verified against 4 published Borden numbers |
 | `pipeline/08_earth_links.py` | stamps Google Earth URLs into PNG metadata + emits clickable captions | verified |
+| `pipeline/20_ab_gov_lidar_index.py` | global point-query: polygon-correct coverage + provider labels + live GeoDiscover Alberta cross-check | verified against 3 known sites (Fort Calgary=COVERED, Old Bow Fort=NEARBY/854m gap, Head-Smashed-In=NO COVERAGE) |
 | `pipeline/ab_density.json` | density sample per project (project, provider, density, centroid) | data |
-| `pipeline/ab_projects.geojson` | project footprints intersecting Alberta | data |
+| `pipeline/ab_projects.geojson` | project footprints intersecting Alberta (curated snapshot, feeds 07) | data |
+| `pipeline/ab_all_projects_full.geojson` | all 112 projects touching Alberta, any provider, live-queried (feeds 20) | data |
 | `data/sites_ranked.json` | 28 documented sites with Borden code, density, covering tile URL | data |
 | `data/borden_alberta.geojson` | 4,020 Borden minor blocks, density-joined (1,175 covered) | data |
 | `data/*.ply`, `data/slice_metadata.npz` | Blender-ready clouds for the forts slice | data |
