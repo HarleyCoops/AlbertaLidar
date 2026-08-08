@@ -104,6 +104,47 @@ markers of the site's modern palisade ground-marking.
 survey-grade georeference — the pit cluster sits near a drainage head and some detections may
 be erosional. The case rests on the pattern: compound scale + bearing + pit row + marker lines.*
 
+### Old Bow Fort — campground cross-check rejects the LiDAR target
+
+The location note for Old Bow Fort preserves J.E.A. Macleod's 1931 observation at
+**51°09′ N, 115°04′22″ W**, where he described eleven chimneys, a stockade outline, and
+buildings arranged around a central court. That is valuable historical evidence, but it is an
+historical field observation rather than a modern GPS footprint: plotted literally, it falls 5.4 km
+west of the modern Old Fort Creek mouth and outside the public point-cloud coverage. The
+pipeline therefore keeps it as a `historic_observation`, not as the extraction centre.
+
+The search instead starts from the official Old Fort Creek mouth at **51.142778° N,
+-114.996111° W**. This is consistent with the [published recollection of the
+site](https://cchgoldentipi.ca/nrs/recollections/old-bow-fort/): the Junction camp lay in the
+creek valley, and a steep slope to its east rose to the flats where the fort stood. The 2015
+NRCan Upper Bow River flight covers that setting at 19.7 returns/m². An initial pass flagged a
+compact group of recurring 12–35 cm relief anomalies centred near **51.143114° N,
+-114.994567° W**.
+
+The modern-land-use check changes the interpretation. That target lies in **Stoney Park
+Campgrounds, Section F**. Crosswalking the [official Section F site
+map](https://stoneycampgrounds.com/gallery) and [reservation
+map](https://stoneycampgrounds.com/reserve) against the current [OpenStreetMap Loop F
+road](https://www.openstreetmap.org/way/1315760175) puts the target on or immediately beside
+the **F1** campsite pad: about 6 m from a visual pad-centre estimate, with ±15 m uncertainty
+because the campground drawing is schematic rather than surveyed.
+
+<img src="docs/images/old_bow_fort_campground_crosscheck.png" alt="Official Stoney Park Section F map beside the georeferenced LiDAR target and Loop F road; campsite F1 is the closest match" width="920"/>
+
+*Left: the official campground schematic with F1 highlighted. Right: the 2015 bare-earth
+LiDAR, the current Loop F road in red, the old target in cyan, and an estimated F1 zone in
+amber. The spatial coincidence is strong enough to reject the earlier foundation reading.*
+
+**Conclusion: this target is a campground false positive, not evidence of Old Bow Fort.** The
+relief measurements remain real, but the court-and-stockade reconstruction was overfitting
+modern campsite disturbance and is superseded. The result is retained in
+`data/old_bow_fort_lidar_map.json` as an audit trail with `status: rejected`; it does not locate
+the historical fort. The search remains open pending Nesbitt's 1970 excavation control or a
+georeferenced plan. Archival controls remain discoverable through the [J.E.A. Macleod
+fonds](https://searcharchives.ucalgary.ca/j-e-a-macleod-fonds) and the public-domain [Library
+and Archives Canada photograph of the fort's
+remains](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?IdNumber=3303518&app=fonandcol&ecopy=c000531).
+
 ### Run 3 — Old Women's Buffalo Jump: the curvilinear signature
 
 The thesis needs both geometries. Old Women's Buffalo Jump (EcPl-1, near Cayley) is the
@@ -794,6 +835,11 @@ The pipeline is being tuned against sites that bracket the argument.
 documented above: enclosure geometry recovered from 2024 point clouds, one fort confirmed, one
 candidate-located by soil disturbance alone.
 
+**Old Bow Fort search — 51.1431° N, -114.9946° W (EgPr).** The 2015 Upper Bow River point
+cloud produced a court-scale anomaly group, but a modern-land-use cross-check places it at
+Stoney Park campsite F1. The target is rejected as campground disturbance; no fort footprint
+is claimed at this coordinate.
+
 **Rocky Mountain House — 52.3793° N, -114.9183° W (FcPr).** Four overlapping fur-trade posts on the North Saskatchewan, 1799–1875. NWC and HBC built and rebuilt rectilinear palisaded enclosures on Niitsitapi land. Two stone chimneys still stand. Companion archive: David Thompson's manuscript map of the Oregon Territory in [Library and Archives Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?app=fonandcol&IdNumber=4125149) (pre-1923, public domain). Ground photos: [Wikimedia Commons category](https://commons.wikimedia.org/wiki/Category:Rocky_Mountain_House). Parks Canada record: [DFHD #41](https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=41). Has its own dedicated 2020 flight.
 
 **Head-Smashed-In Buffalo Jump — 49.7053° N, -113.6534° W (DkPj-1).** A 10-metre sandstone cliff used by Niitsitapi for nearly 6,000 years. The "structure" is the landscape itself — kilometres of curvilinear cairn drive lanes funnel bison across topography read like a tool. No right angles, no imposed grid. UNESCO World Heritage Site 158. Visuals: [UNESCO maps gallery](https://whc.unesco.org/en/list/158/maps/), [Wikimedia Commons category](https://commons.wikimedia.org/wiki/Category:Head-Smashed-In_Buffalo_Jump), [UCalgary digital preservation page](https://alberta.preserve.ucalgary.ca/sites/head-smashed-in-buffalo-jump/). **Currently no CanElevation point cloud** — the most important gap in the open data.
@@ -884,10 +930,14 @@ flowchart LR
 - **Borden System of Canada** — national archaeological coordinate registry maintained under the [Canadian Archaeological Association](https://canadianarchaeology.com/).
 - **Bison Historical Services** — [*The Visualization of Archaeological Features in Alberta from LiDAR-Based Digital Terrain Models*](https://bisonhistorical.com/visualization-archaeological-features-alberta-from-lidar/) — the Alberta precedent for the LRM method, tested at DjPm-1, DkPj-1, EdPc-1, EePf-1.
 - **Elk Point Historical Society** — [Buckingham House excavation plan](https://elkpointhistory.ca/beginnings/fur-trade-history/fort-george-and-buckingham-house/buckingham-house-map) and fur-trade history archive.
+- **Canadian Cowboys Country Historical Society** — [Old Bow Fort recollections](https://cchgoldentipi.ca/nrs/recollections/old-bow-fort/) (creek-valley Junction, steep east slope, fort on the flats, and Nesbitt's 1970 site identification).
+- **Stoney Park Campgrounds** — [official campground maps](https://stoneycampgrounds.com/gallery) and [reservation map](https://stoneycampgrounds.com/reserve), used to identify the Old Bow LiDAR target as campsite F1 rather than a fort footprint.
+- **University of Calgary Archives** — [J.E.A. Macleod fonds](https://searcharchives.ucalgary.ca/j-e-a-macleod-fonds) (archival context for the 1931 observation note).
+- **Library and Archives Canada** — [Remains of Thompson's Old Bow Fort](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?IdNumber=3303518&app=fonandcol&ecopy=c000531), H. Pollard photograph C-000531 (copyright expired).
 - **Canadian Register of Historic Places** — [Earthlodge Village National Historic Site of Canada](https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=19552) (Run 4 anchor + site description: semicircular ditch, eleven depressions, old-channel terminus).
 - **Galt Museum & Archives** — [*The Cluny Fortified Village*](https://www.galtmuseum.com/articles/2015/07/the-cluny-fortified-village.html) (trench ~300 m, enclosure ~90 m, ten oval pits 5-6.5 m × ~1 m; old channel on the south side).
 - **Walde, D. & Evans, S.** — [*The 2013 Archaeological Field Season at Blackfoot Crossing Historical Park*](https://arts.ucalgary.ca/sites/default/files/teams/ANTHARKY/Public%20Archaeology/walde_evans_2014_the_2013_archaeological_field_season_at_blackfoot_crossing_historical_parl.pdf), University of Calgary public archaeology program.
-- **OpenStreetMap contributors** — interpretive-centre footprint, Highway 842 bridge node, and hydrography used as public georeference anchors in Run 4 (© OSM, ODbL).
+- **OpenStreetMap contributors** — interpretive-centre footprint, Highway 842 bridge node, hydrography, and [Stoney Park Loop F](https://www.openstreetmap.org/way/1315760175) used as public georeference anchors (© OSM, ODbL).
 - **Davis, M.J.M. et al.** — *Archaeological Potential Modelling with LIDAR.* [CAA publications](https://canadianarchaeology.com/caa/publications/archaeological-potential-modelling-lidar).
 - **Guyot, A., Lennon, M., Hubert-Moy, L.** — *LiDAR Applications in Archaeology: A Systematic Review.* *Archaeological Prospection*, open access. [DOI](https://onlinelibrary.wiley.com/doi/10.1002/arp.1931).
 - **Chase, A.S.Z. et al.** — *Lidar, Space, and Time in Archaeology: Promises and Challenges.* *Annual Review of Anthropology* (2023). [DOI](https://www.annualreviews.org/content/journals/10.1146/annurev-anthro-041222-093758).

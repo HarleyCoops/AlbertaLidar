@@ -298,5 +298,20 @@
   "approx": true,
   "project": null,
   "density": 0.0
+ },
+ {
+  "site": "Old Bow Fort",
+  "borden": "EgPr-?",
+  "kind": "fur-trade post search anchor; nearby LiDAR target rejected as campground disturbance",
+  "lat": 51.1427778,
+  "lon": -114.9961111,
+  "approx": true,
+  "coordinate_role": "Old Fort Creek mouth search anchor",
+  "historic_observation": [51.15, -115.072778],
+  "lidar_target_status": "rejected campground false positive",
+  "closest_modern_campsite": "Stoney Park F1",
+  "project": "Upper_Bow_River",
+  "density": 16.0,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O02NW08NW_20151005.copc.laz"
  }
 ]

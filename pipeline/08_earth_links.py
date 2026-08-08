@@ -20,6 +20,7 @@ IMAGES = os.path.join(HERE, "..", "docs", "images")
 FORT_GEORGE = (53.8667, -110.7667)
 BUCKINGHAM = (53.8669, -110.7692)
 OWBJ = (50.4792, -113.8925)          # CGNDB official, feature class: cliff
+OLD_BOW_FORT = (51.143114, -114.994567)  # rejected campground target, not fort control
 FRANKLIN_VICTORY = (69.666667, -98.300000)
 FRANKLIN_EREBUS = (69.300000, -98.916667)
 FRANKLIN_TERROR = (68.866667, -98.950000)
@@ -40,6 +41,10 @@ REGISTRY = {
     "buckingham_closeup.png":          ("Buckingham House (HBC 1792)", *BUCKINGHAM, 600),
     "owbj_dtm_annotated.png":          ("Old Women's Buffalo Jump (EcPl-1)", *OWBJ, 1500),
     "owbj_oblique.png":                ("Old Women's Buffalo Jump (EcPl-1)", *OWBJ, 1500),
+    "old_bow_fort_lidar_foundations.png":
+        ("Old Bow Fort rejected campground target", *OLD_BOW_FORT, 500),
+    "old_bow_fort_campground_crosscheck.png":
+        ("Old Bow Fort campground cross-check (F1)", *OLD_BOW_FORT, 500),
     "franklin_victory_point_closeup.png":
         ("Victory Point / Victory Point Note area", *FRANKLIN_VICTORY, 9000),
     "franklin_erebus_bay_closeup.png":
