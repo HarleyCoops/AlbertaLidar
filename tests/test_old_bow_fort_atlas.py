@@ -4,6 +4,9 @@ import json
 import unittest
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = ROOT / "pipeline" / "21_old_bow_fort_atlas.py"
@@ -93,6 +96,25 @@ class OldBowFortAtlasEvidenceTests(unittest.TestCase):
         provenance_path = ROOT / "docs" / "images" / "sources" / "old_bow_fort" / "provenance.json"
         provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
         self.assertEqual(set(provenance), set(evidence["archival_assets"]))
+
+    def test_build_atlas_emits_five_nonblank_artifacts(self):
+        atlas = load_module()
+        self.assertIsNotNone(atlas, "Old Bow Fort atlas module is missing")
+
+        with self.subTest("render atlas"):
+            import tempfile
+
+            with tempfile.TemporaryDirectory() as tmp:
+                records = atlas.build_atlas(ROOT, output_root=Path(tmp))
+                self.assertEqual(
+                    {record["role"] for record in records},
+                    {"hero", "coordinates", "archaeology", "chronology", "modern_control"},
+                )
+                for record in records:
+                    image = np.asarray(Image.open(record["path"]).convert("RGB"))
+                    self.assertGreaterEqual(image.shape[1], 1800)
+                    self.assertGreater(image.std(), 12)
+                    self.assertIn("archaeological origin not confirmed", record["caveat"])
 
 
 if __name__ == "__main__":

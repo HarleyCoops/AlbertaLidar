@@ -236,6 +236,20 @@
     "lrm_coarse_scales_m": [6.0, 9.0, 12.0],
     "stable_threshold_m": 0.12
   },
+  "topographic_context": {
+    "provider": "Natural Resources Canada",
+    "product": "CanVec Series - hydrography and elevation",
+    "service": "https://maps.geogratis.gc.ca/wms/canvec_en",
+    "layers": [
+      "waterbody_50k",
+      "watercourse_50k",
+      "contour_elevation_50k"
+    ],
+    "bbox_wgs84": [-115.15, 51.125, -114.975, 51.17],
+    "path": "docs/images/sources/old_bow_fort/canvec_topographic_context.png",
+    "retrieved": "2026-08-08",
+    "license": "Open Government Licence - Canada"
+  },
   "modern_land_use": {
     "campground": "Stoney Park Campgrounds",
     "section": "F",
