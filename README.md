@@ -104,46 +104,64 @@ markers of the site's modern palisade ground-marking.
 survey-grade georeference — the pit cluster sits near a drainage head and some detections may
 be erosional. The case rests on the pattern: compound scale + bearing + pit row + marker lines.*
 
-### Old Bow Fort — campground cross-check rejects the LiDAR target
+### Old Bow Fort — F1 is the leading candidate
 
-The location note for Old Bow Fort preserves J.E.A. Macleod's 1931 observation at
-**51°09′ N, 115°04′22″ W**, where he described eleven chimneys, a stockade outline, and
-buildings arranged around a central court. That is valuable historical evidence, but it is an
-historical field observation rather than a modern GPS footprint: plotted literally, it falls 5.4 km
-west of the modern Old Fort Creek mouth and outside the public point-cloud coverage. The
-pipeline therefore keeps it as a `historic_observation`, not as the extraction centre.
+<a href="https://earth.google.com/web/@51.143114,-114.994567,500a,800d,35y,0h,0t,0r">
+<img src="docs/images/old_bow_fort_evidence_hero.png" alt="Old Bow Fort F1 evidence hero combining measured LiDAR relief, Hector's itinerary, and Palliser's longitude result" width="920"/>
+</a>
 
-The search instead starts from the official Old Fort Creek mouth at **51.142778° N,
--114.996111° W**. This is consistent with the [published recollection of the
-site](https://cchgoldentipi.ca/nrs/recollections/old-bow-fort/): the Junction camp lay in the
-creek valley, and a steep slope to its east rose to the flats where the fort stood. The 2015
-NRCan Upper Bow River flight covers that setting at 19.7 returns/m². An initial pass flagged a
-compact group of recurring 12–35 cm relief anomalies centred near **51.143114° N,
--114.994567° W**.
+*The 2015 NRCan bare-earth surface is dominant. Cyan outlines are recurring measured relief;
+amber is a text-constrained interpretation. F1 is the leading Old Bow Fort candidate, not a
+confirmed archaeological identification. [Open F1 in Google
+Earth](https://earth.google.com/web/@51.143114,-114.994567,500a,800d,35y,0h,0t,0r).*
 
-The modern-land-use check changes the interpretation. That target lies in **Stoney Park
-Campgrounds, Section F**. Crosswalking the [official Section F site
-map](https://stoneycampgrounds.com/gallery) and [reservation
-map](https://stoneycampgrounds.com/reserve) against the current [OpenStreetMap Loop F
-road](https://www.openstreetmap.org/way/1315760175) puts the target on or immediately beside
-the **F1** campsite pad: about 6 m from a visual pad-centre estimate, with ±15 m uncertainty
-because the campground drawing is schematic rather than surveyed.
+The decisive change is a coordinate that was missing from the first interpretation. The
+owner's research notes report Paul E. Nesbitt's 1971 archaeological coordinate as
+**51°08′35″ N, 114°59′41″ W**. Its WGS84 geodesic separation from the F1 LiDAR center at
+**51.143114° N, -114.994567° W** is **12.66 m**. That is close enough to move F1 from an
+interesting anomaly to the leading candidate, while the qualification matters: the original
+Nesbitt field note has not yet been inspected directly.
 
-<img src="docs/images/old_bow_fort_campground_crosscheck.png" alt="Official Stoney Park Section F map beside the georeferenced LiDAR target and Loop F road; campsite F1 is the closest match" width="920"/>
+Palliser's astronomical work gives a different kind of control. His combined Old Bow Fort
+result, **51°09′ N, 115°04′22″ W**, lies **5.53 km** from F1; his individual lunar-distance
+result at **115°08′ W** lies **9.74 km** away. Those observations constrain the historical
+valley and expose nineteenth-century longitude error; they do not override the much closer
+archaeological coordinate reported in the owner's notes.
 
-*Left: the official campground schematic with F1 highlighted. Right: the 2015 bare-earth
-LiDAR, the current Loop F road in red, the old target in cyan, and an estimated F1 zone in
-amber. The spatial coincidence is strong enough to reject the earlier foundation reading.*
+<img src="docs/images/old_bow_fort_coordinate_convergence.png" alt="Official NRCan CanVec topography comparing Palliser's two longitude results, the owner-reported Nesbitt coordinate, and F1" width="920"/>
 
-**Conclusion: this target is a campground false positive, not evidence of Old Bow Fort.** The
-relief measurements remain real, but the court-and-stockade reconstruction was overfitting
-modern campsite disturbance and is superseded. The result is retained in
-`data/old_bow_fort_lidar_map.json` as an audit trail with `status: rejected`; it does not locate
-the historical fort. The search remains open pending Nesbitt's 1970 excavation control or a
-georeferenced plan. Archival controls remain discoverable through the [J.E.A. Macleod
-fonds](https://searcharchives.ucalgary.ca/j-e-a-macleod-fonds) and the public-domain [Library
-and Archives Canada photograph of the fort's
-remains](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?IdNumber=3303518&app=fonandcol&ecopy=c000531).
+J.E.A. Macleod's 1931 account supplies the morphology test: a faint **five-sided stockade**,
+western wall parallel to the creek ravine, eastern entrance, acute north end, buildings facing
+a central court, a southwest bastion, and eleven visible chimney ruins. The F1 relief envelope
+is compatible with a fort-scale, approximately **58 × 52 m** enclosure and court-scale
+interior. Features not resolved by the LiDAR stay unresolved: this atlas does **not** force an
+eleven-chimney match, an entrance, or a bastion into the data.
+
+<img src="docs/images/old_bow_fort_archaeology_match.png" alt="Macleod's recorded Old Bow Fort morphology compared with measured F1 LiDAR relief" width="920"/>
+
+The papers also form a compact chronology. The expedition account and Hector material place
+the party at Old Bow Fort on **August 7, 1858**; Hector's handwritten itinerary begins
+*“Start from Bow Fort Aug. 11, 1858”*; Palliser's calculations follow on August 15–16. Hector's
+handwriting and Palliser's printed mathematics are attributed separately in the source
+provenance.
+
+<img src="docs/images/old_bow_fort_august_1858.png" alt="August 1858 Old Bow Fort chronology with Hector manuscript excerpts" width="920"/>
+
+The campground remains an important **modern disturbance control**, but not a rejection. The
+current schematic crosswalk calls the nearby pad **F1**, about 6 m from the LiDAR target within
+an estimated ±15 m map uncertainty. An older owner note calls it **F13**; that map-version
+discrepancy remains unresolved. The campsite coincidence establishes a competing modern
+formation process and disturbance risk. It does not establish the age of the measured relief.
+
+<img src="docs/images/old_bow_fort_f1_control.png" alt="F1 campground overlap shown as a modern disturbance control around the measured LiDAR center" width="920"/>
+
+The reproducible record is in [`data/old_bow_fort_evidence.json`](data/old_bow_fort_evidence.json),
+the neutral technical plate remains at
+[`docs/images/old_bow_fort_lidar_foundations.png`](docs/images/old_bow_fort_lidar_foundations.png),
+and every archival crop carries a page-level provenance sidecar. **Caveat: LiDAR candidate —
+archaeological origin not confirmed.** Old Bow Fort lies on Treaty 7 and Iyarhe Nakoda lands;
+interpretation and any future field verification must proceed through Indigenous and
+archaeological stewardship, with no disturbance based on this public remote-sensing result.
 
 ### Run 3 — Old Women's Buffalo Jump: the curvilinear signature
 
@@ -835,10 +853,10 @@ The pipeline is being tuned against sites that bracket the argument.
 documented above: enclosure geometry recovered from 2024 point clouds, one fort confirmed, one
 candidate-located by soil disturbance alone.
 
-**Old Bow Fort search — 51.1431° N, -114.9946° W (EgPr).** The 2015 Upper Bow River point
-cloud produced a court-scale anomaly group, but a modern-land-use cross-check places it at
-Stoney Park campsite F1. The target is rejected as campground disturbance; no fort footprint
-is claimed at this coordinate.
+**Old Bow Fort search — 51.1431° N, -114.9946° W (EgPr).** F1 is the leading candidate: the
+owner-reported Nesbitt archaeological coordinate converges within 12.66 m, and the measured
+relief is compatible with Macleod's fort-scale five-sided description. The nearby campground
+is retained as a modern disturbance control. Archaeological origin is not confirmed.
 
 **Rocky Mountain House — 52.3793° N, -114.9183° W (FcPr).** Four overlapping fur-trade posts on the North Saskatchewan, 1799–1875. NWC and HBC built and rebuilt rectilinear palisaded enclosures on Niitsitapi land. Two stone chimneys still stand. Companion archive: David Thompson's manuscript map of the Oregon Territory in [Library and Archives Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?app=fonandcol&IdNumber=4125149) (pre-1923, public domain). Ground photos: [Wikimedia Commons category](https://commons.wikimedia.org/wiki/Category:Rocky_Mountain_House). Parks Canada record: [DFHD #41](https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=41). Has its own dedicated 2020 flight.
 
@@ -931,7 +949,7 @@ flowchart LR
 - **Bison Historical Services** — [*The Visualization of Archaeological Features in Alberta from LiDAR-Based Digital Terrain Models*](https://bisonhistorical.com/visualization-archaeological-features-alberta-from-lidar/) — the Alberta precedent for the LRM method, tested at DjPm-1, DkPj-1, EdPc-1, EePf-1.
 - **Elk Point Historical Society** — [Buckingham House excavation plan](https://elkpointhistory.ca/beginnings/fur-trade-history/fort-george-and-buckingham-house/buckingham-house-map) and fur-trade history archive.
 - **Canadian Cowboys Country Historical Society** — [Old Bow Fort recollections](https://cchgoldentipi.ca/nrs/recollections/old-bow-fort/) (creek-valley Junction, steep east slope, fort on the flats, and Nesbitt's 1970 site identification).
-- **Stoney Park Campgrounds** — [official campground maps](https://stoneycampgrounds.com/gallery) and [reservation map](https://stoneycampgrounds.com/reserve), used to identify the Old Bow LiDAR target as campsite F1 rather than a fort footprint.
+- **Stoney Park Campgrounds** — [official campground maps](https://stoneycampgrounds.com/gallery) and [reservation map](https://stoneycampgrounds.com/reserve), used as the modern-land-use control for the F1 Old Bow Fort candidate.
 - **University of Calgary Archives** — [J.E.A. Macleod fonds](https://searcharchives.ucalgary.ca/j-e-a-macleod-fonds) (archival context for the 1931 observation note).
 - **Library and Archives Canada** — [Remains of Thompson's Old Bow Fort](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?IdNumber=3303518&app=fonandcol&ecopy=c000531), H. Pollard photograph C-000531 (copyright expired).
 - **Canadian Register of Historic Places** — [Earthlodge Village National Historic Site of Canada](https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=19552) (Run 4 anchor + site description: semicircular ditch, eleven depressions, old-channel terminus).

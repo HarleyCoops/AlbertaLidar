@@ -116,6 +116,43 @@ class OldBowFortAtlasEvidenceTests(unittest.TestCase):
                     self.assertGreater(image.std(), 12)
                     self.assertIn("archaeological origin not confirmed", record["caveat"])
 
+    def test_public_copy_uses_leading_candidate_and_all_artifacts(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        public_copy = f"{readme}\n{page}".lower()
+
+        self.assertIn("f1 is the leading old bow fort candidate", readme.lower())
+        self.assertIn("leading candidate", page.lower())
+        for name in (
+            "old_bow_fort_evidence_hero.png",
+            "old_bow_fort_coordinate_convergence.png",
+            "old_bow_fort_archaeology_match.png",
+            "old_bow_fort_august_1858.png",
+            "old_bow_fort_f1_control.png",
+        ):
+            self.assertIn(name, readme)
+        self.assertIn("old_bow_fort_evidence_hero.png", page)
+        self.assertNotIn("campground false positive", public_copy)
+        self.assertNotIn("target is rejected", public_copy)
+        self.assertIn("treaty 7", readme.lower())
+        self.assertIn("iyarhe nakoda", readme.lower())
+
+    def test_all_located_atlas_artifacts_are_registered_for_google_earth(self):
+        registry_source = (ROOT / "pipeline" / "08_earth_links.py").read_text(
+            encoding="utf-8"
+        )
+        for artifact in json.loads(EVIDENCE_PATH.read_text(encoding="utf-8"))[
+            "artifacts"
+        ].values():
+            self.assertIn(Path(artifact["path"]).name, registry_source)
+
+    def test_all_located_atlas_artifacts_carry_google_earth_metadata(self):
+        evidence = json.loads(EVIDENCE_PATH.read_text(encoding="utf-8"))
+        for artifact in evidence["artifacts"].values():
+            with Image.open(ROOT / artifact["path"]) as image:
+                earth_url = image.info.get("GoogleEarthURL", "")
+                self.assertIn("51.143114,-114.994567", earth_url)
+
 
 if __name__ == "__main__":
     unittest.main()

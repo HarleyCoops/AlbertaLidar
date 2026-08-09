@@ -65,7 +65,7 @@
       <!-- ============ FINDINGS ============ -->
       <section id="findings" class="pt-16">
         <h2 class="text-3xl font-bold text-white">Field results</h2>
-        <p class="mt-2 text-gray-400 max-w-3xl">Point-cloud tests against sites with known answers — including a plausible-looking candidate rejected by a modern-land-use cross-check.</p>
+        <p class="mt-2 text-gray-400 max-w-3xl">Point-cloud tests against sites with known answers, plus F1: the leading Old Bow Fort candidate, tested against archival coordinates, recorded morphology, and modern land use.</p>
 
         <div class="mt-8 grid md:grid-cols-2 gap-8" id="gallery"></div>
       </section>
@@ -189,7 +189,7 @@
         { rank: 7,  site: "Fort George (NWC 1792)",                     borden: "FlOq",    density: 21.2,  project: "Frog Lake (2024)",         lat: 53.8667, lon: -110.7667 },
         { rank: 8,  site: "Buckingham House (HBC 1792)",                borden: "FlOq",    density: 21.2,  project: "Frog Lake (2024)",         lat: 53.8669, lon: -110.7692 },
         { rank: 9,  site: "Glenbow Ranch tipi rings",                   borden: "EgPo",    density: 17.4,  project: "Calgary West (2020)",      lat: 51.0830, lon: -114.3600 },
-        { rank: 10, site: "Old Bow Fort search (F1 false positive)",    borden: "EgPr",    density: 16.0,  project: "Upper Bow River (2015)",   lat: 51.1431, lon: -114.9946 },
+        { rank: 10, site: "Old Bow Fort search (F1 leading candidate)",borden: "EgPr",    density: 16.0,  project: "Upper Bow River (2015)",   lat: 51.1431, lon: -114.9946 },
         { rank: 11, site: "Fort Ostell (1885)",                         borden: "FePj",    density: 15.9,  project: "Ponoka (2023)",            lat: 52.6700, lon: -113.5800 },
         { rank: 12, site: "Fort Vermilion I / Paint Creek House (1798)",borden: "FjOo",    density: 13.7,  project: "Lloydminster (2021)",      lat: 53.6639, lon: -110.3347 },
         { rank: 13, site: "Rocky Mountain House NHS",                   borden: "FcPr",    density: 13.1,  project: "RMH dedicated (2020)",     lat: 52.3694, lon: -114.9639 },
@@ -212,9 +212,25 @@
           title: "Buckingham House — found by soil disturbance",
           cap: "The detector's pit cluster beside the Elk Point Historical Society excavation plan. Six cellar-scale pits in a 30×25 m box, 280 m from Fort George.",
           lat: 53.8669, lon: -110.7692, eye: 600 },
-        { img: "docs/images/old_bow_fort_campground_crosscheck.png",
-          title: "Old Bow search — campground cross-check",
-          cap: "The apparent foundation target overlaps Stoney Park Section F. Official site order plus the mapped Loop F road identifies F1 as the closest campsite; the archaeological interpretation is rejected.",
+        { img: "docs/images/old_bow_fort_evidence_hero.png",
+          title: "Old Bow Fort — F1 leading candidate",
+          cap: "The owner-reported Nesbitt coordinate falls 12.66 m from the measured F1 center. LiDAR relief, Hector's itinerary, Palliser's calculations, and Macleod's recorded form meet here; archaeological origin is not confirmed.",
+          lat: 51.143114, lon: -114.994567, eye: 500 },
+        { img: "docs/images/old_bow_fort_coordinate_convergence.png",
+          title: "Old Bow Fort — coordinate convergence",
+          cap: "Official NRCan CanVec topography separates Palliser's astronomical longitudes from the owner-reported Nesbitt archaeological point and the F1 LiDAR center.",
+          lat: 51.143114, lon: -114.994567, eye: 500 },
+        { img: "docs/images/old_bow_fort_archaeology_match.png",
+          title: "Old Bow Fort — recorded form against relief",
+          cap: "Cyan is measured relief; amber is a cautious five-sided, fort-scale interpretation. Entrance, bastion, and eleven individual chimneys remain unresolved.",
+          lat: 51.143114, lon: -114.994567, eye: 500 },
+        { img: "docs/images/old_bow_fort_august_1858.png",
+          title: "Old Bow Fort — August 1858 sequence",
+          cap: "Hector's manuscript arrival and departure evidence is shown separately from Palliser's later astronomical calculations.",
+          lat: 51.143114, lon: -114.994567, eye: 500 },
+        { img: "docs/images/old_bow_fort_f1_control.png",
+          title: "Old Bow Fort — F1 modern control",
+          cap: "The campground overlap records disturbance risk and a competing modern process. It is a control, not a rejection of the candidate.",
           lat: 51.143114, lon: -114.994567, eye: 500 },
         { img: "docs/images/owbj_dtm_annotated.png",
           title: "Run 3 — Old Women's Buffalo Jump (EcPl-1)",
