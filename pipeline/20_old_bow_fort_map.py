@@ -42,7 +42,7 @@ def render_paired_plate(
     reconstruction,
     output_path,
     resolution_m,
-    title="Old Bow target — superseded LiDAR interpretation",
+    title="Old Bow Fort F1 - measured LiDAR and candidate interpretation",
 ):
     """Render equal-extent evidence and reconstruction panels over one DTM."""
     terrain = np.asarray(dem, dtype=np.float32)
@@ -91,7 +91,9 @@ def render_paired_plate(
 
     axes[0].set_ylabel("local metres north", color=MUTED, fontsize=8)
     axes[0].set_title("MEASURED RELIEF EVIDENCE", color=CYAN, fontsize=12, weight="bold")
-    axes[1].set_title("SUPERSEDED FOOTPRINT", color=AMBER, fontsize=12, weight="bold")
+    axes[1].set_title(
+        "TEXT-CONSTRAINED INTERPRETATION", color=AMBER, fontsize=12, weight="bold"
+    )
 
     if observed.any() and not observed.all():
         x = (np.arange(terrain.shape[1]) + 0.5) * resolution_m
@@ -126,7 +128,7 @@ def render_paired_plate(
     fig.text(
         0.5,
         0.018,
-        "Cyan = measured relief  •  Amber = superseded reconstruction rejected by campground cross-check",
+        "Cyan = measured relief  |  Amber = interpretation  |  archaeological origin not confirmed",
         color=MUTED,
         ha="center",
         fontsize=8.5,
@@ -230,11 +232,8 @@ def build_map_from_slice(
         "stable_components": int(
             sum(keep[label] for label in range(1, component_count + 1))
         ),
-        "status": "rejected",
-        "caveat": (
-            "Modern-land-use control places this target at Stoney Park campsite F1; "
-            "the relief must not be interpreted as a fort foundation."
-        ),
+        "status": "leading candidate",
+        "caveat": "LiDAR candidate - archaeological origin not confirmed.",
         "modern_land_use_check": {
             "campground": "Stoney Park Campgrounds",
             "section": "F",
@@ -252,8 +251,11 @@ def build_map_from_slice(
 
 if __name__ == "__main__":
     repo = Path(__file__).resolve().parents[1]
+    evidence = json.loads(
+        (repo / "data" / "old_bow_fort_evidence.json").read_text(encoding="utf-8")
+    )
     candidate_reconstruction = {
-        "enclosure": [(36, 22), (94, 22), (94, 72), (36, 72), (36, 22)],
+        "enclosure": [(36, 22), (94, 22), (94, 58), (66, 74), (36, 60), (36, 22)],
         "building_footprints": [
             [(40, 27), (53, 27), (53, 40), (40, 40), (40, 27)],
             [(55, 25), (68, 25), (68, 38), (55, 38), (55, 25)],
@@ -282,7 +284,7 @@ if __name__ == "__main__":
             "search_anchor_wgs84": [51.1427778, -114.9961111],
             "search_anchor_role": "official Old Fort Creek mouth",
             "candidate_center_wgs84": [51.143114, -114.994567],
-            "candidate_status": "rejected campground false positive",
+            "candidate_status": evidence["verdict"]["status"],
             "source_project": "NRCan Upper_Bow_River (2015)",
             "source_tile": "pc_082O02NW08NW_20151005.copc.laz",
             "source_tile_url": (
@@ -290,10 +292,17 @@ if __name__ == "__main__":
                 "pointclouds_nuagespoints/AB/Upper_Bow_River/"
                 "pc_082O02NW08NW_20151005.copc.laz"
             ),
-            "interpretation": (
-                "Superseded: the amber enclosure overfit relief at Stoney Park campsite F1. "
-                "This coordinate is not evidence for Old Bow Fort."
-            ),
+            "interpretation": evidence["verdict"]["caveat"],
+            "reported_nesbitt_wgs84": evidence["coordinates"]["nesbitt_reported"][
+                "wgs84"
+            ],
+            "reported_nesbitt_to_candidate_m": evidence["coordinates"][
+                "nesbitt_to_f1_m"
+            ],
+            "reported_nesbitt_qualification": evidence["coordinates"][
+                "nesbitt_reported"
+            ]["qualification"],
+            "modern_land_use_check": evidence["modern_land_use"],
         }
     )
     public_manifest.write_text(json.dumps(result, indent=2), encoding="utf-8")

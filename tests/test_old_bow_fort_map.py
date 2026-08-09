@@ -81,7 +81,7 @@ class OldBowFortMapTests(unittest.TestCase):
             self.assertEqual(manifest["left_extent_m"], manifest["right_extent_m"])
             self.assertEqual(manifest["coordinate_role"], "local metres from crop origin")
 
-    def test_build_map_from_slice_preserves_the_campground_rejection(self):
+    def test_build_map_from_slice_preserves_candidate_and_modern_control(self):
         mapper = load_module()
         self.assertIsNotNone(mapper, "Old Bow Fort map module is missing")
         yy, xx = np.mgrid[0:25:0.5, 0:25:0.5]
@@ -118,7 +118,8 @@ class OldBowFortMapTests(unittest.TestCase):
             self.assertEqual(manifest["source_crs"], "EPSG:2955")
             self.assertEqual(persisted["crop_origin_utm"], [640000.0, 5667000.0])
             self.assertGreater(persisted["ground_points"], 1000)
-            self.assertEqual(persisted["status"], "rejected")
+            self.assertEqual(persisted["status"], "leading candidate")
+            self.assertIn("archaeological origin not confirmed", persisted["caveat"])
             self.assertEqual(persisted["modern_land_use_check"]["closest_campsite"], "F1")
 
 

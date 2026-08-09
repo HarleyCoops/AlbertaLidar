@@ -36,15 +36,17 @@
   "stable_threshold_m": 0.12,
   "stable_cells": 6564,
   "stable_components": 39,
-  "status": "rejected",
-  "caveat": "Modern-land-use control places this target at Stoney Park campsite F1; the relief must not be interpreted as a fort foundation.",
+  "status": "leading candidate",
+  "caveat": "LiDAR candidate - archaeological origin not confirmed.",
   "modern_land_use_check": {
     "campground": "Stoney Park Campgrounds",
     "section": "F",
-    "closest_campsite": "F1",
+    "current_label": "F1",
+    "older_owner_note_label": "F13",
+    "label_status": "unresolved schematic-version discrepancy; current owner instruction uses F1",
     "target_to_estimated_pad_center_m": 6,
     "map_uncertainty_m": 15,
-    "method": "official campground schematic crosswalked to OSM Loop F road"
+    "interpretation": "Modern overlap establishes disturbance risk but does not establish feature age."
   },
   "site": "Old Bow Fort",
   "borden": "EgPr-?",
@@ -61,9 +63,15 @@
     51.143114,
     -114.994567
   ],
-  "candidate_status": "rejected campground false positive",
+  "candidate_status": "leading candidate",
   "source_project": "NRCan Upper_Bow_River (2015)",
   "source_tile": "pc_082O02NW08NW_20151005.copc.laz",
   "source_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O02NW08NW_20151005.copc.laz",
-  "interpretation": "Superseded: the amber enclosure overfit relief at Stoney Park campsite F1. This coordinate is not evidence for Old Bow Fort."
+  "interpretation": "LiDAR candidate - archaeological origin not confirmed",
+  "reported_nesbitt_wgs84": [
+    51.1430555556,
+    -114.9947222222
+  ],
+  "reported_nesbitt_to_candidate_m": 12.66,
+  "reported_nesbitt_qualification": "archaeological coordinate reported in the owner's research notes from Paul E. Nesbitt's 1971 notes"
 }
