@@ -94,7 +94,7 @@ Record:
 }
 ```
 
-Include the exact Drive IDs and statuses from the approved design, the 12.63 m/5.51 km/9.71 km derived comparisons, Macleod morphology observations, expedition chronology, LiDAR metadata, campsite-label discrepancy, claim vocabulary, and five artifact paths.
+Include the exact Drive IDs and statuses from the approved design, the 12.66 m/5.53 km/9.74 km WGS84 geodesic comparisons, Macleod morphology observations, expedition chronology, LiDAR metadata, campsite-label discrepancy, claim vocabulary, and five artifact paths.
 
 - [ ] **Step 5: Run focused tests and validate JSON parsing**
 

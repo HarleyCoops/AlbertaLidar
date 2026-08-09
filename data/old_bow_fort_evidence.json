@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "site": {
+    "name": "Old Bow Fort",
+    "alternate_name": "Piegan Post",
+    "borden": "EgPr-?",
+    "territory": "Treaty 7 and Iyarhe Nakoda lands"
+  },
+  "verdict": {
+    "status": "leading candidate",
+    "label": "F1 is the leading Old Bow Fort candidate",
+    "caveat": "LiDAR candidate - archaeological origin not confirmed",
+    "reason": "The reported Nesbitt archaeological coordinate converges within about 13 m of the F1 LiDAR center, and the terrain can be tested against Macleod's recorded fort morphology."
+  },
+  "coordinates": {
+    "palliser_final": {
+      "wgs84": [51.15, -115.0727777778],
+      "original": "51 degrees 09 minutes N, 115 degrees 04 minutes 22 seconds W",
+      "source_id": "1oT3arypAxobzaZwtKRSE4hrxBKtfZbug",
+      "status": "primary-confirmed",
+      "role": "combined astronomical site result"
+    },
+    "palliser_individual": {
+      "wgs84": [51.15, -115.1333333333],
+      "original": "51 degrees 09 minutes N, 115 degrees 08 minutes W",
+      "source_id": "1oT3arypAxobzaZwtKRSE4hrxBKtfZbug",
+      "status": "primary-confirmed",
+      "role": "individual lunar-distance result"
+    },
+    "nesbitt_reported": {
+      "wgs84": [51.1430555556, -114.9947222222],
+      "original": "51 degrees 08 minutes 35 seconds N, 114 degrees 59 minutes 41 seconds W",
+      "source_id": "18iGngBPVqz0ph1jezJ9qj3DoF4cg4bj3fOeHDikOnZU",
+      "status": "owner-derived",
+      "qualification": "archaeological coordinate reported in the owner's research notes from Paul E. Nesbitt's 1971 notes"
+    },
+    "f1_candidate": {
+      "wgs84": [51.143114, -114.994567],
+      "status": "measured",
+      "role": "center of the F1 LiDAR candidate"
+    },
+    "creek_mouth_anchor": {
+      "wgs84": [51.1427778, -114.9961111],
+      "status": "published-account",
+      "role": "official Old Fort Creek mouth search anchor"
+    },
+    "nesbitt_to_f1_m": 12.66,
+    "palliser_final_to_f1_km": 5.53,
+    "palliser_individual_to_f1_km": 9.74,
+    "distance_method": "WGS84 geodesic"
+  },
+  "sources": [
+    {
+      "id": "1eh0onu0yUnxspN_xa92huE2vIUlDAxzt",
+      "title": "The Palliser Papers Champlain society.pdf",
+      "author": "John Palliser and expedition members; edited corpus",
+      "date": "1857-1860",
+      "page": "Old Bow Fort passages",
+      "status": "published-account",
+      "role": "expedition chronology and context"
+    },
+    {
+      "id": "1oT3arypAxobzaZwtKRSE4hrxBKtfZbug",
+      "title": "Clean Palliser Math Old Bow Fort.pdf",
+      "author": "John Palliser",
+      "date": "1858-08-15/16",
+      "page": "Old Bow Fort calculation sheet",
+      "status": "primary-confirmed",
+      "role": "latitude and lunar-distance longitudes"
+    },
+    {
+      "id": "1x5RAWPHkayazjHRwqygR-oWaUttnRovq",
+      "title": "1863 Parliament Presentation.pdf",
+      "author": "British North American Exploring Expedition",
+      "date": "1863",
+      "page": "cataloged",
+      "status": "cataloged",
+      "role": "parliamentary presentation context"
+    },
+    {
+      "id": "1Y6aKGNQenc3dyipSp3j38WYuXuna0Bp3",
+      "title": "1858 Hector Itinerary.pdf",
+      "author": "James Hector",
+      "date": "1858",
+      "page": "Bow Fort departure sequence",
+      "status": "cataloged",
+      "role": "route chronology"
+    },
+    {
+      "id": "1Tftif2b79TlNjWW14EzlYRHy_uORqOZj",
+      "title": "MS-0443-1 12 starts June 15, 1858 logbook kicking horse (1).pdf",
+      "author": "James Hector",
+      "date": "1858",
+      "page": "cataloged",
+      "status": "cataloged",
+      "role": "handwritten field logbook"
+    },
+    {
+      "id": "1ko7tHVHyoL8QLSdYdunY63T3WwaiV-E_",
+      "title": "Hector_1859-09_raw.md",
+      "author": "James Hector; modern transcription",
+      "date": "1858/modern",
+      "page": "searchable transcription",
+      "status": "owner-derived",
+      "role": "journal discovery aid"
+    },
+    {
+      "id": "1fZYvLF9IFfuxifizir4Bi9AnhJ9q0lp7",
+      "title": "sim_canadian-historical-review_1931-12_12_4.pdf",
+      "author": "J. E. A. Macleod",
+      "date": "1931",
+      "page": "407-410",
+      "status": "published-account",
+      "role": "visible ruin morphology"
+    },
+    {
+      "id": "1c51HUE3eIeMNS974wGW8W3sixqLPoOxZ",
+      "title": "Macleod Piegan Post 1943.pdf",
+      "author": "J. E. A. Macleod",
+      "date": "1943",
+      "page": "273-279",
+      "status": "published-account",
+      "role": "post history and coordinate repetition"
+    },
+    {
+      "id": "1sJJnVSTv4NTKxhQnhdz38BCHBHRLCmd_bNKV22WM2jc",
+      "title": "old bow fort notes",
+      "author": "Christian Cooper",
+      "date": "2023-2024",
+      "page": "Google Doc",
+      "status": "owner-derived",
+      "role": "research synthesis and source leads"
+    },
+    {
+      "id": "18iGngBPVqz0ph1jezJ9qj3DoF4cg4bj3fOeHDikOnZU",
+      "title": "original grant application text",
+      "author": "Christian Cooper",
+      "date": "2023",
+      "page": "Old Bow Fort coordinate analysis",
+      "status": "owner-derived",
+      "role": "reported Nesbitt coordinate and navigation error"
+    },
+    {
+      "id": "1mSn4VvlV3NXRHNA4DAqfv63SkOW8iyyZVFPFVJakf5I",
+      "title": "Palliser Feature Final 08.14.24 erasmus correct",
+      "author": "Christian Cooper",
+      "date": "2024",
+      "page": "Old Bow Fort and Hector sections",
+      "status": "owner-derived",
+      "role": "long-form narrative and archival captions"
+    },
+    {
+      "id": "10Cp8FgvhuVbjp6Zh9AFZ0vdidioT1-5nQPdBAZ7gr-M",
+      "title": "PalliserFolder Archive Index",
+      "author": "Christian Cooper research archive",
+      "date": "2026",
+      "page": "Overview, Hector Priority, Fact Crosswalk",
+      "status": "owner-derived",
+      "role": "canonical IDs and duplicate control"
+    },
+    {
+      "id": "104_a2ow1u7M1z0nYdmICSqAuKRmqS7pG",
+      "title": "October2024OldBowFort.pdf",
+      "author": "British North American Exploring Expedition extract",
+      "date": "1858/2024 extract",
+      "page": "99",
+      "status": "published-account",
+      "role": "camp description and chronology"
+    }
+  ],
+  "observations": {
+    "chronology": [
+      {
+        "date": "1858-08-07",
+        "label": "Arrival",
+        "text": "The expedition reached the site of Old Bow Fort at sunset.",
+        "source_id": "104_a2ow1u7M1z0nYdmICSqAuKRmqS7pG",
+        "status": "published-account"
+      },
+      {
+        "date": "1858-08-07/10",
+        "label": "Field camp",
+        "text": "The party prepared mountain equipment and corrected instruments on a level shelf a few hundred yards up the creek, about 90 feet above the Bow.",
+        "source_id": "104_a2ow1u7M1z0nYdmICSqAuKRmqS7pG",
+        "status": "published-account"
+      },
+      {
+        "date": "1858-08-11",
+        "label": "Branch departures",
+        "text": "The expedition divided into mountain parties; Hector's itinerary begins from Bow Fort.",
+        "source_id": "1Y6aKGNQenc3dyipSp3j38WYuXuna0Bp3",
+        "status": "cataloged"
+      },
+      {
+        "date": "1858-08-15/16",
+        "label": "Astronomical observations",
+        "text": "Palliser recorded lunar-distance observations and the combined Old Bow Fort longitude.",
+        "source_id": "1oT3arypAxobzaZwtKRSE4hrxBKtfZbug",
+        "status": "primary-confirmed"
+      }
+    ],
+    "morphology": {
+      "source_id": "1fZYvLF9IFfuxifizir4Bi9AnhJ9q0lp7",
+      "status": "published-account",
+      "features": [
+        "eleven visible chimney ruins",
+        "faint five-sided stockade",
+        "western wall parallel to the creek ravine",
+        "entrance in the eastern wall",
+        "acute-angled north end",
+        "buildings facing a central court",
+        "southwest blockhouse or bastion",
+        "isolated fireplace possibly associated with an Indian hall"
+      ]
+    }
+  },
+  "lidar": {
+    "source_project": "NRCan Upper_Bow_River (2015)",
+    "source_tile": "pc_082O02NW08NW_20151005.copc.laz",
+    "source_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O02NW08NW_20151005.copc.laz",
+    "source_crs": "EPSG:2955",
+    "slice_path": "sites/old_bow_fort/slice.npz",
+    "crop_bounds_local_m": [300.0, 410.0, 245.0, 350.0],
+    "overall_density_pts_m2": 19.7,
+    "ground_density_pts_m2": 7.5,
+    "resolution_m": 0.2,
+    "lrm_coarse_scales_m": [6.0, 9.0, 12.0],
+    "stable_threshold_m": 0.12
+  },
+  "modern_land_use": {
+    "campground": "Stoney Park Campgrounds",
+    "section": "F",
+    "current_label": "F1",
+    "older_owner_note_label": "F13",
+    "label_status": "unresolved schematic-version discrepancy; current owner instruction uses F1",
+    "target_to_estimated_pad_center_m": 6,
+    "map_uncertainty_m": 15,
+    "interpretation": "Modern overlap establishes disturbance risk but does not establish feature age."
+  },
+  "artifacts": {
+    "hero": {
+      "path": "docs/images/old_bow_fort_evidence_hero.png",
+      "title": "Old Bow Fort - where the records meet the ground"
+    },
+    "coordinates": {
+      "path": "docs/images/old_bow_fort_coordinate_convergence.png",
+      "title": "Three coordinate records, one candidate landscape"
+    },
+    "archaeology": {
+      "path": "docs/images/old_bow_fort_archaeology_match.png",
+      "title": "Recorded morphology against measured relief"
+    },
+    "chronology": {
+      "path": "docs/images/old_bow_fort_august_1858.png",
+      "title": "Four days at Old Bow Fort"
+    },
+    "modern_control": {
+      "path": "docs/images/old_bow_fort_f1_control.png",
+      "title": "F1 modern-land-use control"
+    }
+  },
+  "claim_vocabulary": {
+    "approved": [
+      "leading candidate",
+      "measured relief",
+      "archaeological coordinate reported in the owner's research notes",
+      "text-constrained interpretation",
+      "modern disturbance control",
+      "archaeological origin not confirmed"
+    ],
+    "disallowed": [
+      "confirmed Old Bow Fort",
+      "proven foundation",
+      "exact chimney location",
+      "campground false positive",
+      "rejected candidate"
+    ]
+  }
+}
