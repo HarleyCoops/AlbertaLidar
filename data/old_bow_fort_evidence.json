@@ -87,6 +87,15 @@
       "role": "route chronology"
     },
     {
+      "id": "1bAph4NyUckyRbvZkbctEY4MCsdylg_Lo",
+      "title": "Arrival at Old Bow Fort.pdf",
+      "author": "James Hector",
+      "date": "1858-08-07",
+      "page": "single-page logbook extract",
+      "status": "primary-confirmed",
+      "role": "handwritten arrival record"
+    },
+    {
       "id": "1Tftif2b79TlNjWW14EzlYRHy_uORqOZj",
       "title": "MS-0443-1 12 starts June 15, 1858 logbook kicking horse (1).pdf",
       "author": "James Hector",
@@ -236,6 +245,43 @@
     "target_to_estimated_pad_center_m": 6,
     "map_uncertainty_m": 15,
     "interpretation": "Modern overlap establishes disturbance risk but does not establish feature age."
+  },
+  "archival_assets": {
+    "palliser_coordinate": {
+      "display_mode": "crop",
+      "path": "docs/images/sources/old_bow_fort/palliser_longitude_result.png",
+      "source_id": "1oT3arypAxobzaZwtKRSE4hrxBKtfZbug",
+      "page": "PDF page 3; printed page 64",
+      "inspection_status": "page-confirmed",
+      "transcription": "Longitude of Site of Old Bow Fort: 115 degrees 04 minutes 22 seconds W.",
+      "rights": "Historical printed source; research excerpt from the owner's Drive copy."
+    },
+    "hector_arrival": {
+      "display_mode": "crop",
+      "path": "docs/images/sources/old_bow_fort/hector_arrival_logbook.png",
+      "source_id": "1bAph4NyUckyRbvZkbctEY4MCsdylg_Lo",
+      "page": "single-page extract, logbook folio marked 18",
+      "inspection_status": "page-confirmed",
+      "transcription": "August 7, 1858: Hector's logbook records the expedition's arrival at Old Bow Fort.",
+      "rights": "1858 manuscript; research crop from an owner-provided scan. Repository reproduction credit remains to be established."
+    },
+    "hector_departure": {
+      "display_mode": "crop",
+      "path": "docs/images/sources/old_bow_fort/hector_bow_fort_departure.png",
+      "source_id": "1Y6aKGNQenc3dyipSp3j38WYuXuna0Bp3",
+      "page": "PDF page 1 of 4",
+      "inspection_status": "page-confirmed",
+      "transcription": "Start from Bow Fort Aug. 11, 1858.",
+      "rights": "1858 manuscript; research crop from an owner-provided scan. Repository reproduction credit remains to be established."
+    },
+    "macleod_description": {
+      "display_mode": "transcription",
+      "source_id": "1fZYvLF9IFfuxifizir4Bi9AnhJ9q0lp7",
+      "page": "printed pages 407-410",
+      "inspection_status": "page-confirmed",
+      "transcription": "Macleod recorded eleven chimney ruins within a faint five-sided stockade, with an eastern entrance, central court, and southwest bastion.",
+      "rights": "Short research transcription and paraphrase; the 1931 article scan is not redistributed."
+    }
   },
   "artifacts": {
     "hero": {

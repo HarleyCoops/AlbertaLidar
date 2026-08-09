@@ -30,6 +30,12 @@ REQUIRED_ARTIFACT_ROLES = {
     "chronology",
     "modern_control",
 }
+REQUIRED_ARCHIVAL_ROLES = {
+    "palliser_coordinate",
+    "hector_arrival",
+    "hector_departure",
+    "macleod_description",
+}
 GEOD = Geod(ellps="WGS84")
 
 
@@ -63,6 +69,7 @@ def validate_evidence(evidence: dict) -> None:
         "observations",
         "lidar",
         "modern_land_use",
+        "archival_assets",
         "artifacts",
     }
     missing = required - evidence.keys()
@@ -95,6 +102,25 @@ def validate_evidence(evidence: dict) -> None:
     for role, artifact in evidence["artifacts"].items():
         if not artifact.get("path", "").startswith("docs/images/"):
             raise ValueError(f"artifact {role} must be stored under docs/images")
+
+    if set(evidence["archival_assets"]) != REQUIRED_ARCHIVAL_ROLES:
+        raise ValueError("evidence manifest must define four archival assets")
+    for role, asset in evidence["archival_assets"].items():
+        if asset.get("display_mode") not in {"crop", "transcription"}:
+            raise ValueError(f"archival asset {role} has an invalid display mode")
+        for field in ("source_id", "page", "inspection_status", "rights"):
+            if not asset.get(field):
+                raise ValueError(f"archival asset {role} is missing {field}")
+        if asset["inspection_status"] != "page-confirmed":
+            raise ValueError(f"archival asset {role} must be page-confirmed")
+        if asset["display_mode"] == "crop" and not asset.get("path", "").startswith(
+            "docs/images/sources/old_bow_fort/"
+        ):
+            raise ValueError(f"archival crop {role} must be stored with provenance")
+        if asset["display_mode"] == "transcription" and len(
+            asset.get("transcription", "")
+        ) < 20:
+            raise ValueError(f"archival transcription {role} is too short")
 
 
 def load_evidence(path: Path) -> dict:

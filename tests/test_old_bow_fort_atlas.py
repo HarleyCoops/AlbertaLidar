@@ -68,6 +68,32 @@ class OldBowFortAtlasEvidenceTests(unittest.TestCase):
             }.issubset(source_ids)
         )
 
+    def test_archival_assets_are_inspected_and_traceable(self):
+        atlas = load_module()
+        self.assertIsNotNone(atlas, "Old Bow Fort atlas module is missing")
+        evidence = atlas.load_evidence(EVIDENCE_PATH)
+
+        for role in (
+            "palliser_coordinate",
+            "hector_arrival",
+            "hector_departure",
+            "macleod_description",
+        ):
+            asset = evidence["archival_assets"][role]
+            self.assertIn(asset["display_mode"], {"crop", "transcription"})
+            if asset["display_mode"] == "crop":
+                self.assertTrue((ROOT / asset["path"]).is_file())
+            else:
+                self.assertGreaterEqual(len(asset["transcription"]), 20)
+            self.assertEqual(asset["inspection_status"], "page-confirmed")
+            self.assertTrue(asset["source_id"])
+            self.assertTrue(asset["page"])
+            self.assertTrue(asset["rights"])
+
+        provenance_path = ROOT / "docs" / "images" / "sources" / "old_bow_fort" / "provenance.json"
+        provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+        self.assertEqual(set(provenance), set(evidence["archival_assets"]))
+
 
 if __name__ == "__main__":
     unittest.main()
