@@ -1,27 +1,4 @@
-"""AlbertaLidar MCP server — the pipeline as first-class agent tools.
-
-Transports
-----------
-stdio (Claude Desktop / Claude Code / Cowork local config):
-    python server/mcp_server.py
-
-streamable HTTP (remote agents; mounted by server/app.py at /mcp):
-    uvicorn server.app:app --port 8080   ->   http://localhost:8080/mcp
-
-Claude Desktop config snippet:
-    {
-      "mcpServers": {
-        "alberta-lidar": {
-          "command": "python",
-          "args": ["C:/Users/chris/AlbertaLidar/server/mcp_server.py"]
-        }
-      }
-    }
-
-Each tool returns compact JSON; heavy artifacts (PNG renders, PLY point
-clouds) stay on disk and are referenced by name so an agent can fetch them
-via the REST route /v1/sites/{slug}/artifacts/{name} when it needs pixels.
-"""
+"""AlbertaLidar MCP server — the pipeline as first-class agent tools (MCP v1 & v2 compatible)."""
 from __future__ import annotations
 
 import os
@@ -29,93 +6,125 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as _MCPClass
+except ImportError:  # pragma: no cover - fallback for mcp < 2.0
+    from mcp.server.fastmcp import FastMCP as _MCPClass
 
 from server import core
 
-mcp = FastMCP(
+mcp = _MCPClass(
     "alberta-lidar",
     instructions=(
-        "Tools for finding and analyzing free Canadian LiDAR (NRCan "
-        "CanElevation point clouds + HRDEM rasters), tuned for reading "
-        "archaeological earthworks. Typical flow: search_ab_lidar or "
-        "find_coverage -> run_analysis -> poll_job -> get_site / "
-        "detect_disturbances."),
+        "Tools for finding, auditing, and rendering free Canadian LiDAR and elevation data "
+        "(NRCan CanElevation COPC point clouds, HRDEM 1m COGs, and MRDEM-30 bare-earth fallback) "
+        "for ANY coordinate or GeoJSON AOI in Alberta/Canada. "
+        "Typical flow: geocode_place -> audit_location -> explore_location -> poll_job -> get_site."
+    ),
 )
 
 
 @mcp.tool()
 def find_coverage(lat: float, lon: float, radius_deg: float = 0.02) -> dict:
-    """List CanElevation COPC LiDAR tiles (project + download URL) covering a
-    WGS84 point. radius_deg widens the search box (0.02 ~ 2 km)."""
+    """List CanElevation COPC LiDAR tiles covering a WGS84 point."""
     return core.find_coverage(lat, lon, radius_deg)
 
 
 @mcp.tool()
 def search_ab_lidar(lat: float, lon: float, radius_deg: float = 0.05, provider: str = "") -> dict:
-    """Global Alberta LiDAR search: true polygon-containment coverage check
-    (not bbox overlap, which can claim coverage across a real gap in a
-    project's own tile mosaic) across every provider touching Alberta, plus
-    a live cross-check against GeoDiscover Alberta's own catalog. Pass
-    provider="AB" to restrict to Alberta-government-submitted flights only
-    — leave blank to search all providers, since the best coverage (e.g.
-    Calgary's 2020 city-wide survey) is often submitted under NRCAN."""
+    """Polygon-accurate Alberta LiDAR coverage check + live GeoDiscover Alberta catalog."""
     return core.search_ab_lidar(lat, lon, radius_deg, provider or None)
 
 
 @mcp.tool()
+def audit_location(lat: float, lon: float, half_size_m: float = 500.0) -> dict:
+    """Unified 3-tier LiDAR & elevation audit for ANY location: CanElevation COPC point clouds
+    (with live 375-byte LAS header density + nearest gap distance/bearing), pixel-verified
+    NRCan HRDEM 1m COG rasters, MRDEM-30 fallback, and Borden minor block."""
+    return core.audit_location(lat=lat, lon=lon, half_size_m=half_size_m)
+
+
+@mcp.tool()
+def explore_location(
+    lat: float,
+    lon: float,
+    half_size_m: float = 500.0,
+    name: str = "",
+    prefer_tier: str = "auto",
+    wait: bool = False,
+) -> dict:
+    """Acquire best-available LiDAR/DEM at ANY (lat, lon) in Alberta/Canada, run multi-shape
+    feature/landform detection, and render full 2D/3D artifacts (bare-earth DTM+LRM, fine LRM,
+    landform fusion, 3D oblique, Cesium globe drapes, colored PLY, GeoTIFF, and web 3D mesh)."""
+    return core.explore_any_location(
+        lat=lat,
+        lon=lon,
+        half_size_m=half_size_m,
+        name=name or None,
+        prefer_tier=prefer_tier,
+        async_job=not wait,
+    )
+
+
+@mcp.tool()
+def geocode_place(query: str) -> dict:
+    """Search Canadian Geographical Names (CGNDB), documented archaeological sites,
+    Borden codes (e.g. EePf), or coordinate strings."""
+    return core.geocode_query(query)
+
+
+@mcp.tool()
 def hrdem_lookup(lat: float, lon: float) -> dict:
-    """List HRDEM raster products (1 m DTM/DSM, hillshade, slope, aspect, with
-    direct download URLs) at a point, from NRCan's live coverage service."""
+    """List NRCan HRDEM raster products (DTM/DSM/hillshade/slope/aspect) at a point."""
     return core.hrdem_lookup(lat, lon)
 
 
 @mcp.tool()
 def borden_encode(lat: float, lon: float) -> dict:
-    """Encode a point into its Borden archaeological grid block (e.g. EePf)
-    and return the 10'x10' block bounds."""
+    """Encode a point into its Borden archaeological grid block and return its 10'x10' bounds."""
     return core.borden_code(lat, lon)
 
 
 @mcp.tool()
 def list_sites() -> list[dict]:
-    """The density-ranked database of documented Alberta archaeological sites,
-    with per-site COPC tile URLs and whether a built silo already exists."""
+    """Density-ranked database of documented Alberta archaeological sites."""
     return core.list_sites()
 
 
 @mcp.tool()
+def list_silos() -> list[dict]:
+    """List all built site and custom-location silos on disk."""
+    return core.list_silos()
+
+
+@mcp.tool()
 def get_site(slug: str) -> dict:
-    """Silo metadata, artifact inventory, and pit detections for an analyzed
-    site (slug from list_sites, e.g. 'cluny_fortified_village')."""
+    """Silo metadata, artifact inventory, and detections for an analyzed site or custom location."""
     return core.get_site(slug)
 
 
 @mcp.tool()
-def run_analysis(site: str, tile_url: str | None = None,
-                 half_size_m: float = 250.0) -> dict:
-    """Start the full six-stage silo build (COPC slice -> stage visuals ->
-    disturbance detector) for a site as a background job. Returns a job_id;
-    poll with poll_job. Downloads the tile on first use (can take minutes)."""
+def run_analysis(site: str, tile_url: str | None = None, half_size_m: float = 250.0) -> dict:
+    """Start a full silo build for a named site as a background job."""
     return core.start_analysis(site, tile_url, half_size_m)
 
 
 @mcp.tool()
 def poll_job(job_id: str) -> dict:
-    """Progress of an analysis job: current stage, status, and the final
-    silo summary when done."""
+    """Progress and completion result of an analysis or exploration job."""
     return core.job_status(job_id)
 
 
 @mcp.tool()
-def detect_disturbances(site: str, pit_depth_m: float = 0.12,
-                        min_area_m2: float = 0.8,
-                        max_area_m2: float = 40.0) -> dict:
-    """Re-run the soil-disturbance detector on a built slice with custom
-    physical thresholds (defaults = the parameters that located Buckingham
-    House). Raise pit_depth/min_area toward ring scale for stone features."""
+def detect_disturbances(
+    site: str,
+    pit_depth_m: float = 0.12,
+    min_area_m2: float = 0.8,
+    max_area_m2: float = 40.0,
+) -> dict:
+    """Re-run the multi-shape soil-disturbance detector with custom physical thresholds."""
     return core.detect(site, pit_depth_m, min_area_m2, max_area_m2)
 
 
 if __name__ == "__main__":
-    mcp.run()  # stdio transport
+    mcp.run()

@@ -9,6 +9,16 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3001,
         host: '0.0.0.0',
+        proxy: {
+          '/v1': {
+            target: env.ALBERTA_LIDAR_API || 'http://127.0.0.1:8080',
+            changeOrigin: true,
+          },
+          '/health': {
+            target: env.ALBERTA_LIDAR_API || 'http://127.0.0.1:8080',
+            changeOrigin: true,
+          },
+        },
       },
       plugins: [react(), cesium()],
       define: {

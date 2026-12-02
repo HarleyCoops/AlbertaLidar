@@ -1,0 +1,386 @@
+{
+  "audit": {
+    "center": {
+      "lat": 51.2784,
+      "lon": -115.066313
+    },
+    "utm": {
+      "epsg": 2955,
+      "zone": 11
+    },
+    "wgs84_bounds": [
+      -115.22,
+      51.22,
+      -114.93,
+      51.34
+    ],
+    "area_km2": 148.454,
+    "borden": {
+      "code": "EhPs",
+      "bounds": {
+        "west": -115.16667,
+        "south": 51.16667,
+        "east": -115.0,
+        "north": 51.33333
+      }
+    },
+    "verdict": "LIDAR_GAP_REGIONAL_DEM",
+    "recommended_tier": "mrdem_30m",
+    "canelevation_copc": {
+      "exact_point_covered": false,
+      "window_coverage_fraction": 0.0,
+      "tile_count": 0,
+      "projects": [],
+      "max_density_pts_m2": null,
+      "tiles": [],
+      "nearest_tile": {
+        "tile": "pc_082O07SW13NW_20151005",
+        "project": "Upper_Bow_River",
+        "provider": "AB",
+        "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O07SW13NW_20151005.copc.laz",
+        "distance_m": 3940.5,
+        "distance_km": 3.94,
+        "bearing_deg": 86.2,
+        "direction": "E",
+        "centroid_lat": 51.28646,
+        "centroid_lon": -114.86721,
+        "density_pts_m2": 7.3,
+        "year": 2015
+      },
+      "index_last_modified": "Thu, 26 Nov 2026 14:25:09 GMT"
+    },
+    "hrdem_cog": {
+      "available": false,
+      "assets": []
+    },
+    "mrdem_30m_fallback": {
+      "available": true,
+      "dtm_url": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dtm.tif",
+      "dsm_url": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dsm.tif",
+      "resolution_m": 30.0
+    },
+    "geodiscover_alberta": {
+      "total": 17,
+      "records": [
+        {
+          "title": "Project Returns for Wetland Inventory Pilots",
+          "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/d0445dab0b074fe9bd3a7292f8426b1c",
+          "box": "50.066828 -119.708063 58.952472 -110.688449",
+          "kind": "raw/elevation"
+        },
+        {
+          "title": "Whitebark Pine Habitat Model From DEM",
+          "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/420857c5de59404aaf697ca39777ac4f",
+          "box": null,
+          "kind": "raw/elevation"
+        },
+        {
+          "title": "Derived Ecosite Phase v2.0",
+          "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/c76ad555f7f743cd9f6dd0d049aaf6b8",
+          "box": null,
+          "kind": "raw/elevation"
+        },
+        {
+          "title": "Limber Pine Habitat Model From DEM",
+          "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/10cb7318269641db819f3b2f001f5021",
+          "box": "48.5 -120 55 -113",
+          "kind": "raw/elevation"
+        },
+        {
+          "title": "Whitebark Pine Habitat Model From LiDAR",
+          "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/380695db32824ce48a5631c122d1fd0e",
+          "box": null,
+          "kind": "raw/elevation"
+        },
+        {
+          "title": "Limber Pine Habitat Model From Lidar",
+          "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/3fe52a953d0d46568eba0724afa5dacb",
+          "box": null,
+          "kind": "raw/elevation"
+        },
+        {
+          "title": "Wet Areas Mapping - Overview",
+          "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/2ef5a9d1b2154067bc1af0160499ef3c",
+          "box": "49 -120 60 -110",
+          "kind": "raw/elevation"
+        },
+        {
+          "title": "Alberta Satellite Land Cover",
+          "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/a1770afd24a449b0873bc4ac58496841",
+          "box": "48.350446 -129.371584 60.105552 -99.691072",
+          "kind": "raw/elevation"
+        }
+      ]
+    },
+    "google_earth_url": "https://earth.google.com/web/@51.278400,-115.066313,1200a,1920d,35y,0h,0t,0r"
+  },
+  "silos": [
+    {
+      "site": "Ghost Planning Envelope (148.45 km\u00b2)",
+      "slug": "ghost_envelope_overview",
+      "borden": "EhPs",
+      "lat": 51.28322,
+      "lon": -115.07237,
+      "tier": "mrdem_30m",
+      "verdict": "LIDAR_GAP_REGIONAL_DEM",
+      "data_product": "NRCan CanElevation MRDEM-30 Bare-Earth DTM + DSM (30 m regional fallback; LiDAR gap)",
+      "project": "NRCan_MRDEM_30m",
+      "tile": "",
+      "tile_urls": [],
+      "epsg": 2955,
+      "utm_zone": 11,
+      "box": [
+        626431.4,
+        642431.4,
+        5675084.8,
+        5691084.8
+      ],
+      "wgs84_bounds": [
+        -115.189846,
+        51.209385,
+        -114.954536,
+        51.356952
+      ],
+      "half_size_m": 8000.0,
+      "grid_resolution_m": 30.0,
+      "native_resolution_m": 30.0,
+      "points": 0,
+      "density_pts_m2": 0.0,
+      "ground_fraction": 1.0,
+      "elevation_range_m": [
+        1334.7,
+        2626.85
+      ],
+      "relief_m": 1292.15,
+      "n_detections": 0,
+      "n_pits": 0,
+      "n_compounds": 0,
+      "n_rings": 0,
+      "nearest_lidar": {
+        "tile": "pc_082O07SW13NW_20151005",
+        "project": "Upper_Bow_River",
+        "provider": "AB",
+        "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O07SW13NW_20151005.copc.laz",
+        "distance_m": 3940.5,
+        "distance_km": 3.94,
+        "bearing_deg": 88.5,
+        "direction": "E",
+        "centroid_lat": 51.28646,
+        "centroid_lon": -114.86721,
+        "density_pts_m2": 7.3,
+        "year": 2015
+      },
+      "drape_overlays": {
+        "lrm_hillshade": "drape_lrm_hillshade.png",
+        "landforms": "drape_landforms.png",
+        "wgs84_bounds": [
+          -115.189846,
+          51.209385,
+          -114.954536,
+          51.356952
+        ]
+      },
+      "google_earth_url": "https://earth.google.com/web/@51.283220,-115.072370,21600a,34560d,35y,0h,0t,0r",
+      "elapsed_s": 14.88,
+      "caveat": "30 m regional DEM terrain context (public LiDAR gap) \u2014 resolves valleys, terraces, and ridges only, not sub-metre earthworks."
+    },
+    {
+      "site": "Ghost River Crossing & Valley Benches",
+      "slug": "ghost_river_crossing",
+      "borden": "EhPs",
+      "lat": 51.28042,
+      "lon": -115.14481,
+      "tier": "mrdem_30m",
+      "verdict": "LIDAR_GAP_REGIONAL_DEM",
+      "data_product": "NRCan CanElevation MRDEM-30 Bare-Earth DTM + DSM (30 m regional fallback; LiDAR gap)",
+      "project": "NRCan_MRDEM_30m",
+      "tile": "",
+      "tile_urls": [],
+      "epsg": 2955,
+      "utm_zone": 11,
+      "box": [
+        627587.8,
+        631187.8,
+        5680843.3,
+        5684443.3
+      ],
+      "wgs84_bounds": [
+        -115.171247,
+        51.263831,
+        -115.118355,
+        51.297003
+      ],
+      "half_size_m": 1800.0,
+      "grid_resolution_m": 10.0,
+      "native_resolution_m": 30.0,
+      "points": 0,
+      "density_pts_m2": 0.0,
+      "ground_fraction": 1.0,
+      "elevation_range_m": [
+        1491.51,
+        2237.65
+      ],
+      "relief_m": 746.14,
+      "n_detections": 0,
+      "n_pits": 0,
+      "n_compounds": 0,
+      "n_rings": 0,
+      "nearest_lidar": {
+        "tile": "pc_082O07SW13NW_20151005",
+        "project": "Upper_Bow_River",
+        "provider": "AB",
+        "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O07SW13NW_20151005.copc.laz",
+        "distance_m": 3940.5,
+        "distance_km": 3.94,
+        "bearing_deg": 87.9,
+        "direction": "E",
+        "centroid_lat": 51.28646,
+        "centroid_lon": -114.86721,
+        "density_pts_m2": 7.3,
+        "year": 2015
+      },
+      "drape_overlays": {
+        "lrm_hillshade": "drape_lrm_hillshade.png",
+        "landforms": "drape_landforms.png",
+        "wgs84_bounds": [
+          -115.171247,
+          51.263831,
+          -115.118355,
+          51.297003
+        ]
+      },
+      "google_earth_url": "https://earth.google.com/web/@51.280420,-115.144810,4860a,7776d,35y,0h,0t,0r",
+      "elapsed_s": 11.14,
+      "caveat": "30 m regional DEM terrain context (public LiDAR gap) \u2014 resolves valleys, terraces, and ridges only, not sub-metre earthworks."
+    },
+    {
+      "site": "Devils Gap \u2014 Ghost Mountain Front",
+      "slug": "ghost_devils_gap",
+      "borden": "EhPt",
+      "lat": 51.27036,
+      "lon": -115.17874,
+      "tier": "mrdem_30m",
+      "verdict": "LIDAR_GAP_REGIONAL_DEM",
+      "data_product": "NRCan CanElevation MRDEM-30 Bare-Earth DTM + DSM (30 m regional fallback; LiDAR gap)",
+      "project": "NRCan_MRDEM_30m",
+      "tile": "",
+      "tile_urls": [],
+      "epsg": 2955,
+      "utm_zone": 11,
+      "box": [
+        625049.3,
+        629049.3,
+        5679465.4,
+        5683465.4
+      ],
+      "wgs84_bounds": [
+        -115.208094,
+        51.251936,
+        -115.149363,
+        51.288778
+      ],
+      "half_size_m": 2000.0,
+      "grid_resolution_m": 10.0,
+      "native_resolution_m": 30.0,
+      "points": 0,
+      "density_pts_m2": 0.0,
+      "ground_fraction": 1.0,
+      "elevation_range_m": [
+        1482.04,
+        2453.85
+      ],
+      "relief_m": 971.81,
+      "n_detections": 0,
+      "n_pits": 0,
+      "n_compounds": 0,
+      "n_rings": 0,
+      "nearest_lidar": {
+        "tile": "pc_082O07SW13NW_20151005",
+        "project": "Upper_Bow_River",
+        "provider": "AB",
+        "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O07SW13NW_20151005.copc.laz",
+        "distance_m": 3940.5,
+        "distance_km": 3.94,
+        "bearing_deg": 85.2,
+        "direction": "E",
+        "centroid_lat": 51.28646,
+        "centroid_lon": -114.86721,
+        "density_pts_m2": 7.3,
+        "year": 2015
+      },
+      "drape_overlays": {
+        "lrm_hillshade": "drape_lrm_hillshade.png",
+        "landforms": "drape_landforms.png",
+        "wgs84_bounds": [
+          -115.208094,
+          51.251936,
+          -115.149363,
+          51.288778
+        ]
+      },
+      "google_earth_url": "https://earth.google.com/web/@51.270360,-115.178740,5400a,8640d,35y,0h,0t,0r",
+      "elapsed_s": 10.23,
+      "caveat": "30 m regional DEM terrain context (public LiDAR gap) \u2014 resolves valleys, terraces, and ridges only, not sub-metre earthworks."
+    },
+    {
+      "site": "Upper Bow River COPC Edge (3.94 km E of Ghost AOI)",
+      "slug": "ghost_nearest_lidar_edge",
+      "borden": "EhPr",
+      "lat": 51.28646,
+      "lon": -114.86721,
+      "tier": "copc_pointcloud",
+      "verdict": "COVERED_POINTCLOUD",
+      "data_product": "NRCan CanElevation COPC LiDAR (Upper_Bow_River, 7.9 pts/m\u00b2)",
+      "project": "Upper_Bow_River",
+      "tile": "pc_082O07SW13NW_20151005",
+      "tile_urls": [
+        "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O07SW13NW_20151005.copc.laz"
+      ],
+      "epsg": 2955,
+      "utm_zone": 11,
+      "box": [
+        648327.2,
+        649127.2,
+        5683440.7,
+        5684240.7
+      ],
+      "wgs84_bounds": [
+        -114.873108,
+        51.282761,
+        -114.861311,
+        51.290159
+      ],
+      "half_size_m": 400.0,
+      "grid_resolution_m": 0.5,
+      "native_resolution_m": 0.65,
+      "points": 5053645,
+      "density_pts_m2": 7.9,
+      "ground_fraction": 0.298,
+      "elevation_range_m": [
+        1306.18,
+        1330.5
+      ],
+      "relief_m": 24.32,
+      "n_detections": 3514,
+      "n_pits": 3494,
+      "n_compounds": 33,
+      "n_rings": 20,
+      "nearest_lidar": null,
+      "drape_overlays": {
+        "lrm_hillshade": "drape_lrm_hillshade.png",
+        "landforms": "drape_landforms.png",
+        "wgs84_bounds": [
+          -114.873108,
+          51.282761,
+          -114.861311,
+          51.290159
+        ]
+      },
+      "google_earth_url": "https://earth.google.com/web/@51.286460,-114.867210,1080a,1728d,35y,0h,0t,0r",
+      "elapsed_s": 74.37,
+      "caveat": "LiDAR candidate / terrain context \u2014 archaeological origin requires historical plan or field verification."
+    }
+  ],
+  "hero_image": "docs\\images\\ghost_application_lidar_audit.png",
+  "google_earth_url": "https://earth.google.com/web/@51.283220,-115.072370,18000a,28800d,35y,0h,0t,0r"
+}

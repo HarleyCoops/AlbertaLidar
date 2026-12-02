@@ -1,0 +1,20 @@
+# Build context for server/Dockerfile (docker build -f server/Dockerfile .).
+# The image copies only pipeline/, server/ and data/; keep everything else,
+# and the multi-GB raw LiDAR, out of the context.
+.git
+.env*
+node_modules
+dist
+docs
+sites
+Blender
+EmeralLake
+detector
+peter-fidler
+GoogleEarthSkill
+tests
+data/big_hill_springs
+**/__pycache__
+*.blend
+*.blend1
+*.laz

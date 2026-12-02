@@ -25,33 +25,37 @@ counterpart.
 
 | Path | What it is | Status |
 |------|------------|--------|
-| `pipeline/01_find_coverage.py` | lat/lon → every COPC tile URL covering it (NRCan indexes, cached) | verified |
-| `pipeline/02_density_scan.py` | ranks every LiDAR project by density via 375-byte HTTP range reads | verified, 104 AB projects |
+| `pipeline/01_find_coverage.py` | lat/lon → every COPC tile URL covering it (NRCan indexes, `--refresh` tracks S3 ETag/Last-Modified) | verified |
+| `pipeline/02_density_scan.py` | ranks every LiDAR project by density via 375-byte HTTP range reads | verified, 114 AB projects |
 | `pipeline/03_extract_slice.py` | download tile → crop UTM box → `slice.npz` + colored PLY | verified |
 | `pipeline/04_stage_visuals.py` | the six-stage renders (splats, DTM, LRM, obliques) | verified |
 | `pipeline/05_blender_import.py` | PLY → Geometry Nodes point cloud, lit + framed scene | written for Blender 3.6+/4.x |
-| `pipeline/06_disturbance_detector.py` | LRM pit detector → ranked UTM coordinates | **field-validated at Buckingham House** |
-| `pipeline/07_borden_sites.py` | Borden-grid database + per-site density ranking | verified against 4 published Borden numbers |
+| `pipeline/06_disturbance_detector.py` | multi-shape LRM detector: cellar pits (circularity/rectangularity), compounds, and annulus rings | **field-validated at Buckingham House** |
+| `pipeline/07_borden_sites.py` | Borden-grid database (density + project/point counts) + per-site density ranking | verified against 4 published Borden numbers |
 | `pipeline/08_earth_links.py` | stamps Google Earth URLs into PNG metadata + emits clickable captions | verified |
-| `pipeline/20_ab_gov_lidar_index.py` | global point-query: polygon-correct coverage + provider labels + live GeoDiscover Alberta cross-check | verified against 3 known sites (Fort Calgary=COVERED, Old Bow Fort=NEARBY/854m gap, Head-Smashed-In=NO COVERAGE) |
-| `pipeline/ab_density.json` | density sample per project (project, provider, density, centroid) | data |
-| `pipeline/ab_projects.geojson` | project footprints intersecting Alberta (curated snapshot, feeds 07) | data |
-| `pipeline/ab_all_projects_full.geojson` | all 112 projects touching Alberta, any provider, live-queried (feeds 20) | data |
-| `data/sites_ranked.json` | 28 documented sites with Borden code, density, covering tile URL | data |
-| `data/borden_alberta.geojson` | 4,020 Borden minor blocks, density-joined (1,175 covered) | data |
+| `pipeline/20_ab_gov_lidar_index.py` | global point-query: polygon-correct coverage + provider labels + live GeoDiscover Alberta cross-check | verified |
+| `pipeline/22_universal_explorer.py` | **universal 3-tier explorer** for ANY lat/lon or GeoJSON AOI: HTTP Range COPC octree streaming → HRDEM 1m COG → MRDEM-30 bare-earth fallback, Cesium globe drapes, Web 3D mesh/points, PLY & GeoTIFF | verified |
+| `pipeline/23_ghost_application_audit.py` | Ghost Application (`148.45 km²` envelope) LiDAR gap audit (nearest COPC 3.94 km E) + 4-silo multi-scale terrain/LiDAR suite | verified 2026-11-28 |
+| `server/` (`app.py`, `core.py`, `mcp_server.py`) | FastAPI v2.0 + MCP v2 server (`/v1/audit`, `/v1/explore`, `/v1/geocode`, `/v1/projects-geojson`, `/v1/presets`, `/v1/silos`) | verified |
+| `pipeline/ab_density.json` | density sample per project (project, provider, density, vintage, tile count, centroid) | data (114 projects) |
+| `pipeline/ab_projects.geojson` | project footprints intersecting Alberta (synced with full index, feeds 07) | data |
+| `pipeline/ab_all_projects_full.geojson` | all 114 projects touching Alberta (incl. `Jasper_2024`/`Jasper_2025`), live-queried | data |
+| `data/sites_ranked.json` | 29 documented sites with Borden code, density, covering tile URL | data |
+| `data/borden_alberta.geojson` | 3,960 Borden minor blocks over AB, density & count-joined (1,270 covered) | data |
 | `data/*.ply`, `data/slice_metadata.npz` | Blender-ready clouds for the forts slice | data |
 | `docs/images/` | every visual in the README; located PNGs carry GoogleEarthURL metadata | outputs |
 | `detector/` | earlier raster-DTM detector (run #1, Rocky Mountain House) — honest negative | legacy, keep |
 | `docs/` (jsx, index.html) | GitHub Pages field essay (React+Babel, no build step) | live site |
-| `index.html` (root) | dev landing page: findings gallery, sortable top-20, Cesium finder mount | verified |
+| `index.html` (root) | dev landing page: findings gallery, sortable top-20, Cesium explorer mount | verified |
 | `EmeralLake/` | Emerald Lake Lodge (Yoho, BC): LiDAR coverage audit (gap — nearest valid LiDAR 35.6 km), COP30+ESRI zoomable Blender surface via BlenderMCP socket | verified 2026-07-18 |
-| `App.tsx`, `components/`, `services/` | the CesiumJS finder app (HRDEM rasters, not point clouds) | works |
+| `App.tsx`, `components/`, `services/` | full interactive 3D CesiumJS LiDAR Explorer & Renderer (any lat/lon or GeoJSON AOI, 114-project footprints, live LRM globe drapes, inline 3D point/surface orbit) | verified |
 
 **Do not** re-derive any of this from scratch — extend it.
 
 ## 3. Environment facts (hard-won, believe them)
 
-- Python deps: `laspy[lazrs] geopandas pyogrio shapely scipy matplotlib pillow pyproj`
+- Python deps: `laspy[lazrs] geopandas pyogrio shapely scipy matplotlib pillow pyproj`,
+  plus `rasterio scikit-image requests` for `detector/` and pipeline scripts 10, 13, 14, 15.
   (pip needs `--break-system-packages` in some sandboxes).
 - The NRCan tile index shapefile is ~730 MB unzipped; **always read with a `bbox=` filter**.
 - Tile URLs follow `.../pointclouds_nuagespoints/{PROVIDER}/{Project}/{Tile}.copc.laz`;
@@ -145,8 +149,8 @@ NRCan refreshes the index — first coverage of DkPj-1 is a headline the moment 
 Vite + React ES modules, 2-space indent, semicolons, `PascalCase` components /
 `camelCase` functions. Service logic in `services/`, UI in `components/`. Root `index.html`
 must keep `<div id="root">` + `<script type="module" src="/index.tsx">` or the Cesium finder
-dies. Secrets in `.env.local` (`CESIUM_ION_TOKEN`, `GEMINI_API_KEY` legacy). No test
-framework; `npm run dev` on :3001. Conventional commits (`feat:`, `fix:`, `docs:`).
+dies. Secrets in `.env.local` (`CESIUM_ION_TOKEN`, `GEMINI_API_KEY` legacy). No JS tests;
+Python tests live in `tests/` (`python -m unittest discover -s tests -t .`). `npm run dev` on :3001. Conventional commits (`feat:`, `fix:`, `docs:`).
 
 ## 9. Known open threads (good first moves for a fresh agent)
 

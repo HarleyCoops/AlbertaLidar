@@ -2,7 +2,6 @@
 <html lang="en" class="h-full">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AlbertaLidar — Reading Culture in the Ground</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,17 +14,6 @@
       .card-img:hover { transform: scale(1.015); box-shadow: 0 0 32px rgba(0,229,255,.25); }
       .earth-chip { font-variant-numeric: tabular-nums; }
     </style>
-    <script type="importmap">
-    {
-      "imports": {
-        "react/": "https://aistudiocdn.com/react@^19.2.0/",
-        "react": "https://aistudiocdn.com/react@^19.2.0",
-        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
-        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-        "@react-google-maps/api": "https://aistudiocdn.com/@react-google-maps/api@^2.20.7"
-      }
-    }
-    </script>
   </head>
   <body class="bg-[#0d1117] text-gray-200 antialiased">
 
@@ -107,7 +95,7 @@
           <figure>
             <img src="docs/images/alberta_density_map.png" alt="Alberta LiDAR density" class="rounded-lg card-img w-full"/>
             <figcaption class="mt-3 text-sm text-gray-400">
-              104 CanElevation projects sampled by one 375-byte header each. Calgary West peaks at
+              114 CanElevation projects touching Alberta (incl. Parks Canada Jasper 2024/2025) sampled by 375-byte LAS headers. Calgary West peaks at
               80–107 pts/m²; the 2024 Frog Lake flight over the forts runs 16–23.
               Data: <a class="text-cyan-300" href="/pipeline/ab_density.json">pipeline/ab_density.json</a>
             </figcaption>
@@ -116,7 +104,7 @@
             <img src="docs/images/borden_grid_map.png" alt="Borden grid over Alberta" class="rounded-lg card-img w-full"/>
             <figcaption class="mt-3 text-sm text-gray-400">
               The Borden grid — Canada's archaeological coordinate system — built as a database:
-              4,020 minor blocks over Alberta, 1,175 with LiDAR, density-joined. Encoder verified against
+              3,960 minor blocks over Alberta, 1,270 with LiDAR, density- and project-count-joined. Encoder verified against
               DkPj-1, EdPc-1, EePf-1, FjPi-29. Data:
               <a class="text-cyan-300" href="/data/borden_alberta.geojson">data/borden_alberta.geojson</a>
             </figcaption>
@@ -167,8 +155,8 @@
     <!-- ============ 3D FINDER APP ============ -->
     <section id="finder-section" class="border-t border-gray-800">
       <div class="max-w-6xl mx-auto px-4 py-4 text-sm text-gray-400">
-        <span class="text-white font-semibold">The 3D finder.</span>
-        Click anywhere on the globe → direct NRCan download links for that spot.
+        <span class="text-white font-semibold">The Universal 3D LiDAR Explorer &amp; Renderer.</span>
+        Click anywhere on the globe, search a place or Borden code, or drop a GeoJSON AOI → audit multi-source coverage, stream COPC point clouds or bare-earth COGs, drape LRM relief onto the 3D terrain, and orbit in 3D.
       </div>
       <div id="root"></div>
     </section>
@@ -194,7 +182,7 @@
         { rank: 12, site: "Fort Vermilion I / Paint Creek House (1798)",borden: "FjOo",    density: 13.7,  project: "Lloydminster (2021)",      lat: 53.6639, lon: -110.3347 },
         { rank: 13, site: "Rocky Mountain House NHS",                   borden: "FcPr",    density: 13.1,  project: "RMH dedicated (2020)",     lat: 52.3694, lon: -114.9639 },
         { rank: 14, site: "Fort Edmonton V (Rossdale)",                 borden: "FjPj",    density: 12.8,  project: "Edmonton (2018)",          lat: 53.5305, lon: -113.5075 },
-        { rank: 15, site: "Cluny Fortified Village",                    borden: "EePf-1",  density: 11.8,  project: "Siksika First Nation (2017)", lat: 50.7735, lon: -112.9990 },
+        { rank: 15, site: "Cluny Fortified Village",                    borden: "EePf-1",  density: 11.6,  project: "Siksika First Nation (2017)", lat: 50.77425, lon: -112.83845 },
         { rank: 16, site: "Strathcona Science Park",                    borden: "FjPi-29", density: 10.4,  project: "Edmonton (2018)",          lat: 53.5580, lon: -113.3830 },
         { rank: 17, site: "Majorville Medicine Wheel (Iniskim Umaapi)", borden: "EdPc-1",  density: 8.4,   project: "Siksika First Nation (2017)", lat: 50.5852, lon: -112.4106 },
         { rank: 18, site: "Historic Dunvegan",                          borden: "GlQp",    density: 6.0,   project: "Blueberry (2015)",         lat: 55.9000, lon: -118.6167 },
@@ -248,6 +236,10 @@
           title: "Stage 1 — the raw cloud",
           cap: "6.77M returns over 600 × 500 m at 22.6 pts/m². Elevation × intensity. The forest still standing.",
           lat: 53.8667, lon: -110.7667, eye: 1200 },
+        { img: "docs/images/ghost_application_lidar_audit.png",
+          title: "Ghost Application (148.45 km²) — gap audit & multi-tier terrain synthesis",
+          cap: "Universal Explorer stress test across Twps 26–27 Rges 7–9 W5M: open CanElevation COPC ends 3.94 km east (Upper Bow River, 7.3 pts/m²); MRDEM-30 resolves valley drainage, ridges, and <5.5° staging benches.",
+          lat: 51.28322, lon: -115.07237, eye: 18000 },
       ];
 
       const gal = document.getElementById("gallery");

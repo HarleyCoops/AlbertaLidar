@@ -150,7 +150,7 @@
   "lon": -112.83845,
   "approx": true,
   "project": "Siksika_First_Nation",
-  "density": 11.8,
+  "density": 11.6,
   "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Siksika_First_Nation/pc_082I15SW14SW_20171028.copc.laz"
  },
  {
@@ -187,6 +187,17 @@
   "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Blueberry_2015/AB_ExistingLiDAR2026_20150610_NAD83CSRS_UTMZ11_1Km_E3980_N61960_CLASS.copc.laz"
  },
  {
+  "site": "Old Women's Buffalo Jump",
+  "borden": "EcPl-1",
+  "kind": "bison jump",
+  "lat": 50.4792,
+  "lon": -113.8925,
+  "approx": false,
+  "project": "Highwood_UTM12_2015",
+  "density": 5.1,
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Highwood_UTM12_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ12_1km_E2940_N55950_CLASS.copc.laz"
+ },
+ {
   "site": "Okotoks Erratic (Big Rock)",
   "borden": "EePm-?",
   "kind": "glacial erratic, rock art",
@@ -196,17 +207,6 @@
   "project": "Elbow_River_UTM11_2015",
   "density": 4.7,
   "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Elbow_River_UTM11_2015/pc_082J09NE32NW_20150416.copc.laz"
- },
- {
-  "site": "Old Women's Buffalo Jump",
-  "borden": "EcPl-1",
-  "kind": "bison jump",
-  "lat": 50.417,
-  "lon": -113.65,
-  "approx": true,
-  "project": "Highwood_UTM12_2015",
-  "density": 4.6,
-  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Highwood_UTM12_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ12_1km_E3110_N55880_CLASS.copc.laz"
  },
  {
   "site": "Fort Chipewyan (NWC 1788)",
@@ -306,12 +306,15 @@
   "lat": 51.1427778,
   "lon": -114.9961111,
   "approx": true,
-  "coordinate_role": "Old Fort Creek mouth search anchor",
-  "historic_observation": [51.15, -115.072778],
-  "lidar_target_status": "rejected campground false positive",
-  "closest_modern_campsite": "Stoney Park F1",
   "project": "Upper_Bow_River",
   "density": 16.0,
-  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O02NW08NW_20151005.copc.laz"
+  "tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O02NW08NW_20151005.copc.laz",
+  "coordinate_role": "Old Fort Creek mouth search anchor",
+  "historic_observation": [
+   51.15,
+   -115.072778
+  ],
+  "lidar_target_status": "rejected campground false positive",
+  "closest_modern_campsite": "Stoney Park F1"
  }
 ]

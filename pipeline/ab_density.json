@@ -2,729 +2,1255 @@
  {
   "project": "Calgary_West_utm11_2020",
   "provider": "NRCAN",
-  "density": 80.3,
-  "cx": -114.20388827777693,
-  "cy": 51.14109727004945
- },
- {
-  "project": "Athabasca_2018",
-  "provider": "AB",
-  "density": 48.7,
-  "cx": -113.29687619268266,
-  "cy": 54.72533268309943
+  "density": 80.1,
+  "points_per_tile": 80092985,
+  "tiles_in_bbox": 2618,
+  "year": 2020,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_West_utm11_2020/AB_Calgary2020_20201001_NAD83CSRS_UTM11_1km_E6970_N56780_CLASS.copc.laz",
+  "cx": -114.20389,
+  "cy": 51.1411
  },
  {
   "project": "North_Fort_McMurray_UTM12_2022",
   "provider": "NRCAN",
-  "density": 37.1,
-  "cx": -111.82257833588366,
-  "cy": 57.45863914164828
+  "density": 47.5,
+  "points_per_tile": 47472779,
+  "tiles_in_bbox": 5449,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/North_Fort_McMurray_UTM12_2022/AB_ExistingLiDAR2025_20220815_NAD83CSRS_UTMZ12_1km_E4490_N63810_CLASS.copc.laz",
+  "cx": -111.82258,
+  "cy": 57.45864
  },
  {
   "project": "South_Fort_McMurray_UTM12_2022",
   "provider": "NRCAN",
-  "density": 32.6,
-  "cx": -111.21267987113673,
-  "cy": 55.90565501680811
+  "density": 42.3,
+  "points_per_tile": 42260539,
+  "tiles_in_bbox": 7852,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/South_Fort_McMurray_UTM12_2022/AB_ExistingLiDAR2025_20220815_NAD83CSRS_UTMZ12_1km_E4850_N62120_CLASS.copc.laz",
+  "cx": -111.21268,
+  "cy": 55.90566
  },
  {
-  "project": "Lethbridge_2019",
+  "project": "Athabasca_2018",
+  "provider": "AB",
+  "density": 35.0,
+  "points_per_tile": 43735157,
+  "tiles_in_bbox": 76,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Athabasca_2018/pc_083I11NW35SE_20181010.copc.laz",
+  "cx": -113.29688,
+  "cy": 54.72533
+ },
+ {
+  "project": "FHIMP_PICAI_BC_South_East_UTM11_2023",
   "provider": "NRCAN",
+  "density": 34.6,
+  "points_per_tile": 34619830,
+  "tiles_in_bbox": 1474,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/FHIMP_PICAI_BC_South_East_UTM11_2023/BC_SouthernBCSE_20230712_NAD83_CSRS_UTM11_1km_E6390_N54580_CLASS.copc.laz",
+  "cx": -115.21593,
+  "cy": 49.59853
+ },
+ {
+  "project": "Pincher_Creek_2018",
+  "provider": "AB",
   "density": 30.7,
-  "cx": -112.80664120432874,
-  "cy": 49.68854026959087
+  "points_per_tile": 43676587,
+  "tiles_in_bbox": 52,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Pincher_Creek_2018/pc_082H05NW42SE_20181026.copc.laz",
+  "cx": -113.94591,
+  "cy": 49.49119
  },
  {
-  "project": "Oil_Sands_2017_2",
-  "provider": "NRCAN",
-  "density": 30.6,
-  "cx": -111.32148200697088,
-  "cy": 57.05868106012735
- },
- {
-  "project": "Lac_la_Biche_2022",
-  "provider": "NRCAN",
+  "project": "Riverine_Floodplain_UTM11_2019",
+  "provider": "BC",
   "density": 30.1,
-  "cx": -111.67289655100811,
-  "cy": 55.14099157449504
+  "points_per_tile": 75713563,
+  "tiles_in_bbox": 682,
+  "year": 2019,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/BC/Riverine_Floodplain_UTM11_2019/bc_082l090_4_3_3_xyes_8_utm11_2019.copc.laz",
+  "cx": -119.33414,
+  "cy": 51.02256
  },
  {
   "project": "Athabasca_Clearwater_UTM12_2022",
   "provider": "NRCAN",
-  "density": 26.5,
-  "cx": -111.88953346325737,
-  "cy": 56.48572388501145
+  "density": 28.0,
+  "points_per_tile": 27966716,
+  "tiles_in_bbox": 9794,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Athabasca_Clearwater_UTM12_2022/AB_ExistingLiDAR2025_20220815_NAD83CSRS_UTMZ12_1km_E4390_N62210_CLASS.copc.laz",
+  "cx": -111.88953,
+  "cy": 56.48572
  },
  {
-  "project": "Negus_Road_2023",
+  "project": "Lethbridge_2019",
   "provider": "NRCAN",
-  "density": 23.3,
-  "cx": -117.69164306513919,
-  "cy": 54.10575004804783
+  "density": 27.9,
+  "points_per_tile": 27912634,
+  "tiles_in_bbox": 430,
+  "year": 2019,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Lethbridge_2019/AB_Lethbridge2019_20190609_NAD83CSRS_UTM12_1km_E3730_N54990_CLASS.copc.laz",
+  "cx": -112.80664,
+  "cy": 49.68854
+ },
+ {
+  "project": "Jasper_Park_2019_2",
+  "provider": "NRCAN",
+  "density": 27.6,
+  "points_per_tile": 27560209,
+  "tiles_in_bbox": 2814,
+  "year": 2019,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Jasper_Park_2019_2/AB_Jasper_20190815_NAD83CSRS_UTMZ11_1km_E4330_N58870_CQL1_CLASS.copc.laz",
+  "cx": -117.99521,
+  "cy": 53.05397
+ },
+ {
+  "project": "Shuswap_TB_2023",
+  "provider": "BC",
+  "density": 27.4,
+  "points_per_tile": 4554980,
+  "tiles_in_bbox": 839,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/BC/Shuswap_TB_2023/SHUS_00420.copc.laz",
+  "cx": -119.0401,
+  "cy": 50.62537
+ },
+ {
+  "project": "Lac_la_Biche_2022",
+  "provider": "NRCAN",
+  "density": 26.7,
+  "points_per_tile": 26715613,
+  "tiles_in_bbox": 2868,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Lac_la_Biche_2022/AB_ExistingLiDAR2026_20220812_NAD83CSRS_UTMZ12_1Km_E4570_N60770_CLASS.copc.laz",
+  "cx": -111.6729,
+  "cy": 55.14099
+ },
+ {
+  "project": "Kinuso_2023",
+  "provider": "AB",
+  "density": 25.8,
+  "points_per_tile": 32213521,
+  "tiles_in_bbox": 132,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Kinuso_2023/pc_083O06SW27SE_20231111.copc.laz",
+  "cx": -115.40108,
+  "cy": 55.34184
+ },
+ {
+  "project": "Hinton_UTM11_2021",
+  "provider": "AB",
+  "density": 25.3,
+  "points_per_tile": 31164107,
+  "tiles_in_bbox": 172,
+  "year": 2021,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Hinton_UTM11_2021/pc_083F05NW01SE_20210530.copc.laz",
+  "cx": -117.59921,
+  "cy": 53.40043
  },
  {
   "project": "Fort_MacLeod_2018",
   "provider": "AB",
   "density": 23.0,
-  "cx": -113.4087160940988,
-  "cy": 49.74067929703805
- },
- {
-  "project": "Pinto_Creek_Canyon_2023",
-  "provider": "NRCAN",
-  "density": 23.0,
-  "cx": -117.6068417350295,
-  "cy": 53.89580474844852
- },
- {
-  "project": "PaddlePrairie_2023",
-  "provider": "AB",
-  "density": 22.3,
-  "cx": -117.49316815278152,
-  "cy": 57.9370819650837
- },
- {
-  "project": "Ponoka_2023",
-  "provider": "AB",
-  "density": 22.2,
-  "cx": -113.58490194194243,
-  "cy": 52.67890808915891
- },
- {
-  "project": "Pincher_Creek_2018",
-  "provider": "AB",
-  "density": 21.2,
-  "cx": -113.94591396062663,
-  "cy": 49.49118669081899
+  "points_per_tile": 32111828,
+  "tiles_in_bbox": 76,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Fort_MacLeod_2018/pc_082H11NW44SE_20181026.copc.laz",
+  "cx": -113.40872,
+  "cy": 49.74068
  },
  {
   "project": "Watino_2023",
   "provider": "AB",
-  "density": 20.7,
-  "cx": -117.64059880798698,
-  "cy": 55.71876095837211
+  "density": 23.0,
+  "points_per_tile": 27602680,
+  "tiles_in_bbox": 92,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Watino_2023/pc_083N12NE36SE_20231010.copc.laz",
+  "cx": -117.6406,
+  "cy": 55.71876
  },
  {
-  "project": "Priddis",
+  "project": "PaddlePrairie_2023",
   "provider": "AB",
-  "density": 19.8,
-  "cx": -114.37500985830017,
-  "cy": 50.89136393854667
+  "density": 21.7,
+  "points_per_tile": 24549373,
+  "tiles_in_bbox": 100,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/PaddlePrairie_2023/pc_084F14NW22SE_20231009.copc.laz",
+  "cx": -117.49317,
+  "cy": 57.93708
  },
  {
-  "project": "Frog_Lake_2024",
+  "project": "Pinto_Creek_Canyon_2023",
   "provider": "NRCAN",
-  "density": 19.6,
-  "cx": -110.52813180410385,
-  "cy": 53.79912484146772
+  "density": 20.4,
+  "points_per_tile": 20409993,
+  "tiles_in_bbox": 2660,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Pinto_Creek_Canyon_2023/AB_ExistingLiDAR2026_20230829_NAD83CSRS_UTMZ11_1Km_E4600_N59780_CLASS.copc.laz",
+  "cx": -117.60684,
+  "cy": 53.8958
  },
  {
-  "project": "Manning_2023",
-  "provider": "AB",
+  "project": "Fox_Creek_2017",
+  "provider": "NRCAN",
+  "density": 18.8,
+  "points_per_tile": 18809697,
+  "tiles_in_bbox": 1974,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Fox_Creek_2017/AB_ExistingLiDAR2026_20170929_NAD83CSRS_UTMZ11_1Km_E5020_N60260_CLASS.copc.laz",
+  "cx": -116.9757,
+  "cy": 54.51505
+ },
+ {
+  "project": "Riverine_Floodplain_UTM10_2019",
+  "provider": "BC",
   "density": 18.7,
-  "cx": -117.61981768153363,
-  "cy": 56.92534602015893
+  "points_per_tile": 50005108,
+  "tiles_in_bbox": 58,
+  "year": 2019,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/BC/Riverine_Floodplain_UTM10_2019/bc_092h040_3_2_2_xyes_8_utm10_2019.copc.laz",
+  "cx": -122.81237,
+  "cy": 53.47945
  },
  {
   "project": "Cardston_2018",
   "provider": "AB",
   "density": 18.6,
-  "cx": -113.31249976256142,
-  "cy": 49.18749995066969
+  "points_per_tile": 25960166,
+  "tiles_in_bbox": 40,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Cardston_2018/pc_082H03NW30NE_20181103.copc.laz",
+  "cx": -113.3125,
+  "cy": 49.1875
  },
  {
-  "project": "Fox_Creek_2017",
+  "project": "Ponoka_2023",
+  "provider": "AB",
+  "density": 18.4,
+  "points_per_tile": 25026153,
+  "tiles_in_bbox": 92,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Ponoka_2023/pc_083A12NE19SE_20231019.copc.laz",
+  "cx": -113.5849,
+  "cy": 52.67891
+ },
+ {
+  "project": "Oil_Sands_2017_2",
   "provider": "NRCAN",
-  "density": 17.8,
-  "cx": -116.97570040904256,
-  "cy": 54.5150537791525
- },
- {
-  "project": "St_Albert_UTM12_2018",
-  "provider": "AB",
-  "density": 16.6,
-  "cx": -113.65572105189183,
-  "cy": 53.63541041989311
- },
- {
-  "project": "Kinuso_2023",
-  "provider": "AB",
-  "density": 16.6,
-  "cx": -115.40107635857466,
-  "cy": 55.3418379083635
- },
- {
-  "project": "Camrose_2018",
-  "provider": "AB",
-  "density": 16.5,
-  "cx": -112.84722148536133,
-  "cy": 53.01504507652898
+  "density": 18.2,
+  "points_per_tile": 18234520,
+  "tiles_in_bbox": 5090,
+  "year": 2017,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Oil_Sands_2017_2/AB_OilSandsRegion_20170606_NAD83CSRS_UTMZ12_1km_E4330_N63020_CLASS.copc.laz",
+  "cx": -111.32148,
+  "cy": 57.05868
  },
  {
   "project": "GrandePrairie_2023",
   "provider": "AB",
-  "density": 16.4,
-  "cx": -118.77184009535199,
-  "cy": 55.17135218177275
+  "density": 17.8,
+  "points_per_tile": 22473208,
+  "tiles_in_bbox": 160,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/GrandePrairie_2023/pc_083M02NW29NE_20231016.copc.laz",
+  "cx": -118.77184,
+  "cy": 55.17135
  },
  {
-  "project": "Markerville_UTM11_2022",
+  "project": "Negus_Road_2023",
+  "provider": "NRCAN",
+  "density": 16.9,
+  "points_per_tile": 16855450,
+  "tiles_in_bbox": 700,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Negus_Road_2023/AB_ExistingLiDAR2026_20230829_NAD83CSRS_UTMZ11_1Km_E4500_N59950_CLASS.copc.laz",
+  "cx": -117.69164,
+  "cy": 54.10575
+ },
+ {
+  "project": "Jasper_2024",
+  "provider": "PC",
+  "density": 16.7,
+  "points_per_tile": 11852787,
+  "tiles_in_bbox": 380,
+  "year": 2024,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/PC/Jasper_2024/435000_5838000_merge.copc.laz",
+  "cx": -117.96268,
+  "cy": 52.7732
+ },
+ {
+  "project": "Sangudo_UTM11_2020",
   "provider": "AB",
-  "density": 16.3,
-  "cx": -114.15725085678824,
-  "cy": 52.069011217468024
+  "density": 16.2,
+  "points_per_tile": 20514023,
+  "tiles_in_bbox": 32,
+  "year": 2020,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Sangudo_UTM11_2020/pc_083G15NW12NE_20201005.copc.laz",
+  "cx": -114.91406,
+  "cy": 53.88802
  },
  {
-  "project": "Millet_2023",
+  "project": "Camrose_2018",
+  "provider": "AB",
+  "density": 16.2,
+  "points_per_tile": 20598567,
+  "tiles_in_bbox": 72,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Camrose_2018/pc_083H02SW12NE_20181025.copc.laz",
+  "cx": -112.84722,
+  "cy": 53.01505
+ },
+ {
+  "project": "Manning_2023",
   "provider": "AB",
   "density": 16.1,
-  "cx": -113.4531364771348,
-  "cy": 53.07291064980749
+  "points_per_tile": 18801072,
+  "tiles_in_bbox": 96,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Manning_2023/pc_084C13NE20NE_20231008.copc.laz",
+  "cx": -117.61982,
+  "cy": 56.92535
+ },
+ {
+  "project": "Markerville_UTM12_2022",
+  "provider": "AB",
+  "density": 16.0,
+  "points_per_tile": 29699012,
+  "tiles_in_bbox": 96,
+  "year": 2022,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Markerville_UTM12_2022/pc_083A04NW37NE_20220913.copc.laz",
+  "cx": -113.94394,
+  "cy": 52.13804
  },
  {
   "project": "Lamont_2023",
   "provider": "AB",
   "density": 16.0,
-  "cx": -112.77950666958094,
-  "cy": 53.7627296209497
+  "points_per_tile": 20801585,
+  "tiles_in_bbox": 36,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Lamont_2023/pc_083H15SW02SE_20231018.copc.laz",
+  "cx": -112.77951,
+  "cy": 53.76273
+ },
+ {
+  "project": "St_Albert_UTM12_2018",
+  "provider": "AB",
+  "density": 15.8,
+  "points_per_tile": 20279799,
+  "tiles_in_bbox": 116,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/St_Albert_UTM12_2018/pc_083H12NE34SE_20181005.copc.laz",
+  "cx": -113.65572,
+  "cy": 53.63541
+ },
+ {
+  "project": "Rocky_Mountain_House_2017",
+  "provider": "NRCAN",
+  "density": 15.8,
+  "points_per_tile": 15841088,
+  "tiles_in_bbox": 770,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Rocky_Mountain_House_2017/AB_ExistingLiDAR2026_20171019_NAD83CSRS_UTMZ11_1Km_E6460_N58150_CLASS.copc.laz",
+  "cx": -114.86921,
+  "cy": 52.37598
+ },
+ {
+  "project": "Jasper_2025",
+  "provider": "PC",
+  "density": 15.8,
+  "points_per_tile": 7353696,
+  "tiles_in_bbox": 52,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/PC/Jasper_2025/429000_5865000_2025_merge.copc.laz",
+  "cx": -118.03116,
+  "cy": 52.86683
+ },
+ {
+  "project": "Stettler_2022",
+  "provider": "AB",
+  "density": 15.6,
+  "points_per_tile": 28042485,
+  "tiles_in_bbox": 140,
+  "year": 2022,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Stettler_2022/pc_083A07SE27SE_20220913.copc.laz",
+  "cx": -112.70835,
+  "cy": 52.33531
+ },
+ {
+  "project": "Frog_Lake_2024",
+  "provider": "NRCAN",
+  "density": 15.6,
+  "points_per_tile": 15554615,
+  "tiles_in_bbox": 1500,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Frog_Lake_2024/AB_ExistingLiDAR2026_20241015_NAD83CSRS_UTMZ12_1Km_E5310_N59530_CLASS.copc.laz",
+  "cx": -110.52813,
+  "cy": 53.79912
+ },
+ {
+  "project": "Millet_2023",
+  "provider": "AB",
+  "density": 15.5,
+  "points_per_tile": 20850864,
+  "tiles_in_bbox": 100,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Millet_2023/pc_083H03SW26SE_20231021.copc.laz",
+  "cx": -113.45314,
+  "cy": 53.07291
  },
  {
   "project": "Lacombe_2023",
   "provider": "AB",
-  "density": 15.8,
-  "cx": -113.70312318017235,
-  "cy": 52.48958228094778
- },
- {
-  "project": "StandOff_UTM12_2020",
-  "provider": "AB",
-  "density": 15.7,
-  "cx": -113.32968749622007,
-  "cy": 49.45729272604237
- },
- {
-  "project": "Lloydminster_South_2024",
-  "provider": "NRCAN",
-  "density": 15.2,
-  "cx": -110.10625825132023,
-  "cy": 53.042253410434874
- },
- {
-  "project": "Hinton_UTM11_2021",
-  "provider": "AB",
-  "density": 15.1,
-  "cx": -117.59921290687545,
-  "cy": 53.40043157681966
- },
- {
-  "project": "Vegreville_2022",
-  "provider": "AB",
-  "density": 15.0,
-  "cx": -112.05301254625435,
-  "cy": 53.510411997247225
- },
- {
-  "project": "Calgary_East_utm12_2020",
-  "provider": "NRCAN",
-  "density": 14.5,
-  "cx": -113.83600268677219,
-  "cy": 51.14064078926134
+  "density": 14.6,
+  "points_per_tile": 20005974,
+  "tiles_in_bbox": 116,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Lacombe_2023/pc_083A05NW32SE_20231019.copc.laz",
+  "cx": -113.70312,
+  "cy": 52.48958
  },
  {
   "project": "Rochester_UTM12_2020",
   "provider": "AB",
   "density": 14.5,
-  "cx": -113.45309660209111,
-  "cy": 54.37496668258955
+  "points_per_tile": 18233314,
+  "tiles_in_bbox": 48,
+  "year": 2020,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Rochester_UTM12_2020/pc_083I06SW38NE_20201007.copc.laz",
+  "cx": -113.4531,
+  "cy": 54.37497
  },
  {
-  "project": "Sangudo_UTM11_2020",
+  "project": "StandOff_UTM12_2020",
   "provider": "AB",
   "density": 14.4,
-  "cx": -114.91406173937904,
-  "cy": 53.88801805392113
+  "points_per_tile": 20100071,
+  "tiles_in_bbox": 80,
+  "year": 2020,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/StandOff_UTM12_2020/pc_082H06NW34NE_20201003.copc.laz",
+  "cx": -113.32969,
+  "cy": 49.45729
  },
  {
-  "project": "Stettler_2022",
-  "provider": "AB",
-  "density": 14.4,
-  "cx": -112.70834820496995,
-  "cy": 52.33531329233096
+  "project": "Calgary_East_utm12_2020",
+  "provider": "NRCAN",
+  "density": 14.3,
+  "points_per_tile": 14283324,
+  "tiles_in_bbox": 1928,
+  "year": 2020,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Calgary_East_utm12_2020/AB_Calgary2020_20200515_NAD83CSRS_UTM12_1km_E3080_N56910_CLASS.copc.laz",
+  "cx": -113.836,
+  "cy": 51.14064
  },
  {
-  "project": "Fort_McMurray",
+  "project": "Vegreville_2022",
   "provider": "AB",
-  "density": 14.2,
-  "cx": -111.36164371984721,
-  "cy": 56.71913295468155
+  "density": 14.3,
+  "points_per_tile": 24764538,
+  "tiles_in_bbox": 104,
+  "year": 2022,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Vegreville_2022/pc_083H09SE01NE_20220914.copc.laz",
+  "cx": -112.05301,
+  "cy": 53.51041
+ },
+ {
+  "project": "Lloydminster_2021",
+  "provider": "NRCAN",
+  "density": 14.1,
+  "points_per_tile": 14116995,
+  "tiles_in_bbox": 2829,
+  "year": 2021,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Lloydminster_2021/AB_Lloydminster2021_20211028_NAD83_CSRS_UTM12_1km_E5320_N59420_CLASS.copc.laz",
+  "cx": -109.73531,
+  "cy": 53.39051
  },
  {
   "project": "MartenBeach_UTM11_2020",
   "provider": "AB",
   "density": 14.1,
-  "cx": -114.90246019923946,
-  "cy": 55.50239216318684
+  "points_per_tile": 17155749,
+  "tiles_in_bbox": 16,
+  "year": 2020,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/MartenBeach_UTM11_2020/pc_083O10SW05NE_20201007.copc.laz",
+  "cx": -114.90246,
+  "cy": 55.50239
  },
  {
-  "project": "Markerville_UTM12_2022",
+  "project": "Markerville_UTM11_2022",
   "provider": "AB",
-  "density": 13.9,
-  "cx": -113.94393972704556,
-  "cy": 52.138043350435844
+  "density": 13.6,
+  "points_per_tile": 25489208,
+  "tiles_in_bbox": 228,
+  "year": 2022,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Markerville_UTM11_2022/pc_083B01SE14SE_20220914.copc.laz",
+  "cx": -114.15725,
+  "cy": 52.06901
  },
  {
-  "project": "Rocky_Mountain_House_2017",
+  "project": "Lloydminster_South_2024",
   "provider": "NRCAN",
-  "density": 13.4,
-  "cx": -114.86920822524858,
-  "cy": 52.375983745509714
- },
- {
-  "project": "Grovedale_2017",
-  "provider": "NRCAN",
-  "density": 13.1,
-  "cx": -118.80508623598321,
-  "cy": 54.84403089574302
+  "density": 13.0,
+  "points_per_tile": 12965283,
+  "tiles_in_bbox": 4238,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Lloydminster_South_2024/AB_ExistingLiDAR2026_20241019_NAD83CSRS_UTMZ12_1Km_E5320_N58880_CLASS.copc.laz",
+  "cx": -110.10626,
+  "cy": 53.04225
  },
  {
   "project": "RockyMountainHouse_UTM11_2020",
   "provider": "AB",
-  "density": 13.0,
-  "cx": -114.96352246795503,
-  "cy": 52.373481567499624
- },
- {
-  "project": "Edmonton_2018",
-  "provider": "NRCAN",
-  "density": 12.9,
-  "cx": -113.25293102958965,
-  "cy": 53.504789387465685
- },
- {
-  "project": "Fort_Chipewan_2020",
-  "provider": "NRCAN",
   "density": 12.5,
-  "cx": -110.99003261172386,
-  "cy": 59.119677699511115
+  "points_per_tile": 16350447,
+  "tiles_in_bbox": 84,
+  "year": 2020,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/RockyMountainHouse_UTM11_2020/pc_083B07NW22SE_20201010.copc.laz",
+  "cx": -114.96352,
+  "cy": 52.37348
  },
  {
-  "project": "Lloydminster_2021",
+  "project": "Upper_Red_Deer",
+  "provider": "AB",
+  "density": 12.1,
+  "points_per_tile": 16040126,
+  "tiles_in_bbox": 448,
+  "year": 2017,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Red_Deer/pc_082O15SE46NE_20171018.copc.laz",
+  "cx": -114.54995,
+  "cy": 51.88504
+ },
+ {
+  "project": "Fort_Vermilion_2018",
+  "provider": "AB",
+  "density": 12.0,
+  "points_per_tile": 13227014,
+  "tiles_in_bbox": 196,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Fort_Vermilion_2018/pc_084J05NW44SE_20181008.copc.laz",
+  "cx": -116.01053,
+  "cy": 58.42283
+ },
+ {
+  "project": "TideLake_2022",
+  "provider": "AB",
+  "density": 12.0,
+  "points_per_tile": 16145454,
+  "tiles_in_bbox": 4336,
+  "year": 2022,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/TideLake_2022/pc_072L11NW08NE_20221015.copc.laz",
+  "cx": -111.33067,
+  "cy": 50.53948
+ },
+ {
+  "project": "Fort_McMurray",
+  "provider": "AB",
+  "density": 11.7,
+  "points_per_tile": 13367796,
+  "tiles_in_bbox": 220,
+  "year": 2016,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Fort_McMurray/pc_074D11NW34SE_20161008.copc.laz",
+  "cx": -111.36164,
+  "cy": 56.71913
+ },
+ {
+  "project": "Grovedale_2017",
   "provider": "NRCAN",
-  "density": 11.6,
-  "cx": -109.73531316097272,
-  "cy": 53.3905138766748
+  "density": 11.7,
+  "points_per_tile": 11659503,
+  "tiles_in_bbox": 792,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Grovedale_2017/AB_ExistingLiDAR2026_20170618_NAD83CSRS_UTMZ11_1Km_E3830_N60950_CLASS.copc.laz",
+  "cx": -118.80509,
+  "cy": 54.84403
  },
  {
   "project": "MilkRiver_UTM12_2021",
   "provider": "AB",
   "density": 11.6,
-  "cx": -112.0937393524679,
-  "cy": 49.13541927790203
+  "points_per_tile": 15748478,
+  "tiles_in_bbox": 48,
+  "year": 2021,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/MilkRiver_UTM12_2021/pc_082H01NE14NE_20210421.copc.laz",
+  "cx": -112.09374,
+  "cy": 49.13542
  },
  {
-  "project": "Upper_Red_Deer",
-  "provider": "AB",
-  "density": 11.4,
-  "cx": -114.54995232094807,
-  "cy": 51.88504060562871
+  "project": "FHIMP_PICAI_SK_BuffaloNarrowsBeaverRiver_2023",
+  "provider": "NRCAN",
+  "density": 10.9,
+  "points_per_tile": 1018044,
+  "tiles_in_bbox": 4,
+  "year": 2023,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/FHIMP_PICAI_SK_BuffaloNarrowsBeaverRiver_2023/SK_5000072811_20230529_NAD83CSRS_UTM12_1km_E5640_N60145_CLASS.copc.laz",
+  "cx": -108.61983,
+  "cy": 54.55231
+ },
+ {
+  "project": "FHIMP_PICAI_SK_MultipleAreas_UTM12_2022",
+  "provider": "NRCAN",
+  "density": 10.8,
+  "points_per_tile": 3224758,
+  "tiles_in_bbox": 37,
+  "year": 2022,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/FHIMP_PICAI_SK_MultipleAreas_UTM12_2022/SK_FHIMP_Multiple_Areas_20221030_NAD83CSRS_UTM12N_1km_E5688_N56448_CLASS.copc.laz",
+  "cx": -108.7624,
+  "cy": 52.37341
  },
  {
   "project": "Fort_McMurray_2018",
   "provider": "NRCAN",
   "density": 10.8,
-  "cx": -111.33467059381829,
-  "cy": 56.69504464246082
- },
- {
-  "project": "Siksika_First_Nation",
-  "provider": "AB",
-  "density": 10.8,
-  "cx": -112.90243733745052,
-  "cy": 50.731005506419486
- },
- {
-  "project": "Jasper_Park_2019_2",
-  "provider": "NRCAN",
-  "density": 10.5,
-  "cx": -117.9952105563108,
-  "cy": 53.05397050357543
- },
- {
-  "project": "Red_Deer_2019",
-  "provider": "NRCAN",
-  "density": 10.5,
-  "cx": -113.81470998696251,
-  "cy": 52.28077748634984
- },
- {
-  "project": "Slave_Lake_2018",
-  "provider": "AB",
-  "density": 9.4,
-  "cx": -114.73096591532276,
-  "cy": 55.27990198521973
- },
- {
-  "project": "Peace_Athabasca_2019",
-  "provider": "NRCAN",
-  "density": 8.9,
-  "cx": -111.823964331486,
-  "cy": 58.60406997588144
- },
- {
-  "project": "Medicine_Hat",
-  "provider": "AB",
-  "density": 8.7,
-  "cx": -110.6796887950877,
-  "cy": 50.03980405067109
- },
- {
-  "project": "Edmonton",
-  "provider": "AB",
-  "density": 8.6,
-  "cx": -113.3605793926028,
-  "cy": 53.62063911703911
- },
- {
-  "project": "Cutbank_2015",
-  "provider": "NRCAN",
-  "density": 8.6,
-  "cx": -118.73429242878392,
-  "cy": 54.75178919684376
- },
- {
-  "project": "Fort_Vermilion_2018",
-  "provider": "AB",
-  "density": 8.2,
-  "cx": -116.01053262545008,
-  "cy": 58.42282886142386
- },
- {
-  "project": "Red_Deer",
-  "provider": "AB",
-  "density": 8.0,
-  "cx": -113.79119414974258,
-  "cy": 52.247475507901605
- },
- {
-  "project": "Drumheller",
-  "provider": "AB",
-  "density": 7.6,
-  "cx": -112.61908569421033,
-  "cy": 51.40416231249655
- },
- {
-  "project": "Elbow_River_UTM11_2015",
-  "provider": "AB",
-  "density": 7.4,
-  "cx": -114.24977330357065,
-  "cy": 50.721768026417
- },
- {
-  "project": "BuffaloLake_2022",
-  "provider": "AB",
-  "density": 7.3,
-  "cx": -112.99965319798945,
-  "cy": 52.340617780286
- },
- {
-  "project": "Big_Horn_South_2015",
-  "provider": "NRCAN",
-  "density": 7.3,
-  "cx": -118.24627893030149,
-  "cy": 53.82980436514503
- },
- {
-  "project": "Bow_River_South",
-  "provider": "AB",
-  "density": 7.1,
-  "cx": -113.87960247901671,
-  "cy": 50.848643858505014
- },
- {
-  "project": "Wildhay_Glacial_Cascades_2014",
-  "provider": "NRCAN",
-  "density": 7.1,
-  "cx": -117.68800119246407,
-  "cy": 53.514659342619765
- },
- {
-  "project": "TideLake_2022",
-  "provider": "AB",
-  "density": 6.9,
-  "cx": -111.33067270409893,
-  "cy": 50.53948118438314
- },
- {
-  "project": "Sundance_Provincial_Park_2014",
-  "provider": "NRCAN",
-  "density": 6.6,
-  "cx": -116.84893564654662,
-  "cy": 53.76227959646151
- },
- {
-  "project": "Long_Lake_2014",
-  "provider": "NRCAN",
-  "density": 6.5,
-  "cx": -117.75650202510936,
-  "cy": 54.813980745350726
- },
- {
-  "project": "Falher_2014",
-  "provider": "NRCAN",
-  "density": 6.4,
-  "cx": -117.6409628624223,
-  "cy": 55.55282247560425
- },
- {
-  "project": "Peace_River",
-  "provider": "AB",
-  "density": 6.2,
-  "cx": -117.37817979733558,
-  "cy": 56.19343562337027
- },
- {
-  "project": "Bilby_UTM11_2015",
-  "provider": "NRCAN",
-  "density": 6.0,
-  "cx": -114.16738850261666,
-  "cy": 53.74051517475338
- },
- {
-  "project": "Wildhay_2014",
-  "provider": "NRCAN",
-  "density": 6.0,
-  "cx": -117.08242454066533,
-  "cy": 54.22068273307007
- },
- {
-  "project": "Big_Horn_2015",
-  "provider": "NRCAN",
-  "density": 5.8,
-  "cx": -118.19848249479628,
-  "cy": 54.17050110457096
+  "points_per_tile": 10845354,
+  "tiles_in_bbox": 621,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Fort_McMurray_2018/AB_FortMcMurray2018_20180517_NAD83CSRS_UTMZ12_1km_E4780_N62830_CQL1_CLASS.copc.laz",
+  "cx": -111.33467,
+  "cy": 56.69504
  },
  {
   "project": "Upper_Bow_River",
   "provider": "AB",
-  "density": 5.6,
-  "cx": -114.86621503934526,
-  "cy": 51.14925156888179
+  "density": 10.6,
+  "points_per_tile": 14210577,
+  "tiles_in_bbox": 553,
+  "year": 2015,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O02NW20NW_20151011.copc.laz",
+  "cx": -114.86622,
+  "cy": 51.14925
  },
  {
-  "project": "Bonanza_2015",
-  "provider": "NRCAN",
-  "density": 5.4,
-  "cx": -119.2030556165819,
-  "cy": 56.16604087188318
- },
- {
-  "project": "Elbow_River",
+  "project": "Edmonton",
   "provider": "AB",
-  "density": 5.3,
-  "cx": -114.3523354710813,
-  "cy": 51.00167438662989
+  "density": 10.4,
+  "points_per_tile": 13345517,
+  "tiles_in_bbox": 472,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Edmonton/pc_083H11SW21NE_20180505.copc.laz",
+  "cx": -113.36058,
+  "cy": 53.62064
  },
  {
-  "project": "Highwood_UTM12_2015",
+  "project": "Edmonton_2018",
   "provider": "NRCAN",
-  "density": 5.1,
-  "cx": -113.6093371040505,
-  "cy": 50.46632880991777
+  "density": 10.2,
+  "points_per_tile": 10213516,
+  "tiles_in_bbox": 5080,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Edmonton_2018/AB_Edmonton2018_20180506_NAD83CSRS_UTMZ12_1km_E3520_N59370_CLASS.copc.laz",
+  "cx": -113.25293,
+  "cy": 53.50479
+ },
+ {
+  "project": "Peace_Athabasca_2019",
+  "provider": "NRCAN",
+  "density": 10.2,
+  "points_per_tile": 10162999,
+  "tiles_in_bbox": 4401,
+  "year": 2019,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Peace_Athabasca_2019/AB_Athabasca_20190824_NAD83CSRS_UTMZ12_1KM_E4490_N65280_CQL1_CLASS.copc.laz",
+  "cx": -111.82396,
+  "cy": 58.60407
+ },
+ {
+  "project": "Siksika_First_Nation",
+  "provider": "AB",
+  "density": 10.2,
+  "points_per_tile": 13772205,
+  "tiles_in_bbox": 816,
+  "year": 2017,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Siksika_First_Nation/pc_082I14SE13NE_20171028.copc.laz",
+  "cx": -112.90244,
+  "cy": 50.73101
+ },
+ {
+  "project": "Priddis",
+  "provider": "AB",
+  "density": 10.2,
+  "points_per_tile": 13973085,
+  "tiles_in_bbox": 112,
+  "year": 2017,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Priddis/pc_082J16NW17NE_20171020.copc.laz",
+  "cx": -114.37501,
+  "cy": 50.89136
+ },
+ {
+  "project": "BuffaloLake_2022",
+  "provider": "AB",
+  "density": 9.6,
+  "points_per_tile": 17455961,
+  "tiles_in_bbox": 4540,
+  "year": 2022,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/BuffaloLake_2022/pc_083A06SE14SE_20221002.copc.laz",
+  "cx": -112.99965,
+  "cy": 52.34062
+ },
+ {
+  "project": "Bow_River_South",
+  "provider": "AB",
+  "density": 9.6,
+  "points_per_tile": 13189013,
+  "tiles_in_bbox": 68,
+  "year": 2015,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Bow_River_South/pc_082I13SW39SE_20151009.copc.laz",
+  "cx": -113.8796,
+  "cy": 50.84864
+ },
+ {
+  "project": "Fort_Chipewan_2020",
+  "provider": "NRCAN",
+  "density": 9.2,
+  "points_per_tile": 9231425,
+  "tiles_in_bbox": 3538,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Fort_Chipewan_2020/AB_ExistingLiDAR2026_20200529_NAD83CSRS_UTMZ12_1Km_E4980_N65190_CLASS.copc.laz",
+  "cx": -110.99003,
+  "cy": 59.11968
+ },
+ {
+  "project": "Goodwin_2014",
+  "provider": "NRCAN",
+  "density": 9.0,
+  "points_per_tile": 9043566,
+  "tiles_in_bbox": 2498,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Goodwin_2014/AB_ExistingLiDAR2026_20140601_NAD83CSRS_UTMZ11_1Km_E4010_N61480_CLASS.copc.laz",
+  "cx": -118.70664,
+  "cy": 55.30793
+ },
+ {
+  "project": "Red_Deer_2019",
+  "provider": "NRCAN",
+  "density": 8.9,
+  "points_per_tile": 8948270,
+  "tiles_in_bbox": 224,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Red_Deer_2019/AB_ExistingLiDAR2026_20190417_NAD83CSRS_UTMZ12_1Km_E3080_N57880_CLASS.copc.laz",
+  "cx": -113.81471,
+  "cy": 52.28078
+ },
+ {
+  "project": "Medicine_Hat",
+  "provider": "AB",
+  "density": 8.8,
+  "points_per_tile": 11473508,
+  "tiles_in_bbox": 224,
+  "year": 2017,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Medicine_Hat/pc_072L02SE09NE_20171009.copc.laz",
+  "cx": -110.67969,
+  "cy": 50.0398
+ },
+ {
+  "project": "Slave_Lake_2018",
+  "provider": "AB",
+  "density": 8.8,
+  "points_per_tile": 10839016,
+  "tiles_in_bbox": 60,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Slave_Lake_2018/pc_083O07SE23SE_20181016.copc.laz",
+  "cx": -114.73097,
+  "cy": 55.2799
+ },
+ {
+  "project": "Wildhay_2014",
+  "provider": "NRCAN",
+  "density": 8.4,
+  "points_per_tile": 8393499,
+  "tiles_in_bbox": 2537,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Wildhay_2014/AB_ExistingLiDAR2026_20140905_NAD83CSRS_UTMZ11_1Km_E4970_N59880_CLASS.copc.laz",
+  "cx": -117.08242,
+  "cy": 54.22068
+ },
+ {
+  "project": "Sundance_Provincial_Park_2014",
+  "provider": "NRCAN",
+  "density": 8.2,
+  "points_per_tile": 8179982,
+  "tiles_in_bbox": 2521,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Sundance_Provincial_Park_2014/AB_ExistingLiDAR2026_20140905_NAD83CSRS_UTMZ11_1Km_E5120_N59640_CLASS.copc.laz",
+  "cx": -116.84894,
+  "cy": 53.76228
+ },
+ {
+  "project": "Red_Deer",
+  "provider": "AB",
+  "density": 8.1,
+  "points_per_tile": 10777527,
+  "tiles_in_bbox": 264,
+  "year": 2017,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Red_Deer/pc_083A05SE04NE_20171016.copc.laz",
+  "cx": -113.79119,
+  "cy": 52.24748
+ },
+ {
+  "project": "Cutbank_2015",
+  "provider": "NRCAN",
+  "density": 7.9,
+  "points_per_tile": 7925005,
+  "tiles_in_bbox": 1966,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Cutbank_2015/AB_ExistingLiDAR2026_20150523_NAD83CSRS_UTMZ11_1Km_E3930_N60570_CLASS.copc.laz",
+  "cx": -118.73429,
+  "cy": 54.75179
+ },
+ {
+  "project": "Wildhay_Glacial_Cascades_2014",
+  "provider": "NRCAN",
+  "density": 7.8,
+  "points_per_tile": 7797446,
+  "tiles_in_bbox": 2024,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Wildhay_Glacial_Cascades_2014/AB_ExistingLiDAR2026_20140922_NAD83CSRS_UTMZ11_1Km_E4530_N59370_CLASS.copc.laz",
+  "cx": -117.688,
+  "cy": 53.51466
+ },
+ {
+  "project": "Drumheller",
+  "provider": "AB",
+  "density": 7.5,
+  "points_per_tile": 9884929,
+  "tiles_in_bbox": 360,
+  "year": 2018,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Drumheller/pc_082P07NW46NE_20180525.copc.laz",
+  "cx": -112.61909,
+  "cy": 51.40416
+ },
+ {
+  "project": "Glenevis_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 7.1,
+  "points_per_tile": 7074343,
+  "tiles_in_bbox": 1360,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Glenevis_UTM12_2015/AB_ExistingLiDAR2025_20150615_NAD83CSRS_UTMZ12_1km_E3330_N60100_CLASS.copc.laz",
+  "cx": -113.55307,
+  "cy": 54.16361
  },
  {
   "project": "Highwood_UTM11_2015",
   "provider": "NRCAN",
-  "density": 4.9,
-  "cx": -114.12525667357208,
-  "cy": 50.42674201915812
- },
- {
-  "project": "Bilby_UTM12_2015",
-  "provider": "NRCAN",
-  "density": 4.9,
-  "cx": -113.91038738604466,
-  "cy": 53.741838453582716
- },
- {
-  "project": "Lamont_UTM12_2014",
-  "provider": "NRCAN",
-  "density": 4.8,
-  "cx": -112.7477072691913,
-  "cy": 53.868873968348666
- },
- {
-  "project": "Gibbons_UTM12_2015",
-  "provider": "NRCAN",
-  "density": 4.8,
-  "cx": -113.45535072569481,
-  "cy": 53.91803963955929
+  "density": 6.3,
+  "points_per_tile": 6310296,
+  "tiles_in_bbox": 1293,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Highwood_UTM11_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ11_1km_E7040_N55630_CLASS.copc.laz",
+  "cx": -114.12526,
+  "cy": 50.42674
  },
  {
   "project": "Oil_Sands",
   "provider": "NRCAN",
-  "density": 4.7,
-  "cx": -110.99785186662015,
-  "cy": 56.311231135995286
+  "density": 6.0,
+  "points_per_tile": 6040741,
+  "tiles_in_bbox": 448,
+  "year": null,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Oil_Sands/FTMC_499_6250_UTM12_SP000-2153-02_v2.copc.laz",
+  "cx": -110.99785,
+  "cy": 56.31123
+ },
+ {
+  "project": "Glenevis_UTM11_2015",
+  "provider": "NRCAN",
+  "density": 6.0,
+  "points_per_tile": 5985787,
+  "tiles_in_bbox": 2948,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Glenevis_UTM11_2015/AB_ExistingLiDAR2025_20150515_NAD83CSRS_UTMZ11_1km_E6580_N60150_CLASS.copc.laz",
+  "cx": -114.56234,
+  "cy": 53.93375
+ },
+ {
+  "project": "Smoky_City_2014",
+  "provider": "NRCAN",
+  "density": 5.9,
+  "points_per_tile": 5872636,
+  "tiles_in_bbox": 241,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Smoky_City_2014/AB_ExistingLiDAR2026_20141025_NAD83CSRS_UTMZ11_1Km_E3790_N60950_CLASS.copc.laz",
+  "cx": -118.77987,
+  "cy": 54.97942
+ },
+ {
+  "project": "Big_Horn_South_2015",
+  "provider": "NRCAN",
+  "density": 5.8,
+  "points_per_tile": 5806971,
+  "tiles_in_bbox": 257,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Big_Horn_South_2015/AB_ExistingLiDAR2026_20150924_NAD83CSRS_UTMZ11_1Km_E4180_N59730_CLASS.copc.laz",
+  "cx": -118.24628,
+  "cy": 53.8298
+ },
+ {
+  "project": "Bilby_UTM11_2015",
+  "provider": "NRCAN",
+  "density": 5.7,
+  "points_per_tile": 5692272,
+  "tiles_in_bbox": 1774,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Bilby_UTM11_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ11_1km_E6870_N59390_CLASS.copc.laz",
+  "cx": -114.16739,
+  "cy": 53.74052
+ },
+ {
+  "project": "Bonanza_2015",
+  "provider": "NRCAN",
+  "density": 5.6,
+  "points_per_tile": 5587585,
+  "tiles_in_bbox": 812,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Bonanza_2015/AB_ExistingLiDAR2026_20151001_NAD83CSRS_UTMZ11_1Km_E3620_N62650_CLASS.copc.laz",
+  "cx": -119.20306,
+  "cy": 56.16604
+ },
+ {
+  "project": "Lamont_UTM12_2014",
+  "provider": "NRCAN",
+  "density": 5.3,
+  "points_per_tile": 5255400,
+  "tiles_in_bbox": 1052,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Lamont_UTM12_2014/AB_ExistingLiDAR2025_20141115_NAD83CSRS_UTMZ12_1km_E3880_N59480_CLASS.copc.laz",
+  "cx": -112.74771,
+  "cy": 53.86887
+ },
+ {
+  "project": "Long_Lake_2014",
+  "provider": "NRCAN",
+  "density": 5.3,
+  "points_per_tile": 5300816,
+  "tiles_in_bbox": 5246,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Long_Lake_2014/AB_ExistingLiDAR2026_20140711_NAD83CSRS_UTMZ11_1Km_E4510_N60420_CLASS.copc.laz",
+  "cx": -117.7565,
+  "cy": 54.81398
+ },
+ {
+  "project": "Elbow_River",
+  "provider": "AB",
+  "density": 5.2,
+  "points_per_tile": 7080323,
+  "tiles_in_bbox": 248,
+  "year": 2015,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Elbow_River/pc_082O01SE06NE_20151002.copc.laz",
+  "cx": -114.35234,
+  "cy": 51.00167
+ },
+ {
+  "project": "Peace_River",
+  "provider": "AB",
+  "density": 5.2,
+  "points_per_tile": 5933201,
+  "tiles_in_bbox": 652,
+  "year": 2015,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Peace_River/pc_084C04NE17SE_20151007.copc.laz",
+  "cx": -117.37818,
+  "cy": 56.19344
+ },
+ {
+  "project": "Elbow_River_UTM11_2015",
+  "provider": "AB",
+  "density": 5.1,
+  "points_per_tile": 6944234,
+  "tiles_in_bbox": 276,
+  "year": 2015,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Elbow_River_UTM11_2015/pc_082J09NW17SE_20150417.copc.laz",
+  "cx": -114.24977,
+  "cy": 50.72177
+ },
+ {
+  "project": "Falher_2014",
+  "provider": "NRCAN",
+  "density": 5.1,
+  "points_per_tile": 5081031,
+  "tiles_in_bbox": 4159,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Falher_2014/AB_ExistingLiDAR2026_20140701_NAD83CSRS_UTMZ11_1Km_E4590_N61910_CLASS.copc.laz",
+  "cx": -117.64096,
+  "cy": 55.55282
+ },
+ {
+  "project": "Big_Horn_2015",
+  "provider": "NRCAN",
+  "density": 5.0,
+  "points_per_tile": 4955792,
+  "tiles_in_bbox": 2408,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Big_Horn_2015/AB_ExistingLiDAR2026_20150924_NAD83CSRS_UTMZ11_1Km_E4180_N59880_CLASS.copc.laz",
+  "cx": -118.19848,
+  "cy": 54.1705
+ },
+ {
+  "project": "Gibbons_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 4.9,
+  "points_per_tile": 4933350,
+  "tiles_in_bbox": 1157,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Gibbons_UTM12_2015/AB_ExistingLiDAR2025_20150615_NAD83CSRS_UTMZ12_1km_E3380_N59710_CLASS.copc.laz",
+  "cx": -113.45535,
+  "cy": 53.91804
  },
  {
   "project": "Roselea_UTM11_2014",
   "provider": "NRCAN",
-  "density": 4.7,
-  "cx": -114.94307091807944,
-  "cy": 53.71708460375005
+  "density": 4.8,
+  "points_per_tile": 4781812,
+  "tiles_in_bbox": 523,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Roselea_UTM11_2014/AB_ExistingLiDAR2025_20141115_NAD83CSRS_UTMZ11_1km_E6350_N59540_CLASS.copc.laz",
+  "cx": -114.94307,
+  "cy": 53.71708
+ },
+ {
+  "project": "Roselea_2014",
+  "provider": "NRCAN",
+  "density": 4.8,
+  "points_per_tile": 4806143,
+  "tiles_in_bbox": 1577,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Roselea_2014/AB_ExistingLiDAR2026_20141105_NAD83CSRS_UTMZ11_1Km_E6240_N59790_CLASS.copc.laz",
+  "cx": -115.0952,
+  "cy": 53.90077
  },
  {
   "project": "Sheep_River",
   "provider": "AB",
   "density": 4.7,
-  "cx": -113.9570345721577,
-  "cy": 50.71614276201865
+  "points_per_tile": 6462995,
+  "tiles_in_bbox": 32,
+  "year": 2015,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Sheep_River/pc_082I12NW39NE_20150416.copc.laz",
+  "cx": -113.95703,
+  "cy": 50.71614
  },
  {
-  "project": "Blueberry_2015",
+  "project": "McGregor_UTM12_2013",
   "provider": "NRCAN",
-  "density": 4.7,
-  "cx": -118.4864567127777,
-  "cy": 56.09818999152659
- },
- {
-  "project": "Roselea_2014",
-  "provider": "NRCAN",
-  "density": 4.6,
-  "cx": -115.09519943152979,
-  "cy": 53.9007696744275
+  "density": 4.5,
+  "points_per_tile": 4518838,
+  "tiles_in_bbox": 934,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/McGregor_UTM12_2013/AB_ExistingLiDAR2025_20130915_NAD83CSRS_UTMZ12_1km_E3680_N56010_CLASS.copc.laz",
+  "cx": -112.8588,
+  "cy": 50.52535
  },
  {
   "project": "Carbondale_UTM12_2014",
   "provider": "NRCAN",
   "density": 4.5,
-  "cx": -113.74782320344251,
-  "cy": 53.91040759743263
+  "points_per_tile": 4519364,
+  "tiles_in_bbox": 129,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Carbondale_UTM12_2014/AB_ExistingLiDAR2025_20141115_NAD83CSRS_UTMZ12_1km_E3190_N59770_CLASS.copc.laz",
+  "cx": -113.74782,
+  "cy": 53.91041
+ },
+ {
+  "project": "Highwood_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 4.5,
+  "points_per_tile": 4543272,
+  "tiles_in_bbox": 3421,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Highwood_UTM12_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ12_1km_E3150_N55590_CLASS.copc.laz",
+  "cx": -113.60934,
+  "cy": 50.46633
  },
  {
   "project": "Highwood_River",
   "provider": "AB",
-  "density": 4.1,
-  "cx": -113.46370404837879,
-  "cy": 50.402378445125755
+  "density": 4.5,
+  "points_per_tile": 6230134,
+  "tiles_in_bbox": 858,
+  "year": 2015,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Highwood_River/pc_082I05NW48NW_20150415.copc.laz",
+  "cx": -113.4637,
+  "cy": 50.40238
+ },
+ {
+  "project": "Blueberry_2015",
+  "provider": "NRCAN",
+  "density": 4.5,
+  "points_per_tile": 4456443,
+  "tiles_in_bbox": 7347,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Blueberry_2015/AB_ExistingLiDAR2026_20150610_NAD83CSRS_UTMZ11_1Km_E4070_N62130_CLASS.copc.laz",
+  "cx": -118.48646,
+  "cy": 56.09819
+ },
+ {
+  "project": "Bilby_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 4.4,
+  "points_per_tile": 4363297,
+  "tiles_in_bbox": 978,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Bilby_UTM12_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ12_1km_E3070_N59610_CLASS.copc.laz",
+  "cx": -113.91039,
+  "cy": 53.74184
  },
  {
   "project": "Brooks_UTM12_2017",
   "provider": "NRCAN",
   "density": 3.8,
-  "cx": -112.07862614912855,
-  "cy": 50.281866615491715
- },
- {
-  "project": "Glenevis_UTM12_2015",
-  "provider": "NRCAN",
-  "density": 3.6,
-  "cx": -113.55306538255697,
-  "cy": 54.16360555782884
+  "points_per_tile": 3801482,
+  "tiles_in_bbox": 21,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Brooks_UTM12_2017/AB_ExistingLiDAR2025_20170615_NAD83CSRS_UTMZ12_1km_E4230_N55700_CLASS.copc.laz",
+  "cx": -112.07863,
+  "cy": 50.28187
  },
  {
   "project": "Meekwap_Lake_2015",
   "provider": "NRCAN",
-  "density": 2.9,
-  "cx": -116.84187654183773,
-  "cy": 54.863521031984014
- },
- {
-  "project": "Glenevis_UTM11_2015",
-  "provider": "NRCAN",
-  "density": 2.8,
-  "cx": -114.56234322667613,
-  "cy": 53.933748194657355
- },
- {
-  "project": "Spirit_River_2014",
-  "provider": "NRCAN",
-  "density": 2.3,
-  "cx": -119.40469278371222,
-  "cy": 55.6936207112021
+  "density": 3.2,
+  "points_per_tile": 3239016,
+  "tiles_in_bbox": 2440,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Meekwap_Lake_2015/AB_ExistingLiDAR2026_20150924_NAD83CSRS_UTMZ11_1Km_E5100_N61020_CLASS.copc.laz",
+  "cx": -116.84188,
+  "cy": 54.86352
  },
  {
   "project": "Goose_River_2015",
   "provider": "NRCAN",
-  "density": 2.2,
-  "cx": -116.13656767791217,
-  "cy": 54.76403187751164
- },
- {
-  "project": "Sundre_2015",
-  "provider": "NRCAN",
-  "density": 2.1,
-  "cx": -114.63938158679836,
-  "cy": 51.89886133923816
+  "density": 2.9,
+  "points_per_tile": 2851691,
+  "tiles_in_bbox": 3525,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Goose_River_2015/AB_ExistingLiDAR2026_20151015_NAD83CSRS_UTMZ11_1Km_E5550_N60770_CLASS.copc.laz",
+  "cx": -116.13657,
+  "cy": 54.76403
  },
  {
   "project": "Swan_Hills_2015",
   "provider": "NRCAN",
-  "density": 2.1,
-  "cx": -115.3715322361596,
-  "cy": 54.707002411523845
+  "density": 2.4,
+  "points_per_tile": 2352943,
+  "tiles_in_bbox": 4196,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Swan_Hills_2015/AB_ExistingLiDAR2026_20151029_NAD83CSRS_UTMZ11_1Km_E6050_N60610_CLASS.copc.laz",
+  "cx": -115.37153,
+  "cy": 54.707
+ },
+ {
+  "project": "Spirit_River_2014",
+  "provider": "NRCAN",
+  "density": 2.4,
+  "points_per_tile": 2393878,
+  "tiles_in_bbox": 2286,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Spirit_River_2014/AB_ExistingLiDAR2026_20141025_NAD83CSRS_UTMZ11_1Km_E3470_N61860_CLASS.copc.laz",
+  "cx": -119.40469,
+  "cy": 55.69362
+ },
+ {
+  "project": "Sundre_2015",
+  "provider": "NRCAN",
+  "density": 2.3,
+  "points_per_tile": 2267655,
+  "tiles_in_bbox": 807,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Sundre_2015/AB_ExistingLiDAR2026_20151112_NAD83CSRS_UTMZ11_1Km_E6630_N57590_CLASS.copc.laz",
+  "cx": -114.63938,
+  "cy": 51.89886
  },
  {
   "project": "Rumsey_UTM12_2015",
   "provider": "NRCAN",
   "density": 2.0,
-  "cx": -112.88616119892154,
-  "cy": 51.77253421044802
- },
- {
-  "project": "Bassano_UTM12_2014",
-  "provider": "NRCAN",
-  "density": 2.0,
-  "cx": -112.68613391895681,
-  "cy": 50.47972131244315
- },
- {
-  "project": "Drumheller_UTM12_2015",
-  "provider": "NRCAN",
-  "density": 2.0,
-  "cx": -112.87862473098554,
-  "cy": 51.17170151561818
- },
- {
-  "project": "McGregor_UTM12_2013",
-  "provider": "NRCAN",
-  "density": 1.9,
-  "cx": -112.8588031390723,
-  "cy": 50.52534720751153
- },
- {
-  "project": "Arrowwood_UTM12_2014",
-  "provider": "NRCAN",
-  "density": 1.8,
-  "cx": -113.11277010921671,
-  "cy": 50.486395560603235
+  "points_per_tile": 2000328,
+  "tiles_in_bbox": 2728,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Rumsey_UTM12_2015/AB_ExistingLiDAR2025_20150615_NAD83CSRS_UTMZ12_1km_E3690_N57490_CLASS.copc.laz",
+  "cx": -112.88616,
+  "cy": 51.77253
  },
  {
   "project": "Enchant_UTM12_2015",
   "provider": "NRCAN",
-  "density": 1.7,
-  "cx": -112.33878839906644,
-  "cy": 50.49229396578549
+  "density": 1.9,
+  "points_per_tile": 1874096,
+  "tiles_in_bbox": 2990,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Enchant_UTM12_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ12_1km_E4050_N56110_CLASS.copc.laz",
+  "cx": -112.33879,
+  "cy": 50.49229
+ },
+ {
+  "project": "Bassano_UTM12_2014",
+  "provider": "NRCAN",
+  "density": 1.9,
+  "points_per_tile": 1885711,
+  "tiles_in_bbox": 597,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Bassano_UTM12_2014/AB_ExistingLiDAR2025_20141115_NAD83CSRS_UTMZ12_1km_E3800_N56000_CLASS.copc.laz",
+  "cx": -112.68613,
+  "cy": 50.47972
+ },
+ {
+  "project": "Arrowwood_UTM12_2014",
+  "provider": "NRCAN",
+  "density": 1.9,
+  "points_per_tile": 1904619,
+  "tiles_in_bbox": 1362,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Arrowwood_UTM12_2014/AB_ExistingLiDAR2025_20141115_NAD83CSRS_UTMZ12_1km_E3500_N55730_CLASS.copc.laz",
+  "cx": -113.11277,
+  "cy": 50.4864
+ },
+ {
+  "project": "Drumheller_UTM12_2015",
+  "provider": "NRCAN",
+  "density": 1.9,
+  "points_per_tile": 1867172,
+  "tiles_in_bbox": 3672,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Drumheller_UTM12_2015/AB_ExistingLiDAR2025_20150415_NAD83CSRS_UTMZ12_1km_E3680_N56570_CLASS.copc.laz",
+  "cx": -112.87862,
+  "cy": 51.1717
  },
  {
   "project": "Tomahawk_UTM11_2013",
   "provider": "NRCAN",
-  "density": 1.5,
-  "cx": -114.91376640569597,
-  "cy": 53.4962966069927
+  "density": 1.9,
+  "points_per_tile": 1851332,
+  "tiles_in_bbox": 161,
+  "year": 2025,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Tomahawk_UTM11_2013/AB_ExistingLiDAR2025_20130815_NAD83CSRS_UTMZ11_1km_E6380_N59250_CLASS.copc.laz",
+  "cx": -114.91377,
+  "cy": 53.4963
  },
  {
   "project": "Whitecourt_2013",
   "provider": "NRCAN",
   "density": 1.5,
-  "cx": -116.41753828974029,
-  "cy": 54.346059155584086
+  "points_per_tile": 1479199,
+  "tiles_in_bbox": 105,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Whitecourt_2013/AB_ExistingLiDAR2026_20130919_NAD83CSRS_UTMZ11_1Km_E5380_N60190_CLASS.copc.laz",
+  "cx": -116.41754,
+  "cy": 54.34606
  },
  {
   "project": "Three_Creeks_2013",
   "provider": "NRCAN",
   "density": 1.3,
-  "cx": -117.11531514781066,
-  "cy": 56.18722607898795
+  "points_per_tile": 1265960,
+  "tiles_in_bbox": 5490,
+  "year": 2026,
+  "sample_tile_url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/NRCAN/Three_Creeks_2013/AB_ExistingLiDAR2026_20131030_NAD83CSRS_UTMZ11_1Km_E4950_N62020_CLASS.copc.laz",
+  "cx": -117.11532,
+  "cy": 56.18723
  }
 ]

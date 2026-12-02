@@ -150,4 +150,7 @@ def main(
 
 
 if __name__ == "__main__":
-    i
+    import sys
+    dtm = sys.argv[1] if len(sys.argv) > 1 else "data/dtm_rmh_2020.tif"
+    out = sys.argv[2] if len(sys.argv) > 2 else "data/detector_out"
+    main(dtm, out)

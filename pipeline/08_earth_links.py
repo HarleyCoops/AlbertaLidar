@@ -27,6 +27,7 @@ FRANKLIN_TERROR = (68.866667, -98.950000)
 FRANKLIN_WILMOT = (68.183333, -98.750000)
 FRANKLIN_CAPE_FELIX = (69.900000, -97.966667)
 FRANKLIN_CAPE_HERSCHEL = (68.683333, -98.083333)
+GHOST_ENVELOPE = (51.283220, -115.072370)
 
 # image file -> (site name, lat, lon, eye altitude m)
 REGISTRY = {
@@ -67,6 +68,8 @@ REGISTRY = {
         ("Cape Felix northern search coast", *FRANKLIN_CAPE_FELIX, 9000),
     "franklin_cape_john_herschel_closeup.png":
         ("Cape John Herschel southern route coast", *FRANKLIN_CAPE_HERSCHEL, 9000),
+    "ghost_application_lidar_audit.png":
+        ("Ghost Application Planning Envelope (148.45 km²)", *GHOST_ENVELOPE, 18000),
 }
 
 

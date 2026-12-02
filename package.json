@@ -1,26 +1,32 @@
 {
   "name": "alberta-lidar-finder",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "start": "node scripts/start.mjs",
     "dev": "vite",
+    "api": "python -m uvicorn server.app:app --host 127.0.0.1 --port 8080",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "query": "node scripts/query.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.25.0",
-    "@react-google-maps/api": "^2.20.7",
-    "@zip.js/zip.js": "^2.8.11",
-    "cesium": "^1.129.0",
+    "@react-google-maps/api": "^2.20.8",
+    "@zip.js/zip.js": "^2.25.0",
+    "cesium": "^1.147.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "vite-plugin-cesium": "^1.2.23"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.0.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "typescript": "^5.8.3",
+    "vite": "^6.4.6"
   }
 }

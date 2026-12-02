@@ -44,6 +44,13 @@ sites/*/*.ply
 sites/*/*.png
 sites/*/*.json
 sites/*/*.npy
+sites/*/*.tif
 
 # Blender backup files
 *.blend1
+
+# Local agent directories
+.codex/
+.claude/
+.entire/
+.playwright-mcp/

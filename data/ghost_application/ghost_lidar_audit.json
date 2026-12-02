@@ -1,0 +1,115 @@
+{
+  "center": {
+    "lat": 51.2784,
+    "lon": -115.066313
+  },
+  "utm": {
+    "epsg": 2955,
+    "zone": 11
+  },
+  "wgs84_bounds": [
+    -115.22,
+    51.22,
+    -114.93,
+    51.34
+  ],
+  "area_km2": 148.454,
+  "borden": {
+    "code": "EhPs",
+    "bounds": {
+      "west": -115.16667,
+      "south": 51.16667,
+      "east": -115.0,
+      "north": 51.33333
+    }
+  },
+  "verdict": "LIDAR_GAP_REGIONAL_DEM",
+  "recommended_tier": "mrdem_30m",
+  "canelevation_copc": {
+    "exact_point_covered": false,
+    "window_coverage_fraction": 0.0,
+    "tile_count": 0,
+    "projects": [],
+    "max_density_pts_m2": null,
+    "tiles": [],
+    "nearest_tile": {
+      "tile": "pc_082O07SW13NW_20151005",
+      "project": "Upper_Bow_River",
+      "provider": "AB",
+      "url": "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/AB/Upper_Bow_River/pc_082O07SW13NW_20151005.copc.laz",
+      "distance_m": 3940.5,
+      "distance_km": 3.94,
+      "bearing_deg": 86.2,
+      "direction": "E",
+      "centroid_lat": 51.28646,
+      "centroid_lon": -114.86721,
+      "density_pts_m2": 7.3,
+      "year": 2015
+    },
+    "index_last_modified": "Thu, 26 Nov 2026 14:25:09 GMT"
+  },
+  "hrdem_cog": {
+    "available": false,
+    "assets": []
+  },
+  "mrdem_30m_fallback": {
+    "available": true,
+    "dtm_url": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dtm.tif",
+    "dsm_url": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/mrdem-30/mrdem-30-dsm.tif",
+    "resolution_m": 30.0
+  },
+  "geodiscover_alberta": {
+    "total": 17,
+    "records": [
+      {
+        "title": "Project Returns for Wetland Inventory Pilots",
+        "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/d0445dab0b074fe9bd3a7292f8426b1c",
+        "box": "50.066828 -119.708063 58.952472 -110.688449",
+        "kind": "raw/elevation"
+      },
+      {
+        "title": "Whitebark Pine Habitat Model From DEM",
+        "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/420857c5de59404aaf697ca39777ac4f",
+        "box": null,
+        "kind": "raw/elevation"
+      },
+      {
+        "title": "Derived Ecosite Phase v2.0",
+        "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/c76ad555f7f743cd9f6dd0d049aaf6b8",
+        "box": null,
+        "kind": "raw/elevation"
+      },
+      {
+        "title": "Limber Pine Habitat Model From DEM",
+        "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/10cb7318269641db819f3b2f001f5021",
+        "box": "48.5 -120 55 -113",
+        "kind": "raw/elevation"
+      },
+      {
+        "title": "Whitebark Pine Habitat Model From LiDAR",
+        "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/380695db32824ce48a5631c122d1fd0e",
+        "box": null,
+        "kind": "raw/elevation"
+      },
+      {
+        "title": "Limber Pine Habitat Model From Lidar",
+        "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/3fe52a953d0d46568eba0724afa5dacb",
+        "box": null,
+        "kind": "raw/elevation"
+      },
+      {
+        "title": "Wet Areas Mapping - Overview",
+        "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/2ef5a9d1b2154067bc1af0160499ef3c",
+        "box": "49 -120 60 -110",
+        "kind": "raw/elevation"
+      },
+      {
+        "title": "Alberta Satellite Land Cover",
+        "link": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/a1770afd24a449b0873bc4ac58496841",
+        "box": "48.350446 -129.371584 60.105552 -99.691072",
+        "kind": "raw/elevation"
+      }
+    ]
+  },
+  "google_earth_url": "https://earth.google.com/web/@51.278400,-115.066313,1200a,1920d,35y,0h,0t,0r"
+}
